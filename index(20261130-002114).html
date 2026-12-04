@@ -232,10 +232,37 @@ body.demo-frame .tv-reveal[data-mode="cinematic"] .shot-track{height:clamp(84px,
 @media(prefers-reduced-motion:reduce){
  .tv-reveal[data-mode="opening"] .tv-reveal-stage::before,.tv-reveal[data-mode="opening"] .reveal-name,.tv-reveal[data-mode="opening"] .reveal-emblem,.shot-scene[data-step] .shot-pulse,.shot-scene[data-step] .shot-set,.shot-scene[data-step] .shot-target,.shot-scene[data-step] .shot-film-hud::before{animation:none!important;filter:none}
 }
+.op-receipt{
+  --receipt:#e0f493;position:fixed;z-index:6;left:clamp(12px,4vw,40px);bottom:max(18px,env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:2.3rem 1fr;align-items:center;gap:10px;padding:9px 12px;
+  width:min(340px,calc(100% - 28px));border:1px solid var(--receipt);border-left-width:3px;border-radius:9px;
+  background:#10151a;color:var(--ink);box-shadow:0 4px 30px #000a;pointer-events:none;overflow:hidden
+}
+.op-receipt[hidden]{display:none}
+.op-receipt[data-kind="item"],.op-receipt[data-kind="clear_item"]{--receipt:#c3e4ff}
+.op-receipt[data-kind="vote"],.op-receipt[data-kind="consent"]{--receipt:#ffdb91}
+.op-receipt[data-kind="shot"],.op-receipt[data-kind="clear_shot"]{--receipt:#ffb2cd}
+.op-receipt .receipt-emblem{display:grid;place-items:center;width:2rem;aspect-ratio:1;border:1px solid var(--receipt);border-radius:50%;color:var(--receipt);font-size:1rem;font-weight:950}
+.op-receipt .receipt-mark{display:block;color:var(--receipt);font-size:.72rem;line-height:1.25}
+.op-receipt .receipt-title{display:block;font-size:.92rem;font-weight:850;line-height:1.25;margin-top:2px}
+.op-receipt.in-flight{animation:az-receipt .36s cubic-bezier(.12,.76,.22,1) both}
+.op-receipt.in-flight .receipt-emblem{animation:az-receipt-mark .48s .06s ease-out both}
+.op-receipt.in-flight::after{content:"";position:absolute;height:2px;bottom:0;left:0;right:0;background:var(--receipt);transform-origin:left;animation:az-receipt-time 2.6s linear both}
+.card.private-file{border-color:#637f82}
+.card.private-file.file-arrived{animation:az-file-arrived .58s ease-out both}
+.notebook[open]{animation:az-notebook .28s ease-out both}
+@keyframes az-receipt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes az-receipt-mark{from{transform:scale(.65);opacity:.5}75%{transform:scale(1.14)}to{transform:none}}
+@keyframes az-receipt-time{to{transform:scaleX(0)}}
+@keyframes az-file-arrived{from{border-color:#d0f4d2;box-shadow:inset 0 0 30px #ace2c42f;transform:translateY(5px);opacity:.5}to{transform:none;opacity:1;box-shadow:none}}
+@keyframes az-notebook{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.op-receipt{left:12px;bottom:calc(max(15px,env(safe-area-inset-bottom)) + 54px)}}
+@media(prefers-reduced-motion:reduce){.op-receipt.in-flight,.op-receipt.in-flight .receipt-emblem,.op-receipt.in-flight::after,.card.private-file.file-arrived,.notebook[open]{animation:none!important}}
 </style></head><body><div class="shell">
 <header><span class="brand">◉ ARQUIVO ZERO</span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
 <aside id="tv-stage" class="tv-stage" hidden><div class="tv-stage-top"><span>TRANSMISSÃO DA SALA</span><span class="tv-phase-code"></span></div><strong class="tv-stage-title"></strong><div class="tv-stage-line"></div><div class="tv-meter" role="progressbar" aria-valuemin="0" hidden><div class="tv-meter-summary" aria-hidden="true"><span></span><output></output></div><div class="tv-pips" aria-hidden="true"></div></div></aside><main id="app"></main><div class="notices"><p class="notice" id="notice" role="status"></p></div>
 <footer><small>CONFIDENCIAL • NÃO MOSTRE SEU DOSSIÊ</small></footer></div>
+<div id="op-receipt" class="op-receipt" role="status" aria-live="polite" hidden><span class="receipt-emblem" aria-hidden="true"></span><div><small class="receipt-mark" aria-hidden="true">CONFIRMAÇÃO PRIVADA</small><strong class="receipt-title"></strong></div></div>
 <button type="button" id="notebook-open" class="notebook-toggle" aria-haspopup="dialog" hidden>Anotações</button>
 <dialog id="notebook" class="card notebook" aria-labelledby="notebook-title">
   <h2 id="notebook-title">Anotações privadas</h2>
@@ -1585,6 +1612,7 @@ const tutorialFilm=[
   {id:'expulsion',label:'Expulsão',title:'Saiu no voto.',line:'Quando chega o último voto, a TV carimba o nome de quem saiu. O papel continua em segredo.',ms:5500,tv:true},
   {id:'victory',label:'Vitória',title:'Caso encerrado.',line:'A TV celebra a equipe vencedora. Só depois a lista final mostra o papel de cada pessoa.',ms:6500,tv:true},
 ];
+const tutorialPhone=tutorialGuides.filter(c=>['power','notes','talk','vote'].includes(c.id));
 let tutorialClips=tutorialGuides;
 let tutorialIndex=0,tutorialAuto=true,tutorialAdvance,tutorialFocus,tutorialSwipe;
 const tutorialButton=id=>tutorial.querySelector('#tutorial-'+id);
@@ -1625,9 +1653,9 @@ function openTutorial(mode='guide',fullscreen=false){
   tutorialFocus=document.activeElement;
   tutorial.hidden=false;baseShell.inert=true;noteOpen.inert=true;document.body.classList.add('tutorial-lock');
   const gallery=mode!=='guide';
-  tutorialClips=gallery?tutorialFilm:tutorialGuides;
+  tutorialClips=mode==='phone'?tutorialPhone:gallery?tutorialFilm:tutorialGuides;
   tutorial.dataset.gallery=String(gallery);
-  tutorial.querySelector('.tutorial-head p').textContent=gallery?'ARQUIVO ZERO / CENAS DA TV':'ARQUIVO ZERO / TREINAMENTO';
+  tutorial.querySelector('.tutorial-head p').textContent=mode==='phone'?'ARQUIVO ZERO / NO CELULAR':gallery?'ARQUIVO ZERO / CENAS DA TV':'ARQUIVO ZERO / TREINAMENTO';
   tutorialSteps(gallery);
   tutorialAuto=!gallery;tutorialButton('auto').textContent=tutorialAuto?'Pausar avanço':'Reproduzir tudo';
   tutorialButton('full').hidden=!document.fullscreenEnabled;
@@ -1817,6 +1845,25 @@ const btn=(label,op,cls='alt',disabled=false)=>'<button class="'+cls+'" data-op=
 const part=(label,body,cls='')=>'<section class="card '+cls+'"><small>'+label+'</small>'+body+'</section>';
 const phases={lobby:'Sala de espera',identity:'Identidades',discussion:'Discussão',reveal:'Resultado em instantes',actions:'Ações secretas',consent:'Votar ou não?',vote:'Votação secreta',result:'Resultado',finished:'Caso encerrado'};
 const rules='<details class="card"><summary>Como jogar</summary><ol><li>A organização cria a sala e também joga. De 4 a 12 pessoas entram pelo convite, só com um apelido; com 9, são 6 agentes e 3 infiltrados.</li><li>Rodada 1: cada um vê só o próprio papel. Infiltrados conhecem seus aliados. Ninguém sai.</li><li>Da 2ª rodada em diante: relatórios privados e disparo normal dos infiltrados. Cada infiltrado recebe também uma pista verdadeira e uma falsa. Ele decide se quer contar alguma. Não mostrem a tela.</li><li>Não há voto para expulsar nas três primeiras rodadas. Itens, incluindo bala extra, só a partir da 4ª.</li><li>Conversem à vontade. Quando a maioria das pessoas ativas tocar em Pronto, o jogo avança sozinho. Com 9, são 5.</li><li>Da 2ª rodada em diante, cada infiltrado pode indicar um alvo em segredo ou, se recebeu um poder, usar esse poder. Só o alvo mais escolhido recebe o disparo da equipe. Uma bala extra do inventário é separada. Empate cancela o ataque. Colete, fumaça e guarda-costas podem mudar o resultado. O nome de quem saiu no ataque aparece antes da conversa. Itens são separados do poder. Uma bala extra pode atingir outro alvo; não há votação de eliminação quando alguém já saiu no ataque. A votação secreta fecha quando todos os ativos votarem, inclusive com voto nulo. Empate não tira ninguém.</li><li>Agentes vencem ao eliminar todos os infiltrados. Infiltrados vencem ao igualar ou ultrapassar os agentes. A vitória espera a conversa. Na TV opcional, os papéis só aparecem no fim.</li></ol></details>';
+const receipt=document.querySelector('#op-receipt');
+let receiptTimer,seenDossier="";
+const playerReceipts={
+ action:['✦','Poder enviado'],item:['◇','Item preparado'],clear_item:['◇','Item guardado'],
+ shot:['⊕','Disparo registrado'],clear_shot:['⊖','Disparo retirado'],
+ vote:['✓','Voto secreto registrado'],consent:['✓','Resposta enviada'],ready:['✓','Você está pronto'],pass:['✓','Você passou a vez']
+};
+function clearPlayerReceipt(){
+  clearTimeout(receiptTimer);receipt.hidden=true;receipt.classList.remove('in-flight');receipt.querySelector('.receipt-title').textContent='';
+}
+function confirmPlayer(op){
+  if(!state?.me||state.tv||!Object.hasOwn(playerReceipts,op))return;
+  const [emblem,message]=playerReceipts[op];
+  clearPlayerReceipt();
+  receipt.dataset.kind=op;receipt.querySelector('.receipt-emblem').textContent=emblem;
+  receipt.hidden=false;receipt.querySelector('.receipt-title').textContent=message;
+  void receipt.offsetWidth;receipt.classList.add('in-flight');
+  receiptTimer=setTimeout(clearPlayerReceipt,2700);
+}
 function updateCounters(){
   if(!state)return;
   const c=state.counts;
@@ -1846,7 +1893,7 @@ function render(force=false){
   if(formFocus&&!force)return;
   lastRender=key;
   if(!state){
-    root.className='';
+    root.className='';seenDossier='';clearPlayerReceipt();
     root.innerHTML='<div class="hero"><small>OPERAÇÃO DE DEDUÇÃO SOCIAL • 4 A 12 JOGADORES</small><h1>ARQUIVO<br><b>ZERO</b></h1><p>Descubra quem joga contra vocês. Ou minta melhor.</p></div><div class="grid">'+
     (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link que a organização te mandou. Depois é só digitar seu apelido.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+rules;
     return;
@@ -1860,7 +1907,7 @@ function render(force=false){
   if(p&&phase!=='lobby'){
     personal=part('SEU DOSSIÊ • SECRETO','<div class="role">'+esc(p.role)+'</div>'+(p.alive?'<p>'+(p.role==='Agente'?'Seu objetivo: descubra e elimine os infiltrados.':'Seu objetivo: faça os infiltrados igualarem ou superarem o número de agentes.')+'</p>':'')+(p.allies.length?'<p>Seus aliados: <b>'+esc(p.allies.join(', '))+'</b></p>':'')+(!p.alive?'<p class="danger">Se fudeu. Sua carreira acabou. Agora você só observa.</p>':''),p.role==='Infiltrado'?'infil':'agent');
     if(p.alive&&p.info&&phase!=='finished'){
-      personal+=part('INFORMAÇÃO PRIVADA',(p.report?'<h3>'+esc(p.report.title)+'</h3>':'')+'<p>'+esc(p.info)+'</p>'+(p.report?'<small>NÃO MOSTRE A TELA. CONTE DO SEU JEITO.</small>':''));
+      personal+=part('INFORMAÇÃO PRIVADA',(p.report?'<h3>'+esc(p.report.title)+'</h3>':'')+'<p>'+esc(p.info)+'</p>'+(p.report?'<small>NÃO MOSTRE A TELA. CONTE DO SEU JEITO.</small>':''),p.report?'private-file':'');
     }
     if(p.alive&&p.coverClues&&phase!=='finished'){
       personal+=part('COBERTURA • SÓ INFILTRADOS','<h3>Uma verdade e uma mentira</h3><p>Você pode contar uma, inventar outra ou ficar quieto.</p><p><b>Verdadeira:</b> '+esc(p.coverClues.truth)+'</p><p><b>Falsa:</b> '+esc(p.coverClues.lie)+'</p>','infil');
@@ -1899,7 +1946,14 @@ function render(force=false){
     const guide=(s.tvPowers||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
     root.innerHTML=publicBox+part('ANTES DE JOGAR','<p>Veja a tela real de um jogador, em menos de um minuto.</p>'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+(s.tvReveal||tvVictory(s)?part('ÚLTIMO RESULTADO',(s.tvReveal?btn('Rever animação','replay'):'')+(tvVictory(s)?btn('Rever vitória','replay-win'):'')):'')+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>O guia mostra os poderes que podem aparecer, não quem recebeu cada um.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>O jogo não mostra quem recebeu suprimentos.</p><div class="tv-guide">'+items+'</div>')+part('PARTICIPANTES',roster);
   }
-  else root.innerHTML=publicBox+'<div class="grid"><div>'+personal+host+'</div><div>'+part('PARTICIPANTES • '+s.players.length,roster)+rules+btn('Sair deste aparelho','leave','warn')+'</div></div>';
+  else {
+    root.innerHTML=publicBox+'<div class="grid"><div>'+personal+host+'</div><div>'+part('PARTICIPANTES • '+s.players.length,roster)+rules+btn('Sair deste aparelho','leave','warn')+'</div></div>';
+    const selectedFile=p?.alive&&p.report&&phase!=='finished'?s.code+':'+p.id+':'+s.round:'';
+    if(selectedFile&&selectedFile!==seenDossier){
+      root.querySelector('.private-file')?.classList.add('file-arrived');
+      seenDossier=selectedFile;
+    }
+  }
 }
 function inventoryUI(p,phase){
   if(!p.alive||!p.inventory)return '';
@@ -1931,7 +1985,7 @@ async function poll(){
 function setBusy(v){busy=v;root.setAttribute('aria-busy',String(v))}
 async function cmd(op,extras={}){
  if(busy||!sess)return;setBusy(true);
- try{state=await api('command',{code:sess.code,op,round:state.round,...extras});render(true)}
+ try{state=await api('command',{code:sess.code,op,round:state.round,...extras});render(true);confirmPlayer(op)}
  catch(e){tell(e.message)}finally{setBusy(false)}
 }
 root.addEventListener('submit',async event=>{
@@ -1940,7 +1994,7 @@ root.addEventListener('submit',async event=>{
    if(op==='action')state.me={...state.me,action:true};
    if(op==='item')state.me={...state.me,itemPlan:{itemId:'vest-demo',target:d.target}};
    if(op==='vote'){state.me={...state.me,vote:true};state.counts={...state.counts,votes:7};}
-   render(true);return;
+   render(true);confirmPlayer(op);return;
  }
  if(op==='item'){await cmd(op,{target:f.querySelector('select').value,itemSlot:Number(f.dataset.itemSlot)});return}
  if(['vote','action','shot'].includes(op)){await cmd(op,d);return}
@@ -1952,7 +2006,7 @@ root.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-op]');if(!b)return;
  const op=b.dataset.op;
  if(demoFrame){
-   if(op==='ready'&&state?.me){state.me={...state.me,ready:true};state.counts={...state.counts,ready:4};render(true);}
+   if(op==='ready'&&state?.me){state.me={...state.me,ready:true};state.counts={...state.counts,ready:4};render(true);confirmPlayer(op);}
    return;
  }
  if(op==='tutorial'){openTutorial('guide',true);return;}
@@ -1988,7 +2042,7 @@ function showQR(value){
 }
 let demoTimers=[];
 function runDemo(clip){
-  demoTimers.forEach(clearTimeout);demoTimers=[];
+  demoTimers.forEach(clearTimeout);demoTimers=[];clearPlayerReceipt();seenDossier='';
   if(noteDialog.open)noteDialog.close();
   if(noteKey)privateNotes.delete(noteKey);
   closeReveal();
@@ -2081,6 +2135,6 @@ if(demoFrame){
 }else{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
   render(true);poll();setInterval(()=>{if(!document.hidden)poll()},1800);
-  if(params.has('tutorial'))openTutorial(({abertura:'opening',disparos:'shots',expulsao:'expulsion',vitoria:'victory',cenas:'opening'})[params.get('tutorial')]||'guide');
+  if(params.has('tutorial'))openTutorial(({abertura:'opening',disparos:'shots',expulsao:'expulsion',vitoria:'victory',cenas:'opening',celular:'phone'})[params.get('tutorial')]||'guide');
 }
 </script></body></html>
