@@ -410,6 +410,7 @@ button.notebook-toggle{background:#e4c58d;border-color:#e4c58d;color:#1f1710;bor
 .member[data-eliminated=true] .member-identity{opacity:.67}
 .game-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,.81fr);align-items:start}
 .game-grid h2,.game-grid h3{scroll-margin-top:22px}
+.profile-refresh{margin-top:16px}
 .profile-entrance .profile-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:10px;margin-top:18px}
 .profile-entrance .profile-pick{min-width:0;background:linear-gradient(154deg,#2b3638,#172227);border-color:#5c6b60;padding:9px 6px}
 .profile-entrance .profile-pick[aria-pressed=true]{border-color:var(--brass);background:#3a4130}
@@ -1739,7 +1740,7 @@ module.exports = QRCode;
 }};var cache={};function req(id){if(id.startsWith("./"))id=id.slice(2);if(cache[id])return cache[id].exports;var m={exports:{}};cache[id]=m;defs[id](req,m,m.exports);return m.exports}return req("index")}());
 const root=document.querySelector('#app'), notice=document.querySelector('#notice'), signal=document.querySelector('#signal');
 const overlay=document.querySelector('#tv-reveal');
-let revealTimer, lastTVEvent="";
+let revealTimer;
 let stageSeen="",pipSeen="";
 function updateTVStage(){
   const el=document.querySelector('#tv-stage');
@@ -1939,13 +1940,12 @@ function closeReveal(){
 }
 function showTVEvent(e,manual=false){
   if(!state?.tv||!e)return;
-  const key='az-tv-reveal:'+state.code;
   if(!manual&&!demoFrame){
-    let earlier="";try{earlier=sessionStorage.getItem(key)||""}catch{}
-    if(earlier===e.id||lastTVEvent===e.id)return;
-    try{sessionStorage.setItem(key,e.id)}catch{}
+    if(hasSeenTV(state.code,e.id))return;
+    const key=state.code+':'+e.id;
+    seenTV.add(key);
+    try{sessionStorage.setItem('az-tv-reveal:'+state.code,JSON.stringify([...seenTVList(state.code),e.id].slice(-32)));}catch{}
   }
-  lastTVEvent=e.id;
   closeReveal();
   const round=document.querySelector('#tv-reveal-round'), icon=document.querySelector('#tv-reveal-icon'),
     name=document.querySelector('#tv-reveal-name'), caption=document.querySelector('#tv-reveal-caption'),
@@ -2073,20 +2073,25 @@ function profileFace(code,slot,img,name){
     '<span class="profile-face" aria-hidden="true">'+esc(String(name).trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())+'</span>';
 }
 async function refreshProfiles(){
-  if(!profileInvite||sess||demoFrame)return;
+  if(!profileInvite||sess||demoFrame||profileLoading||document.activeElement?.id==='profile-pin')return;
+  profileLoading=true;
   try{
     const h={};if(profileOrganizer)h.Authorization='Bearer '+profileOrganizer;
-    const out=await fetch(apiBase+'/api/profile-list?code='+encodeURIComponent(linkCode),{headers:h,cache:'no-store'});
+    const out=await boundedFetch(apiBase+'/api/profile-list?code='+encodeURIComponent(linkCode),{headers:h,cache:'no-store'});
     const data=await out.json();if(!out.ok)throw Error(data.error||'Não consegui abrir a lista.');
-    profileBoard=data;profileIssue="";if(!sess)render(true);
-  }catch(e){profileIssue=e.message;if(!sess)render(true);}
+    if(document.activeElement?.id==='profile-pin')return;
+    const changed=JSON.stringify(profileBoard)!==JSON.stringify(data);
+    profileBoard=data;profileIssue="";
+    if(!sess&&changed)render(true);
+  }catch(e){profileIssue=e.message;if(!sess&&!profileBoard)render(true);else if(!sess)tell(e.message);}
+  finally{profileLoading=false;}
 }
 function profileEntry(){
   if(!profileBoard)return part('CONVITE COM PERFIS','<h2>Escolha seu perfil</h2><p>'+esc(profileIssue||'Buscando os perfis da sala…')+'</p>'+(profileIssue?btn('Tentar de novo','retry-profiles'):''));
   const list=profileBoard.profiles.map(q=>'<button type="button" class="profile-pick" data-op="choose-profile" data-slot="'+esc(q.id)+'" aria-pressed="'+(q.id===selectedSlot)+'" '+(q.reserved?'disabled':'')+'>'+profileFace(linkCode,q.id,q.portrait,q.name)+'<strong>'+esc(q.name)+'</strong><small>'+(q.reserved?'Organização':q.occupied?'Já entrou • voltar':'Escolher perfil')+'</small></button>').join('');
   const q=profileBoard.profiles.find(q=>q.id===selectedSlot&&!q.reserved);
   const form=q?'<form class="profile-claim-form" id="claim"><h3>'+esc(q.name)+'</h3><label for="profile-pin">'+(q.occupied?'Seu PIN de dois dígitos':'Crie seu PIN de dois dígitos')+'</label><input id="profile-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="2" minlength="2" pattern="[0-9]{2}" required><input type="hidden" name="slot" value="'+esc(q.id)+'"><button>Entrar como '+esc(q.name)+'</button></form>':'';
-  return part('CREDENCIAIS DA OPERAÇÃO','<h2>Escolha seu perfil</h2><p>Toque no seu apelido. Cada perfil fica vinculado a um navegador.</p><div class="profile-list">'+list+'</div>'+form,'profile-entrance');
+  return part('CREDENCIAIS DA OPERAÇÃO','<h2>Escolha seu perfil</h2><p>Toque no seu apelido. Cada perfil fica vinculado a um navegador.</p><div class="profile-list">'+list+'</div>'+form+'<div class="row profile-refresh">'+btn('Atualizar perfis','retry-profiles')+'</div>','profile-entrance');
 }
 function sundayLink(code,organizer){
   const u=new URL(location.pathname,location.origin);
@@ -2100,6 +2105,33 @@ function profilePlanner(){
   return part('SALA COM PERFIS','<h2>Preparar sala reservada</h2>'+links);
 }
 let sess=null,state=null,busy=false,network=false,polling=false,lastRender="",noticeTimer,conns=0;
+let requestEpoch=0, renderedTurn="", profileLoading=false;
+function updateEpoch(v){if(v)requestEpoch++;}
+function phaseKey(s){return s?s.code+':'+s.round+':'+s.phase:'';}
+function seenTVList(code){
+  let list=[];
+  try{
+    const stored=sessionStorage.getItem('az-tv-reveal:'+code);
+    if(stored)list=stored.startsWith('[')?JSON.parse(stored):[stored];
+  }catch{}
+  return Array.isArray(list)?list:[];
+}
+const seenTV=new Set();
+function hasSeenTV(code,id){return seenTV.has(code+':'+id)||seenTVList(code).includes(id);}
+function autoTVEvent(s){
+  if(!s?.tv)return null;
+  const e=s.tvReveal;
+  if(s.phase==='finished'){
+    // The deciding ballot is still a result. Don't skip directly to the credits.
+    if(e?.round===s.round&&e.kind==='vote'){
+      if(!hasSeenTV(s.code,e.id))return e;
+      if(!overlay.hidden&&overlay.dataset.mode==='vote')return null;
+    }
+    return tvVictory(s);
+  }
+  return tvOpening(s)||(!e||e.round!==s.round?null:
+    (s.phase==='reveal'||(s.phase==='result'&&e.kind==='vote')||(s.phase==='discussion'&&e.kind==='stalemate'))?e:null);
+}
 if(!demoFrame){try{sess=JSON.parse(localStorage.getItem('az-session-v1'))}catch{}}
 if(fragment.has('tv')&&linkCode){sess={code:linkCode,token:fragment.get('tv'),tv:true}}
 if(sess&&linkCode&&sess.code!==linkCode.toUpperCase())sess=null;
@@ -2231,7 +2263,7 @@ function updateTeamShots(){
 }
 function render(force=false){
   syncNotebook();syncSense();
-  if(state?.tv)showTVEvent(tvVictory(state)||tvOpening(state)||state.tvReveal);else closeReveal();
+  if(state?.tv)showTVEvent(autoTVEvent(state));else closeReveal();
   updateCounters();
   updateTeamShots();
   updateTVStage();
@@ -2239,8 +2271,10 @@ function render(force=false){
   const key=JSON.stringify(state?{...state,counts:undefined,teamShots:undefined}:null);
   if(!force&&key===lastRender)return;
   const formFocus=document.activeElement?.matches('input, select')&&root.contains(document.activeElement);
-  if(formFocus&&!force)return;
-  lastRender=key;
+  const turn=phaseKey(state);
+  // Keep an unfinished choice during updates in the same phase, not after advancing.
+  if(formFocus&&!force&&turn===renderedTurn)return;
+  lastRender=key;renderedTurn=turn;
   if(!state){
     root.className=profileInvite&&!sess?'profiles':params.get('preparar')==='perfis'?'planner':'home';seenDossier='';clearPlayerReceipt();
     if(profileInvite&&!sess){root.innerHTML=profileEntry();return;}
@@ -2272,7 +2306,7 @@ function render(force=false){
       if(s.teamShots)personal+=part('CONSELHO DOS INFILTRADOS • SÓ A EQUIPE','<h3>Estratégia em equipe</h3><p>O painel muda quando um aliado muda de alvo.</p>'+s.teamShots.map(q=>'<div class="member"><span>'+esc(q.name)+(q.id===p.id?' (você)':'')+'</span><span class="muted" data-team-slot="'+esc(q.id)+'">'+esc(teamShotLabel(q))+'</span></div>').join(''),'infil');
       if(!p.action&&!p.shot&&!p.passed)personal+=part('NÃO VAI AGIR?',btn('Passar nesta rodada','pass'));
     }
-    if(p.alive&&phase!=='finished')personal+=inventoryUI(p,phase);
+    if(p.alive&&s.round>=4&&phase!=='finished')personal+=inventoryUI(p,phase);
     if(p.alive&&phase==='consent')personal+=part('DECISÃO DO GRUPO',p.banned?'<p>Você não pode responder à consulta. Se abrir votação, pode votar normalmente.</p>':p.consent!==null?'<p>✓ Resposta registrada.</p>':'<p>Quer abrir uma votação de eliminação?</p><div class="row">'+btn('Sim, quero votar','yes','')+btn('Não','no')+'</div>');
     if(p.alive&&phase==='vote')personal+=part('VOTO SECRETO',p.vote?'<p>✓ Voto registrado. Aguarde os demais.</p>':targetForm('vote',false,true),'phase-lead');
   }
@@ -2324,21 +2358,42 @@ function targetForm(op,self,abstain){
  let opts=state.players.filter(q=>q.alive&&(self||q.id!==state.me.id)).map(q=>'<option value="'+esc(q.id)+'" '+(op==='shot'&&q.id===state.me.shot?'selected':'')+'>'+esc(q.name)+(q.id===state.me.id?' (você)':'')+'</option>').join('');
  return '<form id="'+op+'"><label for="'+op+'-target">'+(abstain?'Seu voto':op==='shot'?'Alvo do disparo':'Escolha o alvo')+'</label><select name="target" id="'+op+'-target" required><option value="">Selecione</option>'+opts+(abstain?'<option value="abstain">Voto nulo</option>':'')+'</select><button>'+ (abstain?'Registrar voto':op==='shot'?(state.me.shot?'Alterar disparo':'Confirmar disparo'):'Usar habilidade')+'</button></form>';
 }
+async function boundedFetch(path,options,timeout=12000){
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),timeout);
+ try{return await fetch(path,{...options,signal:controller.signal});}
+ catch(e){throw Error(e.name==='AbortError'?'A conexão demorou. Confira o sinal e tente de novo.':'Sem conexão com a sala. Confira a internet e tente de novo.');}
+ finally{clearTimeout(timer);}
+}
 async function api(op,payload){
  const path=apiBase+'/api/'+op+(op==='state'?'?code='+encodeURIComponent(sess.code):'');
  const headers={};if(sess?.token)headers.Authorization='Bearer '+sess.token;if(payload)headers['Content-Type']='application/json';
- const res=await fetch(path,{headers,method:payload?'POST':'GET',body:payload?JSON.stringify(payload):undefined,cache:'no-store'});
+ const res=await boundedFetch(path,{headers,method:payload?'POST':'GET',body:payload?JSON.stringify(payload):undefined,cache:'no-store'});
  let data;try{data=await res.json()}catch{throw Error('O servidor não respondeu. Abra o link no navegador e tente de novo.')}
  if(!res.ok)throw Object.assign(Error(data.error||'Não consegui conectar.'),{status:res.status});return data;
 }
 async function poll(){
- if(!sess||busy||polling)return;polling=true;const current=sess;
- try{let next=await api('state');if(sess!==current||busy)return; state=next;signal.textContent='SALA CONECTADA';network=true;conns=0;render()}
- catch(e){if(sess!==current)return;if([401,404].includes(e.status)){if(!current.tv){sess=null;storeSession()}state=null;render(true);tell(e.message);if(current.tv)sess=null}
- else if(++conns>=2){signal.textContent='RECONECTANDO…';if(network)tell('Conexão instável. A sessão será retomada quando a rede voltar.');network=false}}
- finally{polling=false}
+ if(!sess||busy||polling)return;
+ polling=true;const current=sess,epoch=requestEpoch;
+ const stale=()=>sess!==current||busy||epoch!==requestEpoch;
+ try{
+   const next=await api('state');
+   if(stale())return;
+   state=next;signal.textContent='SALA CONECTADA';network=true;conns=0;render();
+ }catch(e){
+   if(stale())return;
+   if([401,404].includes(e.status)){
+     sess=null;
+     if(!current.tv)storeSession();
+     state=null;network=false;signal.textContent='SALA DESCONECTADA';render(true);tell(e.message);
+     if(profileInvite)void refreshProfiles();
+   }else if(++conns>=2){
+     signal.textContent='RECONECTANDO…';
+     if(network)tell('Conexão instável. A sessão será retomada quando a rede voltar.');
+     network=false;
+   }
+ }finally{polling=false;}
 }
-function setBusy(v){busy=v;root.setAttribute('aria-busy',String(v))}
+function setBusy(v){updateEpoch(v);busy=v;root.setAttribute('aria-busy',String(v))}
 async function cmd(op,extras={}){
  if(busy||!sess)return;setBusy(true);
  try{state=await api('command',{code:sess.code,op,round:state.round,...extras});render(true);confirmPlayer(op)}
@@ -2400,6 +2455,11 @@ root.addEventListener('click',async e=>{
    if(back){location.assign(back);return;}
    history.replaceState(null,'',location.pathname);signal.textContent='CENTRAL DE INVESTIGAÇÃO';render(true)
  }else if(op==='abort'){if(confirm('Encerrar para todo mundo, sem vencedor?'))await cmd('abort')}
+ else if(op==='resolve'){
+   const left=state.players.filter(q=>q.alive).length-state.counts.actions;
+   if(left>0&&!confirm('Ainda '+(left===1?'falta 1 pessoa':'faltam '+left+' pessoas')+' escolher. Resolver ações mesmo assim?'))return;
+   await cmd('resolve');
+ }
  else if(op==='yes'||op==='no')await cmd('consent',{yes:op==='yes'});
  else await cmd(op);
 });
@@ -2511,7 +2571,7 @@ if(demoFrame){
     }
   });
 }else{
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(profileInvite&&!sess&&!busy)void refreshProfiles();else void poll()}});
   render(true);if(profileInvite&&!sess)refreshProfiles();
   if(profileInvite)window.addEventListener('hashchange',()=>{
     if(!sess&&(new URLSearchParams(location.hash.slice(1)).get('organizar')||'')!==profileOrganizer)location.reload();
