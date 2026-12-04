@@ -466,11 +466,65 @@ button.notebook-toggle{background:#e4c58d;border-color:#e4c58d;color:#1f1710;bor
 @keyframes az-seat-in{from{opacity:.42;transform:translateY(8px) scale(.96);border-color:#f2d89d;box-shadow:inset 0 0 19px #eed4a03d}to{opacity:1;transform:none}}
 @media(max-width:720px){.tv-lobby{grid-template-columns:1fr}.tv-invite{width:100%}.tv-invite canvas{width:min(52vw,160px)}}
 @media(prefers-reduced-motion:reduce){.tv-seat.new{animation:none!important}}
+#reel[hidden],#reel [hidden]{display:none!important}
+body.reel-mode>.shell,body.reel-mode>#tv-tutorial{display:none}
+.reel-page{max-width:1220px;margin:auto;padding:clamp(15px,4vw,45px);color:var(--ink)}
+.reel-top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding:0 0 13px}
+.reel-top small,.reel-kicker{color:var(--brass);letter-spacing:.13em}
+.reel-top a{color:var(--ink);font-size:.9rem;text-underline-offset:3px}
+.reel-head{padding:clamp(19px,4vw,45px) 0 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.36fr);gap:20px;align-items:end}
+.reel-head h1{font:700 clamp(2.4rem,6.1vw,5.5rem)/.98 Georgia,serif;letter-spacing:-.052em;margin:7px 0 11px}
+.reel-head h1 em{font-weight:inherit;color:var(--brass)}
+.reel-head p{max-width:61ch;margin:0;color:#d6dfd8}
+.reel-head aside{border:1px solid #6a7865;border-radius:12px;padding:11px 13px;color:#dae9cf;font-size:.88rem}
+.reel-list{display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:11px 2px 8px;scrollbar-color:#687968 #18231e}
+.reel-list button{flex:0 0 auto;font-size:.83rem;font-weight:700;padding:7px 10px;min-height:40px}
+.reel-list button[aria-current=step]{border-color:var(--brass);background:var(--brass);color:#221c14}
+.reel-chapter{border:1px solid #667664;border-radius:17px;background:linear-gradient(127deg,#24382e,#1a2828 70%);padding:clamp(14px,3vw,27px);margin:7px 0 13px}
+.reel-chapter h2{font:700 clamp(1.75rem,4vw,3.05rem)/1.08 Georgia,serif;margin:6px 0 8px}
+.reel-chapter p{max-width:82ch;margin:0;color:#ecf3e9}
+.reel-proof{border-left:2px solid var(--brass);padding:3px 0 3px 11px;margin:13px 0 0;color:#f3d9aa;max-width:79ch;line-height:1.45}
+.reel-controls,.reel-foot,.reel-label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.reel-controls{margin:10px 0 13px}
+.reel-foot{margin-top:14px}
+.reel-layout{display:grid;grid-template-columns:minmax(295px,.76fr) minmax(0,1.24fr);gap:12px;align-items:start}
+.reel-view{border:1px solid #60756b;border-radius:13px;overflow:hidden;background:#131d20}
+.reel-label{padding:9px 11px;background:#20312b;color:#ecdbb4;font-size:.85rem;border-bottom:1px solid #60756b}
+.reel-label small{color:#c1d1c5;font-family:inherit;letter-spacing:0;font-size:.77rem}
+.reel-view iframe{display:block;width:100%;height:465px;border:0;background:#121d1d}
+.reel-mode .reel-pov button{min-height:39px;font-size:.84rem}
+.reel-pov button[aria-pressed=true]{background:#deebc7;border-color:#deebc7;color:#1b2a1e}
+body.reel-child .shell{padding:13px 12px 50px}
+body.reel-child .shell>footer,body.reel-child .shell>header{display:none}
+body.reel-child .tv-public-panel,body.reel-child .tv-layout{display:none}
+body.reel-child .tv-reveal-stage{padding:12px!important}
+body.reel-child .tv-cast-card{width:clamp(41px,8.6vw,74px)}
+body.reel-child .tv-reveal .reveal-name{font-size:clamp(1.6rem,7.9vw,4.2rem)!important}
+@media(max-width:780px){
+ .reel-head,.reel-layout{grid-template-columns:1fr}
+ .reel-head{gap:10px}.reel-head aside{padding:8px 10px}
+ .reel-view iframe{height:410px}
+ .reel-view[data-side=tv]{order:-1}
+ .reel-view[data-side=tv] iframe{height:340px}
+}
 </style></head><body><div class="shell">
 <header><span class="header-edition"><span class="brand-seal" aria-hidden="true">Ø</span><span><span class="brand">ARQUIVO ZERO</span><small>JOGO DE DEDUÇÃO</small></span></span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
 <div id="sense-controls" class="sense-control" hidden><small>Áudio das cenas na TV</small><button id="tv-sound" type="button" class="alt" aria-pressed="false">Ativar som</button><button id="haptics-control" type="button" class="alt" aria-pressed="false" hidden>Ativar vibração</button></div>
 <aside id="tv-stage" class="tv-stage" hidden><div class="tv-stage-top"><span>TRANSMISSÃO DA SALA</span><span class="tv-phase-code"></span></div><strong class="tv-stage-title"></strong><div class="tv-stage-line"></div><div class="tv-meter" role="progressbar" aria-valuemin="0" hidden><div class="tv-meter-summary" aria-hidden="true"><span></span><output></output></div><div class="tv-pips" aria-hidden="true"></div></div></aside><main id="app"></main><div class="notices"><p class="notice" id="notice" role="status"></p></div>
 <footer><small>CONFIDENCIAL • NÃO MOSTRE SEU DOSSIÊ</small></footer></div>
+<section id="reel" class="reel-page" aria-labelledby="reel-title" hidden>
+ <div class="reel-top"><small>ARQUIVO ZERO / ENSAIO GUIADO</small><a href="./">Voltar ao jogo</a></div>
+ <div class="reel-head"><div><h1 id="reel-title">Uma rodada, <em>por dentro.</em></h1><p>O que cada lado vê, o que a TV conta e o que fica só na suspeita.</p></div><aside>Elenco fictício. Os botões simulam as ações, sem mexer na sua partida.</aside></div>
+ <nav id="reel-list" class="reel-list" aria-label="Etapas do ensaio"></nav>
+ <article class="reel-chapter" aria-live="polite"><small class="reel-kicker" id="reel-round"></small><h2 id="reel-name"></h2><p id="reel-line"></p><div class="reel-proof" id="reel-proof" hidden></div></article>
+ <div class="reel-controls"><div class="row reel-pov" role="group" aria-label="Qual celular mostrar"><button type="button" class="alt" data-pov="agent">Celular de uma agente</button><button type="button" class="alt" data-pov="infil">Celular de um infiltrado</button></div><div class="row"><button type="button" class="alt" id="reel-sound" aria-pressed="false">Ativar som</button><button type="button" class="alt" id="reel-replay">Rever etapa</button><button type="button" id="reel-next">Avançar</button></div></div>
+ <div class="reel-layout">
+  <section class="reel-view" data-side="phone" aria-label="Tela privada"><div class="reel-label"><strong>CELULAR / SÓ O JOGADOR VÊ</strong><small id="reel-player"></small></div><iframe id="reel-phone" title="Celular do jogador na simulação"></iframe></section>
+  <section class="reel-view" data-side="tv" aria-label="Tela pública"><div class="reel-label"><strong>TV / TODO MUNDO VÊ</strong><small>Sem papéis até o fim</small></div><iframe id="reel-tv" title="TV da partida simulada"></iframe></section>
+ </div>
+ <div class="reel-foot"><button type="button" class="alt" id="reel-back">Etapa anterior</button><a href="?tutorial=cenas" class="chip">Galeria de cenas</a></div>
+</section>
+
 <div id="op-receipt" class="op-receipt" role="status" aria-live="polite" hidden><span class="receipt-emblem" aria-hidden="true"></span><div><small class="receipt-mark" aria-hidden="true">CONFIRMAÇÃO PRIVADA</small><strong class="receipt-title"></strong></div></div>
 <button type="button" id="notebook-open" class="notebook-toggle" aria-haspopup="dialog" hidden>Anotações</button>
 <dialog id="notebook" class="card notebook" aria-labelledby="notebook-title">
@@ -2176,7 +2230,7 @@ function phaseRail(phase){
 }
 const rules='<details class="card"><summary>Como jogar</summary><ol><li>A organização cria a sala e também joga. De 4 a 12 pessoas entram pelo convite, só com um apelido; com 9, são 6 agentes e 3 infiltrados.</li><li>Rodada 1: cada um vê só o próprio papel. Infiltrados conhecem seus aliados. Ninguém sai.</li><li>Da 2ª rodada em diante: relatórios privados e disparo normal dos infiltrados. Cada infiltrado recebe também uma pista verdadeira e uma falsa. Ele decide se quer contar alguma. Não mostrem a tela.</li><li>Não há voto para expulsar nas três primeiras rodadas. Itens, incluindo bala extra, só a partir da 4ª.</li><li>Conversem à vontade. Quando a maioria das pessoas ativas tocar em Pronto, o jogo avança sozinho. Com 9, são 5.</li><li>Da 2ª rodada em diante, cada infiltrado pode indicar um alvo em segredo ou, se recebeu um poder, usar esse poder. Só o alvo mais escolhido recebe o disparo da equipe. Uma bala extra do inventário é separada. Empate cancela o ataque. Colete, fumaça e guarda-costas podem mudar o resultado. O nome de quem saiu no ataque aparece antes da conversa. Itens são separados do poder. Uma bala extra pode atingir outro alvo; não há votação de eliminação quando alguém já saiu no ataque. A votação secreta fecha quando todos os ativos votarem, inclusive com voto nulo. Empate não tira ninguém.</li><li>Agentes vencem ao eliminar todos os infiltrados. Infiltrados vencem ao igualar ou ultrapassar os agentes. A vitória espera a conversa. Na TV opcional, os papéis só aparecem no fim.</li></ol></details>';
 const mobileHaptics=document.querySelector('#haptics-control'), settings=document.querySelector('#sense-controls');
-const tvSound=document.querySelector('#tv-sound'), tutorialSound=document.querySelector('#tutorial-sound');
+const tvSound=document.querySelector('#tv-sound'), tutorialSound=document.querySelector('#tutorial-sound'), reelSound=document.querySelector('#reel-sound');
 const audioType=window.AudioContext||window.webkitAudioContext;
 let soundOn=false, hapticsOn=false, audioCtx=null, soundBus=null;
 const tracks={
@@ -2204,7 +2258,7 @@ function soundCue(name){
   }
 }
 function updateSoundButtons(){
-  for(const b of [tvSound,tutorialSound]){
+  for(const b of [tvSound,tutorialSound,reelSound]){
     b.hidden=!audioType;
     b.setAttribute('aria-pressed',String(soundOn));
     b.textContent=soundOn?'Som: ligado':'Ativar som';
@@ -2223,7 +2277,7 @@ async function toggleSound(){
     soundBus.gain.value=.72;soundOn=true;updateSoundButtons();soundCue('check');
   }catch{soundOn=false;updateSoundButtons();}
 }
-for(const b of [tvSound,tutorialSound])b.addEventListener('click',toggleSound);
+for(const b of [tvSound,tutorialSound,reelSound])b.addEventListener('click',toggleSound);
 updateSoundButtons();
 window.addEventListener('message',e=>{
   if(!tutorial.hidden&&e.origin===location.origin&&e.source===tutorialFrame.contentWindow&&e.data?.azSoundCue)soundCue(e.data.azSoundCue);
@@ -2245,6 +2299,127 @@ function syncSense(){
   tvSound.hidden=!isTV||!audioType;
   mobileHaptics.hidden=!canVibrate;
 }
+
+const reel=document.querySelector('#reel'), reelPhone=document.querySelector('#reel-phone'),reelTV=document.querySelector('#reel-tv');
+const reelChapters=[
+ {id:'actions',label:'Ações',round:4,phase:'actions',title:'Cada pessoa faz a sua jogada.',line:'Nina consegue preparar o colete pra Luna. Theo escolhe um alvo; só os outros infiltrados veem em quem ele mirou.',proof:'Compare os dois celulares. Na TV só aparece o número de ações enviadas.'},
+ {id:'shield',label:'Revelação',round:4,phase:'reveal',title:'O disparo veio. O colete segurou.',line:'Antes de alguém falar, a TV mostra Luna sendo protegida. Do lado dos celulares, o jogo aguarda a revelação.',proof:'A TV mostra o resultado, mas não diz quem entregou o colete.'},
+ {id:'talk',label:'Discussão',round:4,phase:'discussion',title:'Agora é hora de juntar as versões.',line:'Ninguém saiu. Cada pessoa pode contar o que viu, blefar ou guardar a informação. Toque em Pronto quando acabar.',proof:'Pode abrir Anotações no celular e escrever uma suspeita só pra você.'},
+ {id:'consent',label:'Abrir voto?',round:4,phase:'consent',title:'O grupo decide se quer votar.',line:'A maioria escolhe se abre a votação. Nesse ensaio, decidiram abrir.',proof:'Essa etapa só pode acontecer a partir da rodada 4 e não abre se alguém já saiu pelo disparo naquela rodada.'},
+ {id:'vote',label:'Votação',round:4,phase:'vote',title:'O último voto encerra a apuração.',line:'Já chegaram oito votos. No celular, escolha um nome ou Voto nulo. Na TV aparece quantos votaram, não em quem.',proof:'O roteiro já tem uma maioria; seu clique demonstra o voto secreto.'},
+ {id:'expel',label:'Expulsão',round:4,phase:'result',title:'Davi saiu. O papel dele não aparece.',line:'O carimbo da TV mostra quem saiu na votação. A sala não anuncia nem a equipe dele nem quem vai receber um item.',proof:'Espere a próxima rodada para procurar uma consequência. Ainda não dá pra afirmar qual lado perdeu alguém.'},
+ {id:'supply',label:'Item secreto',round:5,phase:'actions',title:'Na rodada seguinte, Theo recebe bala extra.',line:'Troque para o celular do Theo e confira o Inventário. No celular da Nina e na TV, não existe aviso de que Theo ganhou algo.',proof:'O lado oposto ao expulsado pode ganhar um item, mas a rodada também pode sortear suprimentos normalmente. O aviso privado não diz de onde o item veio.'},
+ {id:'double',label:'Dois disparos',round:5,phase:'reveal',title:'Agora as peças começam a encaixar.',line:'A TV mostra dois disparos. Luna e Caio saem, um de cada vez. Só depois o grupo volta a conversar.',proof:'Dois disparos sugerem uma bala extra. Pra ligar isso ao Davi, ainda precisa descobrir de onde veio o item e quem usou. Qualquer equipe pode usar, e o item pode ter vindo de um sorteio normal ou estar guardado.'},
+ {id:'lastTalk',label:'Última conversa',round:5,phase:'discussion',title:'Ainda tem conversa antes da vitória.',line:'Não há nova votação nesta rodada, porque houve eliminações. O grupo pode discutir os dois disparos antes de marcar Pronto.',proof:'O que mudou? Antes, teve uma expulsão sem papel revelado. Agora, o padrão dos disparos dá uma pista para investigar.'},
+ {id:'infilWin',label:'Infiltrados vencem',round:5,phase:'finished',title:'Os infiltrados empataram em número.',line:'Depois da conversa, a TV anuncia a vitória. Nos créditos você confirma que Davi era agente e vê os papéis de todos.',proof:'Neste roteiro, a bala veio da expulsão. Numa partida real, os papéis no final confirmam a equipe do Davi, mas não revelam de onde veio cada item.'},
+ {id:'agentWin',label:'Agentes vencem',round:6,phase:'finished',title:'Outro final: os agentes eliminam o último infiltrado.',line:'É um desfecho alternativo. Veja a TV mostrar a expulsão do Theo primeiro. Os créditos com os papéis aparecem depois.',proof:'A equipe dos agentes vence quando não sobra nenhum infiltrado.'},
+];
+let reelIndex=0,reelPov='agent',reelNextTimer=0;
+const reelGet=id=>document.querySelector('#reel-'+id);
+function reelFrameURL(c,side){
+  const u=new URL(location.pathname,location.origin);
+  u.searchParams.set('demo-frame','1');u.searchParams.set('ensaio',c.id);
+  u.searchParams.set('lado',side==='tv'?'tv':reelPov);
+  return u.href;
+}
+function reelPaint({phoneOnly=false}={}){
+  const c=reelChapters[reelIndex];
+  for(const b of reel.querySelectorAll('[data-pov]'))b.setAttribute('aria-pressed',String(b.dataset.pov===reelPov));
+  reelGet('player').textContent=reelPov==='agent'?'Nina • Agente':'Theo • Infiltrado';
+  reelPhone.src=reelFrameURL(c,'phone');
+  if(phoneOnly)return;
+  clearTimeout(reelNextTimer);
+  reelGet('round').textContent='RODADA '+c.round+'  /  '+(reelIndex+1)+' DE '+reelChapters.length;
+  reelGet('name').textContent=c.title;reelGet('line').textContent=c.line;
+  reelGet('proof').hidden=!c.proof;reelGet('proof').textContent=c.proof||'';
+  for(const b of reelGet('list').children){if(Number(b.dataset.step)===reelIndex)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');}
+  const b=reelGet('list').querySelector('[aria-current=step]');b?.scrollIntoView({block:'nearest',inline:'nearest'});
+  reelGet('back').disabled=reelIndex===0;reelGet('next').textContent=reelIndex===reelChapters.length-1?'Voltar ao início':'Avançar';
+  reelTV.src=reelFrameURL(c,'tv');
+}
+function startReel(){
+  document.body.classList.add('reel-mode');
+  reel.hidden=false;
+  reelGet('list').innerHTML=reelChapters.map((c,i)=>'<button class="alt" type="button" data-step="'+i+'">'+c.label+'</button>').join('');
+  reel.addEventListener('click',e=>{
+    const chapter=e.target.closest('button[data-step]'), pov=e.target.closest('button[data-pov]');
+    if(chapter){reelIndex=Number(chapter.dataset.step);reelPaint();}
+    if(pov&&pov.dataset.pov!==reelPov){reelPov=pov.dataset.pov;reelPaint({phoneOnly:true});}
+  });
+  reelGet('next').addEventListener('click',()=>{reelIndex=(reelIndex+1)%reelChapters.length;reelPaint();});
+  reelGet('back').addEventListener('click',()=>{reelIndex=Math.max(0,reelIndex-1);reelPaint();});
+  reelGet('replay').addEventListener('click',()=>{
+    const current=reelTV.src;
+    reelPaint();
+    if(reelTV.src===current){reelTV.src=current;}
+  });
+  const chapter=params.get('etapa');
+  reelIndex=Math.max(0,reelChapters.findIndex(c=>c.id===chapter));
+  reelPaint();
+}
+const reelNames=['Nina','Theo','Luna','Davi','Maya','Caio','Iris','Léo','Jade'];
+const reelInfil=[1,4,7];
+function reelState(c,side){
+  const tv=side==='tv', infiltrator=side==='infil', current=infiltrator?1:0;
+  const out=c.id==='agentWin'?[3,4,7,1]:c.id==='double'?[3]:['lastTalk','infilWin'].includes(c.id)?[3,2,5]:['expel','supply'].includes(c.id)?[3]:[];
+  const players=reelNames.map((name,i)=>({name,id:'p'+i,alive:!out.includes(i),...(c.phase==='finished'?{role:reelInfil.includes(i)?'Infiltrado':'Agente'}:{})}));
+  const title=c.round===4?'Vínculo':'Linha do tempo';
+  const actor=players[current];
+  const me={...actor,role:infiltrator?'Infiltrado':'Agente',allies:infiltrator?['Maya','Léo']:[],
+    info:c.phase==='reveal'||c.phase==='finished'?null:c.round===4?'Theo e Maya estão na mesma equipe.':'Compare o resultado dos disparos com o que aconteceu na votação anterior.',
+    report:{title},
+    power:infiltrator?'':'Guarda-costas',
+    powerText:'Escolha outra pessoa para proteger do disparo desta rodada.',
+    canShoot:infiltrator,
+    consent:null,ready:false,vote:'',
+    coverClues:infiltrator?{truth:'Maya e Léo estão na mesma equipe.',lie:'Luna e Jade estão em equipes diferentes.'}:null,
+    inventory:c.id==='supply'&&infiltrator?[{id:'ammo-demo',name:'Bala extra',text:'Escolha um alvo diferente ou mantenha o mesmo. O disparo do item é separado.',self:false}]:
+       c.round===4&&!infiltrator&&c.id==='actions'?[{id:'vest-demo',name:'Colete',text:'Use em você ou em outra pessoa.',self:true}]:[],
+    inbox:c.id==='supply'&&infiltrator?['Suprimento recebido: Bala extra.']:[]};
+  const count=players.filter(p=>p.alive).length;
+  const publicText=({actions:'Cada jogador escolhe em segredo.',shield:'Aguarde a cena terminar. A conversa abre logo depois.',talk:'O colete segurou o disparo. Ninguém saiu.',consent:'A maioria já encerrou a conversa.',vote:'A maioria abriu a votação secreta.',expel:'Davi saiu por votação. O cargo segue em sigilo.',supply:'Ações secretas da nova rodada.',double:'Aguarde a cena terminar. A conversa abre logo depois.',lastTalk:'Luna e Caio saíram. Não haverá votação de eliminação nesta rodada.',infilWin:'Terminou a conversa. Os infiltrados venceram.',agentWin:'Desfecho alternativo. A última votação decidiu o jogo.'})[c.id];
+  return {tv,expected:9,code:'ENSAIO',profileRoom:false,round:c.round,phase:c.phase,players,me:tv?null:me,
+    publicText,winner:c.id==='infilWin'?'Infiltrados':c.id==='agentWin'?'Agentes':'',
+    teamShots:!tv&&infiltrator&&c.phase==='actions'?[{id:'p1',name:'Theo',target:''},{id:'p4',name:'Maya',target:'Luna'},{id:'p7',name:'Léo',target:'Luna'}]:null,
+    counts:{actions:5,ready:3,need:Math.floor(count/2)+1,consents:2,eligible:count,votes:c.id==='vote'?8:0,ballotTotal:count}};
+}
+function runReel(c,side){
+  document.body.classList.add('reel-child');signal.textContent='ENSAIO • FICTÍCIO';
+  state=reelState(c,side);render(true);
+  if(side==='tv'){
+    if(c.id==='shield'||c.id==='double'){
+      const hit=target=>({target,outcome:'hit',name:target,caption:target+' saiu. O papel segue em sigilo.'});
+      const scenes=c.id==='shield'?[{target:'Luna',outcome:'vest',name:'Luna',caption:'O colete segurou. Luna continua no jogo.'}]:[hit('Luna'),hit('Caio')];
+      showTVEvent({id:c.id,kind:'shot',round:c.round,scenes},true);
+    }
+    if(c.id==='infilWin')showTVEvent(tvVictory(state),true);
+    if(c.id==='expel'||c.id==='agentWin'){
+      const final=c.id==='agentWin';
+      showTVEvent({id:c.id,round:c.round,kind:'vote',name:final?'Theo':'Davi',caption:'Saiu por votação. O papel segue em sigilo.'},true);
+      if(final)setTimeout(()=>showTVEvent(tvVictory(state),true),5400);
+    }
+    addEventListener('message',e=>{
+      if(e.source!==parent||e.origin!==location.origin||e.data?.azReelCount!=='vote'||c.id!=='vote')return;
+      state.counts.votes=state.counts.ballotTotal;updateTVStage();
+      const label=document.querySelector('[data-counter="missing"]');if(label)label.textContent='Todos votaram';
+    });
+  }else{
+    const selector=({actions:side==='infil'?'#shot':'#action',talk:'button[data-op="ready"]',consent:'.phase-lead button[data-op="yes"],button[data-op="yes"]',vote:'#vote',supply:side==='infil'?'.inventory-unit':'.strip',lastTalk:'button[data-op="ready"]'})[c.id];
+    if(selector){
+      const target=document.querySelector(selector);
+      if(target){target.closest('.card')?.classList.add('demo-focus');window.scrollTo(0,window.scrollY+target.getBoundingClientRect().top-92);}
+    }
+  }
+}
+window.addEventListener('message',e=>{
+  if(reel.hidden||e.origin!==location.origin)return;
+  if(e.source===reelTV.contentWindow&&e.data?.azSoundCue)soundCue(e.data.azSoundCue);
+  if(e.source===reelPhone.contentWindow&&e.data?.azReelVote&&reelChapters[reelIndex].id==='vote'){
+    reelTV.contentWindow.postMessage({azReelCount:'vote'},location.origin);
+    clearTimeout(reelNextTimer);
+    reelNextTimer=setTimeout(()=>{reelIndex++;reelPaint();},1900);
+  }
+});
 
 const receipt=document.querySelector('#op-receipt');
 let receiptTimer,seenDossier="";
@@ -2303,7 +2478,7 @@ function updateTeamShots(){
 }
 function render(force=false){
   syncNotebook();syncSense();
-  if(state?.tv)showTVEvent(autoTVEvent(state));else closeReveal();
+  if(state?.tv){if(!demoFrame||!params.has('ensaio'))showTVEvent(autoTVEvent(state));}else closeReveal();
   updateCounters();
   updateTeamShots();
   updateTVStage();
@@ -2320,7 +2495,7 @@ function render(force=false){
     if(profileInvite&&!sess){root.innerHTML=profileEntry();return;}
     if(params.get('preparar')==='perfis'&&!demoFrame){root.innerHTML=profilePlanner();return;}
     root.innerHTML='<div class="hero hero-cut"><div><small class="hero-meta">DEDUÇÃO SOCIAL / 4 A 12 JOGADORES</small><h1>Arquivo<br><b>Zero</b></h1><p class="hero-description">Descubra quem joga contra vocês. Ou minta melhor.</p><div class="hero-links"><a class="hero-link" href="#entry">'+(linkCode?'Entrar':'Criar partida')+'</a>'+btn('Assistir às cenas','tutorial-shots')+'</div></div>'+heroGraphic+'</div><div class="home-ways"><div><strong>Entre pelo convite</strong><small>Sem conta, sem código pra digitar.</small></div><div><strong>Guarde seu segredo</strong><small>Seu papel só aparece no seu celular.</small></div><div><strong>Veja o desfecho na TV</strong><small>O suspense é pra todo mundo.</small></div></div><div class="grid" id="entry">'+
-    (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link que a organização te mandou. Depois é só digitar seu apelido.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+rules;
+    (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link que a organização te mandou. Depois é só digitar seu apelido.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+' <a class="chip" href="?tutorial=partida">Ver uma rodada inteira</a>')+rules;
     return;
   }
   let s=state,p=s.me, phase=s.phase;root.className=s.tv?'tv':'game';
@@ -2372,7 +2547,7 @@ function render(force=false){
   if(s.tv){
     const items=(s.tvItems||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
     const guide=(s.tvPowers||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
-    const watch=part('ANTES DE JOGAR','<h3>Direto na tela grande</h3><p>Veja a tela real de um jogador, em menos de um minuto.</p><div class="row">'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+'</div>');
+    const watch=part('ANTES DE JOGAR','<h3>Direto na tela grande</h3><p>Veja a tela real de um jogador, em menos de um minuto.</p><div class="row">'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+'<a class="chip" href="?tutorial=partida" target="_blank" rel="noopener">Ver uma rodada inteira</a></div>');
     const replay=s.tvReveal||tvVictory(s)?part('ÚLTIMO RESULTADO','<div class="row">'+(s.tvReveal?btn('Rever animação','replay'):'')+(tvVictory(s)?btn('Rever vitória','replay-win'):'')+'</div>'):'';
     root.innerHTML=(phase==='lobby'?tvLobby(s):publicBox)+'<div class="tv-layout"><div class="tv-public-panel">'+replay+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>A lista não revela quem recebeu cada poder.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>Quem recebeu cada item continua em segredo.</p><div class="tv-guide">'+items+'</div>')+'</div><div>'+watch+(phase==='lobby'?'':part('PARTICIPANTES',roster))+'</div></div>';
     if(phase==='lobby')drawInviteQR(root.querySelector('#tv-invite-qr'),guestUrl(s.code,s.profileRoom).href);
@@ -2444,8 +2619,16 @@ root.addEventListener('submit',async event=>{
  event.preventDefault();if(busy)return;const f=event.target,d=Object.fromEntries(new FormData(f)),op=f.dataset.formOp||f.id;
  if(demoFrame){
    if(op==='action')state.me={...state.me,action:true};
-   if(op==='item')state.me={...state.me,itemPlan:{itemId:'vest-demo',target:d.target}};
-   if(op==='vote'){state.me={...state.me,vote:true};state.counts={...state.counts,votes:7};}
+   if(op==='item')state.me={...state.me,itemPlan:{itemId:state.me.inventory?.[0]?.id||'vest-demo',target:d.target}};
+   if(params.has('ensaio')&&op==='shot'){
+     state.me={...state.me,shot:d.target};const target=state.players.find(p=>p.id===d.target)?.name;
+     state.teamShots=(state.teamShots||[]).map(x=>x.id===state.me.id?{...x,target}:x);
+   }
+   if(op==='vote'){
+     state.me={...state.me,vote:true};
+     state.counts={...state.counts,votes:params.has('ensaio')?state.counts.ballotTotal:7};
+     if(params.has('ensaio'))parent.postMessage({azReelVote:true},location.origin);
+   }
    render(true);confirmPlayer(op);return;
  }
  if(op==='plan'){
@@ -2474,6 +2657,12 @@ root.addEventListener('click',async e=>{
  const op=b.dataset.op;
  if(demoFrame){
    if(op==='ready'&&state?.me){state.me={...state.me,ready:true};state.counts={...state.counts,ready:4};render(true);confirmPlayer(op);}
+   if(params.has('ensaio')&&state?.me){
+     if(op==='yes'||op==='no'){state.me={...state.me,consent:op==='yes'};render(true);confirmPlayer('consent');}
+     if(op==='pass'){state.me={...state.me,passed:true};render(true);confirmPlayer('pass');}
+     if(op==='clear_shot'){state.me={...state.me,shot:''};state.teamShots=(state.teamShots||[]).map(q=>q.id===state.me.id?{...q,target:''}:q);render(true);confirmPlayer(op);}
+     if(op==='clear_item'){state.me={...state.me,itemPlan:null};render(true);confirmPlayer(op);}
+   }
    return;
  }
  if(op==='choose-profile'){selectedSlot=b.dataset.slot;render(true);const pin=document.querySelector('#profile-pin');pin?.scrollIntoView({block:'nearest'});pin?.focus({preventScroll:true});return;}
@@ -2607,6 +2796,8 @@ function runDemo(clip){
 }
 if(demoFrame){
   document.body.classList.add('demo-frame');signal.textContent='DEMONSTRAÇÃO';
+  const chapter=reelChapters.find(c=>c.id===params.get('ensaio'));
+  if(chapter)runReel(chapter,params.get('lado')==='tv'?'tv':params.get('lado')==='infil'?'infil':'agent');
   window.addEventListener('message',e=>{
     if(e.source===parent&&e.origin===location.origin&&[...tutorialGuides,...tutorialFilm].some(c=>c.id===e.data?.azDemo))runDemo(e.data.azDemo);
   });
@@ -2615,6 +2806,8 @@ if(demoFrame){
       e.preventDefault();parent.postMessage({azDemoKey:e.key},location.origin);
     }
   });
+}else if(params.get('tutorial')==='partida'){
+  startReel();
 }else{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(profileInvite&&!sess&&!busy)void refreshProfiles();else void poll()}});
   render(true);if(profileInvite&&!sess)refreshProfiles();
