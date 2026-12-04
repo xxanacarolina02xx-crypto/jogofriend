@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111114"><title>Arquivo Zero</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122924"><title>Arquivo Zero</title>
 <style>
 :root{color-scheme:dark;--bg:#111114;--paper:#1a1a20;--line:#393640;--ink:#f6f1ec;--muted:#bab2bf;--lime:#e0f493;--pink:#ffb2cd;--red:#ff6c9e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
@@ -359,8 +359,95 @@ button.profile-pick{border-radius:13px;gap:8px;padding:9px;border-color:#56606b;
  button,button:active,button:hover,.profile-pick .profile-face,.profile-pick[aria-pressed=true] .profile-face,.hero-link:active{transition:none;transform:none}
  button::after,.hero-graphic .optic,.tv-cast .tv-cast-card,.shot-scene[data-step] :is(.tv-target-photo,.shot-actor-demo),.tv-reveal[data-mode] .tv-expulsion-photo{animation:none!important}
 }
+/* Signature edition: brass dossier, evergreen, and oxblood. */
+:root{--brass:#e7c686;--paper2:#192227;--evergreen:#122924;--wine:#6e3746;--muted:#b8c6c3;--lime:#d9eabb;--edge:#49605c}
+body{background:radial-gradient(ellipse at 88% 2%,#253c32 0,transparent 46%),radial-gradient(ellipse at 0% 82%,#251b25,transparent 46%),#0d1418}
+body:has(#app.home){background:radial-gradient(ellipse at 79% 12%,#303e30 0,transparent 48%),radial-gradient(ellipse at 0% 55%,#271e23,transparent 56%),#0d1418}
+.shell{max-width:1130px}
+header{border-top:0;border-bottom-color:#53665e;padding:12px 0 16px}
+.header-edition{display:flex;align-items:center;gap:11px}
+.brand-seal{display:grid;place-items:center;width:36px;aspect-ratio:1;border:1px solid #95865e;border-radius:10px;color:var(--brass);font:700 1.05rem Georgia,serif;background:#282b23}
+.header-edition small{display:block;color:#a7b9ae;letter-spacing:.14em;font-size:.62rem}
+.hero.hero-cut{gap:clamp(19px,5vw,68px);padding-top:clamp(25px,5vw,67px);padding-bottom:clamp(22px,5vw,52px)}
+.hero-cut h1{font:700 clamp(4rem,11.2vw,9.3rem)/.79 Georgia,"Times New Roman",serif;letter-spacing:-.063em;text-transform:none;margin:19px 0 22px}
+.hero-cut h1 b{color:var(--brass);text-shadow:none;display:inline-block;font-weight:inherit;font-style:italic;letter-spacing:-.06em}
+.hero-cut .hero-meta{color:var(--brass);font-size:.77rem;line-height:1.35}
+.hero-cut .hero-description{color:#e3e9de;line-height:1.35;max-width:27ch}
+.hero-link{border-color:var(--brass);background:var(--brass);color:#231c15;border-radius:11px;transition:background .2s,transform .18s}
+.hero-link:hover{background:#f2d7a2;color:#231c15;transform:translateY(-2px)}
+.hero-graphic{min-height:245px;aspect-ratio:1.11;border:1px solid #756f54;border-radius:22px;background:#172621;box-shadow:0 22px 64px #06080b88}
+.hero-graphic::after{content:"";position:absolute;inset:9px;border:1px solid #ead49c37;border-radius:15px;pointer-events:none}
+.hero-graphic .case-art{transform-origin:50% 50%;animation:az-case-enter .72s cubic-bezier(.13,.62,.29,1) both}
+.hero-graphic figcaption{padding:14px 20px;background:linear-gradient(transparent,#0b1614d9 32%);color:#ead2a6}
+@keyframes az-case-enter{from{opacity:.35;transform:translateY(11px) rotate(-1.3deg)}to{opacity:1;transform:none}}
+.home-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #465a52;border-radius:13px;background:#465a52;overflow:hidden;margin:0 0 23px}
+.home-ways>div{background:#15231f;padding:clamp(11px,2vw,18px);display:grid;gap:4px}
+.home-ways strong{font-size:.91rem;color:#f6e4c5}
+.home-ways small{letter-spacing:0;font-family:inherit;font-size:.79rem;line-height:1.3}
+.card:not(.strip){background:linear-gradient(132deg,#233033,#192226 68%);border-color:#435751;border-radius:15px;box-shadow:0 7px 25px #0003}
+.card>small:first-child{display:block;color:#d2c095;letter-spacing:.115em;line-height:1.3;margin-bottom:7px}
+.card>h3,.card>h2{margin-top:0}
+.card.strip{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#263e31,#172723 70%);border-color:#748b68;color:#f0f3e5;box-shadow:0 8px 21px #0003}
+.card.strip::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 99% 8%,#cde0a02c,transparent 38%)}
+.card.strip>small{color:#d5e5b9}
+.card.infil{background:linear-gradient(135deg,#3e272e,#222327 70%);border-color:#996076}
+.card.agent{background:linear-gradient(135deg,#213b32,#192329 72%);border-color:#648978}
+.card.phase-lead{border-top:2px solid #e6c486}
+.card.phase-lead :is(h3,h2){font-size:clamp(1.13rem,3vw,1.72rem);line-height:1.14;letter-spacing:-.022em}
+.card.phase-lead>[data-counter],.card.phase-lead b[data-counter]{color:#f5ddac}
+input,select,.notebook textarea{border-radius:10px;background:#101b20;border-color:#5d7871;color:#f7f8e9}
+button:not(.alt):not(.warn):not(.profile-pick){border-radius:10px}
+button.alt{border-color:#687d74;border-radius:10px}
+button.warn{border-radius:10px}
+button.notebook-toggle{background:#e4c58d;border-color:#e4c58d;color:#1f1710;border-radius:999px!important;padding-inline:19px}
+.notebook{border-color:#a69167!important}
+.phase-rail{display:flex;flex-wrap:wrap;list-style:none;gap:6px;padding:0;margin:14px 0 1px}
+.phase-rail li{color:#c3d3c7;display:inline-flex;gap:6px;align-items:center;border-radius:8px;border:1px solid #637b67;padding:5px 8px;margin:0;font-size:.74rem;line-height:1.3}
+.phase-rail li[aria-current=step]{background:#e7c686;color:#201b10;border-color:#e7c686;font-weight:800}
+.phase-rail i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.member{align-items:center;padding:9px 0}
+.member[data-self=true] .member-identity>span:last-child{color:#f6dfae;font-weight:750}
+.member[data-eliminated=true] .member-identity{opacity:.67}
+.game-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,.81fr);align-items:start}
+.game-grid h2,.game-grid h3{scroll-margin-top:22px}
+.profile-entrance .profile-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:10px;margin-top:18px}
+.profile-entrance .profile-pick{min-width:0;background:linear-gradient(154deg,#2b3638,#172227);border-color:#5c6b60;padding:9px 6px}
+.profile-entrance .profile-pick[aria-pressed=true]{border-color:var(--brass);background:#3a4130}
+.profile-entrance .profile-pick small{color:#d1dfd7}
+.profile-pick img.profile-face,.tv-cast-card img.profile-face{width:auto;max-width:100%;aspect-ratio:63/100;object-fit:cover;background:#1f2c2b}
+.profile-pick img.profile-face{height:clamp(92px,28vw,138px)}
+.tv-cast-card img.profile-face{height:clamp(49px,7vw,88px)}
+.tv-target-photo{width:auto;max-width:100%;height:100%;aspect-ratio:63/100;margin-inline:auto;object-fit:cover}
+.tv-expulsion-photo{width:auto;max-width:min(24vw,150px);aspect-ratio:63/100;object-fit:cover}
+.tv-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+.tv-public-panel .tv-guide{margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+.tv-power,.inventory-unit{border-color:#5c7166;background:linear-gradient(130deg,#263935,#1b2728);border-radius:12px}
+.tv-stage{border-color:#8b7c53;background:#1c2e27;border-radius:16px}
+.tv-stage-title{font-family:Georgia,serif;font-weight:700;letter-spacing:-.045em}
+.tv-reveal-stage{border-color:#a38c58!important;box-shadow:0 22px 85px #050706d9!important}
+.tv-reveal .reveal-name{font-family:Georgia,serif;text-transform:none;letter-spacing:-.045em}
+.tv-reveal .tv-cast-card{border-radius:9px;background:#1d2929}
+.tv-reveal[data-mode=vote] .tv-reveal-stage{border-color:#a97675!important}
+.tv-reveal[data-mode=cinematic] .shot-track{border-color:#987b49}
+.sense-control{display:flex;align-items:center;gap:9px;margin:0 0 13px;color:#c0d0c6}
+.sense-control[hidden],.sense-control [hidden],#tutorial-sound[hidden]{display:none!important}
+.sense-control button{min-height:44px;padding:6px 12px;font-size:.88rem}
+.sense-tv{justify-content:space-between;gap:13px}
+.sense-tv small{letter-spacing:0;font-family:inherit}
+#tutorial-sound{white-space:nowrap}
+@media(max-width:670px){
+ .hero-cut h1{font-size:clamp(3.5rem,17vw,6.25rem);margin:13px 0 17px}
+ .hero-graphic{min-height:148px;max-height:200px;aspect-ratio:1.93}
+ .game-grid,.tv-layout{grid-template-columns:1fr;gap:0}
+ .home-ways small{display:none}
+ .home-ways strong{font-size:.83rem;line-height:1.22}
+ .header-edition{gap:7px}
+}
+@media(max-width:370px){.header-edition small,header .status{font-size:.57rem}.profile-entrance .profile-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.profile-entrance .profile-pick small{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.hero-graphic .case-art{animation:none}.hero-link{transition:none}.hero-link:hover{transform:none}}
 </style></head><body><div class="shell">
-<header><span class="brand">◉ ARQUIVO ZERO</span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
+<header><span class="header-edition"><span class="brand-seal" aria-hidden="true">Ø</span><span><span class="brand">ARQUIVO ZERO</span><small>JOGO DE DEDUÇÃO</small></span></span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
+<div id="sense-controls" class="sense-control" hidden><small>Áudio das cenas na TV</small><button id="tv-sound" type="button" class="alt" aria-pressed="false">Ativar som</button><button id="haptics-control" type="button" class="alt" aria-pressed="false" hidden>Ativar vibração</button></div>
 <aside id="tv-stage" class="tv-stage" hidden><div class="tv-stage-top"><span>TRANSMISSÃO DA SALA</span><span class="tv-phase-code"></span></div><strong class="tv-stage-title"></strong><div class="tv-stage-line"></div><div class="tv-meter" role="progressbar" aria-valuemin="0" hidden><div class="tv-meter-summary" aria-hidden="true"><span></span><output></output></div><div class="tv-pips" aria-hidden="true"></div></div></aside><main id="app"></main><div class="notices"><p class="notice" id="notice" role="status"></p></div>
 <footer><small>CONFIDENCIAL • NÃO MOSTRE SEU DOSSIÊ</small></footer></div>
 <div id="op-receipt" class="op-receipt" role="status" aria-live="polite" hidden><span class="receipt-emblem" aria-hidden="true"></span><div><small class="receipt-mark" aria-hidden="true">CONFIRMAÇÃO PRIVADA</small><strong class="receipt-title"></strong></div></div>
@@ -395,7 +482,7 @@ button.profile-pick{border-radius:13px;gap:8px;padding:9px;border-color:#56606b;
   </section>
 </div>
 <section id="tv-tutorial" class="tv-tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" hidden>
- <div class="tutorial-head"><p>ARQUIVO ZERO / TREINAMENTO</p><div class="row"><button id="tutorial-full" class="alt" type="button">Tela cheia</button><button id="tutorial-close" class="alt" type="button">Fechar</button></div></div>
+ <div class="tutorial-head"><p>ARQUIVO ZERO / TREINAMENTO</p><div class="row"><button id="tutorial-sound" class="alt" type="button" aria-pressed="false">Ativar som</button><button id="tutorial-full" class="alt" type="button">Tela cheia</button><button id="tutorial-close" class="alt" type="button">Fechar</button></div></div>
  <div class="tutorial-bar" aria-hidden="true"><span class="tutorial-fill"></span></div>
  <div class="tutorial-grid">
   <div class="tutorial-copy" aria-live="polite"><small id="tutorial-count"></small><h2 id="tutorial-title"></h2><p id="tutorial-text"></p></div>
@@ -1878,11 +1965,12 @@ function showTVEvent(e,manual=false){
         round.textContent='RODADA '+e.round+(e.scenes.length>1?' • DISPARO '+(i+1)+' DE '+e.scenes.length:' • DISPARO');
         name.textContent=part.target;caption.textContent='Disparo a caminho…';dismiss.hidden=true;setTVPortrait(shotPhoto,part.portrait);
         if(demoFrame){demoActor.innerHTML=demoElf(2);demoActor.hidden=false;}
-        scene.dataset.step='';void scene.offsetWidth;scene.dataset.step='travel';
+        scene.dataset.step='';void scene.offsetWidth;scene.dataset.step='travel';soundCue('travel');
       };
       if(i===0)intro();else sceneTimers.push(setTimeout(intro,i*4200));
       sceneTimers.push(setTimeout(()=>{
         scene.dataset.step=part.outcome;
+        soundCue(part.outcome.startsWith('guard')?'guard':part.outcome==='vest'?'vest':'hit');
         caption.textContent=part.outcome.startsWith('guard')?'Alguém entrou na frente!':part.outcome==='vest'?'Colete!':'Impacto!';
       },i*4200+2050));
       sceneTimers.push(setTimeout(()=>{
@@ -1895,12 +1983,12 @@ function showTVEvent(e,manual=false){
     dismiss.hidden=false;scene.hidden=true;icon.style.display='';
     overlay.dataset.mode=e.kind;
     if(e.kind==='opening'){
-      overlay.dataset.step='open';
+      overlay.dataset.step='open';soundCue('intro');
       round.textContent='ARQUIVO CONFIDENCIAL / ACESSO LIBERADO';
       icon.textContent='◉';name.textContent=e.name;caption.textContent=e.caption;tvCast(e.cast,'opening');
       revealTimer=setTimeout(closeReveal,4700);
     }else if(e.kind==='victory'){
-      overlay.dataset.step='win';
+      overlay.dataset.step='win';soundCue('win');
       overlay.dataset.faction=e.name==='Agentes'?'agent':'infil';
       round.textContent='OPERAÇÃO CONCLUÍDA';
       icon.textContent=e.name==='Agentes'?'✦':'◈';
@@ -1912,7 +2000,7 @@ function showTVEvent(e,manual=false){
       overlay.dataset.step='pending';
       icon.textContent='✓';name.textContent='Votação fechada';caption.textContent='Confirmando a expulsão…';
       sceneTimers.push(setTimeout(()=>{
-        overlay.dataset.step='stamp';icon.textContent='×';setTVPortrait(expulsionPhoto,e.portrait);
+        overlay.dataset.step='stamp';soundCue('vote');icon.textContent='×';setTVPortrait(expulsionPhoto,e.portrait);
         name.textContent=e.name;caption.textContent=e.caption||'Expulso por votação. O papel continua em segredo.';
       },820));
       revealTimer=setTimeout(closeReveal,5400);
@@ -1998,7 +2086,7 @@ function profileEntry(){
   const list=profileBoard.profiles.map(q=>'<button type="button" class="profile-pick" data-op="choose-profile" data-slot="'+esc(q.id)+'" aria-pressed="'+(q.id===selectedSlot)+'" '+(q.reserved?'disabled':'')+'>'+profileFace(linkCode,q.id,q.portrait,q.name)+'<strong>'+esc(q.name)+'</strong><small>'+(q.reserved?'Organização':q.occupied?'Já entrou • voltar':'Escolher perfil')+'</small></button>').join('');
   const q=profileBoard.profiles.find(q=>q.id===selectedSlot&&!q.reserved);
   const form=q?'<form class="profile-claim-form" id="claim"><h3>'+esc(q.name)+'</h3><label for="profile-pin">'+(q.occupied?'Seu PIN de dois dígitos':'Crie seu PIN de dois dígitos')+'</label><input id="profile-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="2" minlength="2" pattern="[0-9]{2}" required><input type="hidden" name="slot" value="'+esc(q.id)+'"><button>Entrar como '+esc(q.name)+'</button></form>':'';
-  return part('CREDENCIAIS DA OPERAÇÃO','<h2>Escolha seu perfil</h2><p>Toque no seu apelido. Cada perfil fica vinculado a um navegador.</p><div class="profile-list">'+list+'</div>'+form);
+  return part('CREDENCIAIS DA OPERAÇÃO','<h2>Escolha seu perfil</h2><p>Toque no seu apelido. Cada perfil fica vinculado a um navegador.</p><div class="profile-list">'+list+'</div>'+form,'profile-entrance');
 }
 function sundayLink(code,organizer){
   const u=new URL(location.pathname,location.origin);
@@ -2019,9 +2107,93 @@ const tell=m=>{clearTimeout(noticeTimer);notice.textContent=m;noticeTimer=setTim
 const storeSession=()=>{try{if(!sess?.tv)localStorage.setItem('az-session-v1',JSON.stringify(sess))}catch{}};
 const btn=(label,op,cls='alt',disabled=false)=>'<button class="'+cls+'" data-op="'+op+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const part=(label,body,cls='')=>'<section class="card '+cls+'"><small>'+label+'</small>'+body+'</section>';
-const heroGraphic="<figure class=\"hero-graphic\" aria-hidden=\"true\"><svg viewBox=\"0 0 460 390\" preserveAspectRatio=\"xMidYMid slice\">\n<defs><pattern id=\"hero-grid\" width=\"30\" height=\"30\" patternUnits=\"userSpaceOnUse\"><path d=\"M30 0H0V30\" fill=\"none\" stroke=\"#b2dad0\" stroke-opacity=\".15\" stroke-width=\"1\"/></pattern><radialGradient id=\"hero-light\"><stop offset=\"0\" stop-color=\"#d5f4a6\" stop-opacity=\".48\"/><stop offset=\"1\" stop-color=\"#abd3b3\" stop-opacity=\"0\"/></radialGradient></defs>\n<path fill=\"url(#hero-grid)\" d=\"M0 0h460v390H0z\"/><ellipse cx=\"230\" cy=\"195\" rx=\"170\" ry=\"160\" fill=\"url(#hero-light)\"/>\n<g fill=\"none\" stroke=\"#c3e4c4\" stroke-opacity=\".44\"><circle cx=\"230\" cy=\"195\" r=\"148\" stroke-dasharray=\"2 9\"/><circle cx=\"230\" cy=\"195\" r=\"121\"/><path d=\"M36 148v-65h65m323 0h-65m65 0v65m0 94v65h-65m-258 0H36v-65M230 20v35m0 280v35M53 195h38m278 0h38\"/></g>\n<g class=\"optic\"><circle cx=\"230\" cy=\"195\" r=\"91\" fill=\"#0e2026\" stroke=\"#d6f1bc\" stroke-width=\"2\"/><g stroke=\"#b8d9a3\" fill=\"none\" stroke-width=\"2\" opacity=\".7\"><path d=\"M230 104L272 170 319 195 276 226 230 286 188 225 140 195 186 164Z\"/><path d=\"M230 104V286M140 195H319\"/><circle cx=\"230\" cy=\"195\" r=\"55\"/></g><circle cx=\"230\" cy=\"195\" r=\"24\" fill=\"#dff49c\"/><circle cx=\"230\" cy=\"195\" r=\"11\" fill=\"#123339\"/></g>\n<g fill=\"#d5ebc9\" font-family=\"monospace\" font-size=\"10\" letter-spacing=\"2\"><text x=\"47\" y=\"75\">TRANSMISSÃO</text><text x=\"345\" y=\"326\">SIGILO</text></g></svg>\n<figcaption><span>CANAL SEGURO</span><span>ARQUIVO / 00</span></figcaption></figure>";
+const heroGraphic=`<figure class="hero-graphic" aria-hidden="true"><svg viewBox="0 0 500 410" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="art-a"><stop stop-color="#526050"/><stop offset="1" stop-color="#132825"/></radialGradient><linearGradient id="art-b" x2="1" y2="1"><stop stop-color="#a77c51"/><stop offset="1" stop-color="#594936"/></linearGradient><linearGradient id="art-c" x2="1" y2="1"><stop stop-color="#773d48"/><stop offset="1" stop-color="#391f2d"/></linearGradient><pattern id="art-p" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#c3c8a0" stroke-opacity=".12"/></pattern><filter id="art-s" x="-45%" y="-45%" width="190%" height="190%"><feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#07100f" flood-opacity=".83"/></filter></defs>
+<path d="M0 0H500V410H0z" fill="url(#art-a)"/><path d="M0 0H500V410H0z" fill="url(#art-p)"/>
+<g stroke="#d2bb86" fill="none" opacity=".34"><path d="M31 93V42h56M414 42h54v51m0 224v51h-54M87 368H31v-51"/><circle cx="252" cy="200" r="148" stroke-dasharray="2 8"/><circle cx="252" cy="200" r="163" stroke-dasharray="1 7"/><path d="M17 205h57m355 0h54M250 30v24m0 294v31"/></g>
+<g class="case-art" filter="url(#art-s)">
+<g transform="rotate(13 282 189)"><rect x="195" y="85" width="180" height="221" rx="7" fill="url(#art-c)" stroke="#b47a75"/><path d="M211 105h146v179H211z" fill="none" stroke="#b47a75" opacity=".5"/><path d="M222 276h119m-119-15h70" stroke="#b47a75" opacity=".65"/></g>
+<g transform="rotate(-11 244 204)"><path d="M121 114h77l17 16h145a8 8 0 018 8v147a8 8 0 01-8 8H121a8 8 0 01-8-8V122a8 8 0 018-8z" fill="url(#art-b)" stroke="#d7b981"/><path d="M126 146h223v133H126z" fill="#282a24" stroke="#e0bf77"/><path d="M138 158h199v109H138z" fill="none" stroke="#a58a58"/><path d="M144 244h35m-35 7h23m135-7h29m-18 7h18" stroke="#bba16a" opacity=".65"/>
+<circle cx="240" cy="213" r="48" fill="#17241f" stroke="#d6b579"/><circle cx="240" cy="213" r="41" fill="none" stroke="#8e7b56" stroke-dasharray="1 4" stroke-width="2"/><path d="M212 213q28-30 56 0-28 30-56 0z" fill="none" stroke="#e8c987" stroke-width="2"/><circle cx="240" cy="213" r="7" fill="#e8c987"/><path d="M237 171h6m-6 83h6" stroke="#f0d097" stroke-width="2"/></g>
+<g transform="rotate(12 329 273)"><rect x="273" y="255" width="116" height="33" rx="4" fill="#522932" stroke="#d08d80"/><text x="331" y="276" fill="#f0beb0" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" letter-spacing="2">SIGILOSO</text></g>
+</g></svg><figcaption><span>O DOSSIÊ ESTÁ ABERTO</span><span>EDIÇÃO 00</span></figcaption></figure>`;
 const phases={lobby:'Sala de espera',identity:'Identidades',discussion:'Discussão',reveal:'Resultado em instantes',actions:'Ações secretas',consent:'Votar ou não?',vote:'Votação secreta',result:'Resultado',finished:'Caso encerrado'};
+function phaseRail(phase){
+  const current={lobby:0,identity:1,actions:1,reveal:2,discussion:3,consent:4,vote:4,result:5,finished:5}[phase];
+  return '<ol class="phase-rail" aria-label="Etapa atual">'+['Sala',phase==='actions'?'Ações':'Dossiê','Revelação','Conversa','Votação','Resultado'].map((label,i)=>'<li'+(i===current?' aria-current="step"':'')+'>'+(i===current?'<i aria-hidden="true"></i>':'')+label+'</li>').join('')+'</ol>';
+}
 const rules='<details class="card"><summary>Como jogar</summary><ol><li>A organização cria a sala e também joga. De 4 a 12 pessoas entram pelo convite, só com um apelido; com 9, são 6 agentes e 3 infiltrados.</li><li>Rodada 1: cada um vê só o próprio papel. Infiltrados conhecem seus aliados. Ninguém sai.</li><li>Da 2ª rodada em diante: relatórios privados e disparo normal dos infiltrados. Cada infiltrado recebe também uma pista verdadeira e uma falsa. Ele decide se quer contar alguma. Não mostrem a tela.</li><li>Não há voto para expulsar nas três primeiras rodadas. Itens, incluindo bala extra, só a partir da 4ª.</li><li>Conversem à vontade. Quando a maioria das pessoas ativas tocar em Pronto, o jogo avança sozinho. Com 9, são 5.</li><li>Da 2ª rodada em diante, cada infiltrado pode indicar um alvo em segredo ou, se recebeu um poder, usar esse poder. Só o alvo mais escolhido recebe o disparo da equipe. Uma bala extra do inventário é separada. Empate cancela o ataque. Colete, fumaça e guarda-costas podem mudar o resultado. O nome de quem saiu no ataque aparece antes da conversa. Itens são separados do poder. Uma bala extra pode atingir outro alvo; não há votação de eliminação quando alguém já saiu no ataque. A votação secreta fecha quando todos os ativos votarem, inclusive com voto nulo. Empate não tira ninguém.</li><li>Agentes vencem ao eliminar todos os infiltrados. Infiltrados vencem ao igualar ou ultrapassar os agentes. A vitória espera a conversa. Na TV opcional, os papéis só aparecem no fim.</li></ol></details>';
+const mobileHaptics=document.querySelector('#haptics-control'), settings=document.querySelector('#sense-controls');
+const tvSound=document.querySelector('#tv-sound'), tutorialSound=document.querySelector('#tutorial-sound');
+const audioType=window.AudioContext||window.webkitAudioContext;
+let soundOn=false, hapticsOn=false, audioCtx=null, soundBus=null;
+const tracks={
+  intro:[[130,196,0,.38,'sine',.07],[196,294,.075,.46,'sine',.05],[392,523,.17,.5,'triangle',.027]],
+  travel:[[170,98,0,1.8,'sine',.045],[320,211,.08,1.65,'triangle',.018]],
+  vest:[[495,770,0,.32,'sine',.075],[760,990,.07,.42,'sine',.028]],
+  guard:[[190,83,0,.26,'triangle',.075],[300,230,.065,.27,'sine',.033]],
+  hit:[[116,47,0,.38,'sine',.13],[260,94,.015,.15,'triangle',.062]],
+  vote:[[161,59,0,.24,'triangle',.10],[500,235,.025,.12,'sine',.035]],
+  win:[[261,262,0,.55,'triangle',.05],[330,330,.08,.58,'sine',.05],[392,392,.15,.64,'sine',.07],[523,523,.28,.75,'sine',.05]],
+  check:[[365,500,0,.24,'sine',.07]]
+};
+function soundCue(name){
+  if(!Object.hasOwn(tracks,name))return;
+  if(demoFrame){parent.postMessage({azSoundCue:name},location.origin);return;}
+  if(!soundOn||!audioCtx||audioCtx.state!=='running'||!soundBus)return;
+  for(const [from,to,delay,len,wave,level] of tracks[name]){
+    const start=audioCtx.currentTime+.015+delay, end=start+len;
+    const tone=audioCtx.createOscillator(), volume=audioCtx.createGain();
+    tone.type=wave;tone.frequency.setValueAtTime(from,start);tone.frequency.exponentialRampToValueAtTime(to,end);
+    volume.gain.setValueAtTime(.0001,start);volume.gain.exponentialRampToValueAtTime(level,start+Math.min(.10,len/5));volume.gain.exponentialRampToValueAtTime(.0001,end);
+    tone.connect(volume);volume.connect(soundBus);
+    tone.onended=()=>{tone.disconnect();volume.disconnect();};
+    tone.start(start);tone.stop(end);
+  }
+}
+function updateSoundButtons(){
+  for(const b of [tvSound,tutorialSound]){
+    b.hidden=!audioType;
+    b.setAttribute('aria-pressed',String(soundOn));
+    b.textContent=soundOn?'Som: ligado':'Ativar som';
+  }
+}
+async function toggleSound(){
+  if(!audioType)return;
+  if(soundOn){
+    soundOn=false;if(soundBus)soundBus.gain.value=0;updateSoundButtons();return;
+  }
+  try{
+    audioCtx??=new audioType();
+    if(!soundBus){soundBus=audioCtx.createGain();soundBus.connect(audioCtx.destination);}
+    await audioCtx.resume();
+    if(audioCtx.state!=='running')return;
+    soundBus.gain.value=.72;soundOn=true;updateSoundButtons();soundCue('check');
+  }catch{soundOn=false;updateSoundButtons();}
+}
+for(const b of [tvSound,tutorialSound])b.addEventListener('click',toggleSound);
+updateSoundButtons();
+window.addEventListener('message',e=>{
+  if(!tutorial.hidden&&e.origin===location.origin&&e.source===tutorialFrame.contentWindow&&e.data?.azSoundCue)soundCue(e.data.azSoundCue);
+});
+mobileHaptics.addEventListener('click',()=>{
+  hapticsOn=!hapticsOn;
+  mobileHaptics.setAttribute('aria-pressed',String(hapticsOn));
+  mobileHaptics.textContent=hapticsOn?'Vibração: ligada':'Ativar vibração';
+  if(hapticsOn)navigator.vibrate?.(12);
+});
+document.addEventListener('click',e=>{
+  if(hapticsOn&&state?.me&&!state?.tv&&!demoFrame&&e.target.closest('#app button:not(:disabled), #notebook-open, #notebook-close'))navigator.vibrate?.(12);
+});
+function syncSense(){
+  const isTV=!!state?.tv&&!demoFrame, canVibrate=!!state?.me&&!isTV&&!demoFrame&&typeof navigator.vibrate==='function';
+  settings.hidden=!(isTV&&audioType||canVibrate);
+  settings.classList.toggle('sense-tv',isTV);
+  settings.querySelector('small').hidden=!isTV;
+  tvSound.hidden=!isTV||!audioType;
+  mobileHaptics.hidden=!canVibrate;
+}
+
 const receipt=document.querySelector('#op-receipt');
 let receiptTimer,seenDossier="";
 const playerReceipts={
@@ -2058,7 +2230,7 @@ function updateTeamShots(){
   }
 }
 function render(force=false){
-  syncNotebook();
+  syncNotebook();syncSense();
   if(state?.tv)showTVEvent(tvVictory(state)||tvOpening(state)||state.tvReveal);else closeReveal();
   updateCounters();
   updateTeamShots();
@@ -2070,16 +2242,16 @@ function render(force=false){
   if(formFocus&&!force)return;
   lastRender=key;
   if(!state){
-    root.className='';seenDossier='';clearPlayerReceipt();
+    root.className=profileInvite&&!sess?'profiles':params.get('preparar')==='perfis'?'planner':'home';seenDossier='';clearPlayerReceipt();
     if(profileInvite&&!sess){root.innerHTML=profileEntry();return;}
     if(params.get('preparar')==='perfis'&&!demoFrame){root.innerHTML=profilePlanner();return;}
-    root.innerHTML='<div class="hero hero-cut"><div><small class="hero-meta">DEDUÇÃO SOCIAL / 4 A 12 JOGADORES</small><h1>ARQUIVO<br><b>ZERO</b></h1><p class="hero-description">Descubra quem joga contra vocês. Ou minta melhor.</p><div class="hero-links"><a class="hero-link" href="#entry">'+(linkCode?'Entrar':'Criar partida')+'</a>'+btn('Assistir às cenas','tutorial-shots')+'</div></div>'+heroGraphic+'</div><div class="grid" id="entry">'+
+    root.innerHTML='<div class="hero hero-cut"><div><small class="hero-meta">DEDUÇÃO SOCIAL / 4 A 12 JOGADORES</small><h1>Arquivo<br><b>Zero</b></h1><p class="hero-description">Descubra quem joga contra vocês. Ou minta melhor.</p><div class="hero-links"><a class="hero-link" href="#entry">'+(linkCode?'Entrar':'Criar partida')+'</a>'+btn('Assistir às cenas','tutorial-shots')+'</div></div>'+heroGraphic+'</div><div class="home-ways"><div><strong>Entre pelo convite</strong><small>Sem conta, sem código pra digitar.</small></div><div><strong>Guarde seu segredo</strong><small>Seu papel só aparece no seu celular.</small></div><div><strong>Veja o desfecho na TV</strong><small>O suspense é pra todo mundo.</small></div></div><div class="grid" id="entry">'+
     (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link que a organização te mandou. Depois é só digitar seu apelido.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+rules;
     return;
   }
-  let s=state,p=s.me, phase=s.phase;root.className=s.tv?'tv':'';
-  let roster=s.players.map(q=>'<div class="member"><span class="member-identity">'+(s.profileRoom?profileFace(s.code,q.portrait,!!q.portrait,q.name):'')+'<span>'+esc(q.name)+(q.id===p?.id?' <small>(você)</small>':'')+'</span></span><span class="muted">'+(q.role?esc(q.role):q.alive?'Em jogo':'Eliminado')+'</span></div>').join('');
-  let publicBox=part('OPERAÇÃO EM ANDAMENTO','<h2>'+phases[phase]+'</h2>'+(s.round?'<p>Rodada '+s.round+'</p>'+(['identity','discussion'].includes(phase)?'<p data-counter="ready">'+s.counts.ready+' de '+s.counts.need+' prontos pra avançar.</p>':''):'<p><b>'+s.players.length+' de '+s.expected+' entraram.</b> A partida começa sozinha quando todo mundo entrar.</p>')+(s.winner?'<p><b>'+esc(s.winner)+' venceram.</b></p>':'')+(s.publicText?'<p>'+esc(s.publicText)+'</p>':'')+(s.clue?'<p><b>'+esc(s.clueTitle||'Pista coletiva')+':</b> '+esc(s.clue)+'</p>':''),'strip');
+  let s=state,p=s.me, phase=s.phase;root.className=s.tv?'tv':'game';
+  let roster=s.players.map(q=>'<div class="member" data-self="'+(q.id===p?.id)+'" data-eliminated="'+(!q.alive)+'"><span class="member-identity">'+(s.profileRoom?profileFace(s.code,q.portrait,!!q.portrait,q.name):'')+'<span>'+esc(q.name)+(q.id===p?.id?' <small>(você)</small>':'')+'</span></span><span class="muted">'+(q.role?esc(q.role):q.alive?'Em jogo':'Eliminado')+'</span></div>').join('');
+  let publicBox=part('OPERAÇÃO EM ANDAMENTO','<h2>'+phases[phase]+'</h2>'+(s.round?'<p>Rodada '+s.round+'</p>'+(['identity','discussion'].includes(phase)?'<p data-counter="ready">'+s.counts.ready+' de '+s.counts.need+' prontos pra avançar.</p>':''):'<p><b>'+s.players.length+' de '+s.expected+' entraram.</b> A partida começa sozinha quando todo mundo entrar.</p>')+(s.winner?'<p><b>'+esc(s.winner)+' venceram.</b></p>':'')+(s.publicText?'<p>'+esc(s.publicText)+'</p>':'')+(s.clue?'<p><b>'+esc(s.clueTitle||'Pista coletiva')+':</b> '+esc(s.clue)+'</p>':'')+phaseRail(phase),'strip');
   let personal='',host='';
   if(phase==='vote')publicBox+=part('VOTAÇÃO EM ANDAMENTO','<h3 data-counter="missing">Faltam '+(s.counts.ballotTotal-s.counts.votes)+' de '+s.counts.ballotTotal+' votar</h3><p>O resultado sai quando chegar o último voto, mesmo nulo.</p>');
   if(s.previousResult&&phase!=='finished')publicBox+=part('RESULTADO DA RODADA '+s.previousResult.round,'<p>'+esc(s.previousResult.text)+'</p>');
@@ -2092,17 +2264,17 @@ function render(force=false){
       personal+=part('COBERTURA • SÓ INFILTRADOS','<h3>Uma verdade e uma mentira</h3><p>Você pode contar uma, inventar outra ou ficar quieto.</p><p><b>Verdadeira:</b> '+esc(p.coverClues.truth)+'</p><p><b>Falsa:</b> '+esc(p.coverClues.lie)+'</p>','infil');
     }
     if(p.archive?.length&&p.alive&&phase!=='finished')personal+='<details class="card"><summary>Meus relatórios anteriores</summary><ul>'+p.archive.map(x=>'<li><b>Rodada '+x.round+' • '+esc(x.title)+'</b><br>'+esc(x.line)+'</li>').join('')+'</ul></details>';
-    if(p.alive&&['identity','discussion'].includes(phase))personal+=part('CONVERSA DO GRUPO','<p>Discutam em voz alta. Toque em Pronto quando quiser encerrar a conversa desta rodada.</p><p><b data-counter="ready">'+s.counts.ready+' de '+s.counts.need+' prontos pra avançar.</b></p>'+(p.ready?'<p>✓ Você já marcou Pronto.</p>':btn('Pronto','ready','')));
+    if(p.alive&&['identity','discussion'].includes(phase))personal+=part('CONVERSA DO GRUPO','<p>Discutam em voz alta. Toque em Pronto quando quiser encerrar a conversa desta rodada.</p><p><b data-counter="ready">'+s.counts.ready+' de '+s.counts.need+' prontos pra avançar.</b></p>'+(p.ready?'<p>✓ Você já marcou Pronto.</p>':btn('Pronto','ready','')),'phase-lead');
     if(p.inbox?.length)personal+=part('RECADOS DO SISTEMA','<ul>'+p.inbox.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');
     if(p.alive&&phase==='actions'){
-      if(p.power)personal+=part('SUA HABILIDADE','<h3>'+esc(p.power)+'</h3><p>'+esc(p.powerText)+'</p>'+(p.action?'<p>✓ Ação enviada.</p>':p.shot?'<p>Você escolheu disparar nesta rodada.</p>':p.passed?'<p>Você passou nesta rodada.</p>':p.power==='Férias remuneradas'?'':targetForm('action',['Colete','Cortina de fumaça','Contravigilância'].includes(p.power),false)));
+      if(p.power)personal+=part('SUA HABILIDADE','<h3>'+esc(p.power)+'</h3><p>'+esc(p.powerText)+'</p>'+(p.action?'<p>✓ Ação enviada.</p>':p.shot?'<p>Você escolheu disparar nesta rodada.</p>':p.passed?'<p>Você passou nesta rodada.</p>':p.power==='Férias remuneradas'?'':targetForm('action',['Colete','Cortina de fumaça','Contravigilância'].includes(p.power),false)),'phase-lead');
       if(p.canShoot)personal+=part('ATAQUE DOS INFILTRADOS • SECRETO','<p>Só o alvo mais escolhido recebe o disparo. Empate cancela. Se você recebeu um poder, escolha entre usá-lo e disparar.</p>'+(p.action?'<p>Você já usou seu poder nesta rodada.</p>':p.passed?'<p>Você passou nesta rodada.</p>':(p.shot?'<p>Escolha salva. Você pode mudar de alvo até a resolução.</p>':'')+targetForm('shot',false,false)+(p.shot?'<div class="row">'+btn('Retirar meu disparo','clear_shot')+'</div>':'')),'infil');
       if(s.teamShots)personal+=part('CONSELHO DOS INFILTRADOS • SÓ A EQUIPE','<h3>Estratégia em equipe</h3><p>O painel muda quando um aliado muda de alvo.</p>'+s.teamShots.map(q=>'<div class="member"><span>'+esc(q.name)+(q.id===p.id?' (você)':'')+'</span><span class="muted" data-team-slot="'+esc(q.id)+'">'+esc(teamShotLabel(q))+'</span></div>').join(''),'infil');
       if(!p.action&&!p.shot&&!p.passed)personal+=part('NÃO VAI AGIR?',btn('Passar nesta rodada','pass'));
     }
     if(p.alive&&phase!=='finished')personal+=inventoryUI(p,phase);
     if(p.alive&&phase==='consent')personal+=part('DECISÃO DO GRUPO',p.banned?'<p>Você não pode responder à consulta. Se abrir votação, pode votar normalmente.</p>':p.consent!==null?'<p>✓ Resposta registrada.</p>':'<p>Quer abrir uma votação de eliminação?</p><div class="row">'+btn('Sim, quero votar','yes','')+btn('Não','no')+'</div>');
-    if(p.alive&&phase==='vote')personal+=part('VOTO SECRETO',p.vote?'<p>✓ Voto registrado. Aguarde os demais.</p>':targetForm('vote',false,true));
+    if(p.alive&&phase==='vote')personal+=part('VOTO SECRETO',p.vote?'<p>✓ Voto registrado. Aguarde os demais.</p>':targetForm('vote',false,true),'phase-lead');
   }
   if(p?.owner){
     let actions='', hint='';
@@ -2126,10 +2298,12 @@ function render(force=false){
   if(s.tv){
     const items=(s.tvItems||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
     const guide=(s.tvPowers||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
-    root.innerHTML=publicBox+part('ANTES DE JOGAR','<p>Veja a tela real de um jogador, em menos de um minuto.</p>'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+(s.tvReveal||tvVictory(s)?part('ÚLTIMO RESULTADO',(s.tvReveal?btn('Rever animação','replay'):'')+(tvVictory(s)?btn('Rever vitória','replay-win'):'')):'')+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>O guia mostra os poderes que podem aparecer, não quem recebeu cada um.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>O jogo não mostra quem recebeu suprimentos.</p><div class="tv-guide">'+items+'</div>')+part('PARTICIPANTES',roster);
+    const watch=part('ANTES DE JOGAR','<h3>Direto na tela grande</h3><p>Veja a tela real de um jogador, em menos de um minuto.</p><div class="row">'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+'</div>');
+    const replay=s.tvReveal||tvVictory(s)?part('ÚLTIMO RESULTADO','<div class="row">'+(s.tvReveal?btn('Rever animação','replay'):'')+(tvVictory(s)?btn('Rever vitória','replay-win'):'')+'</div>'):'';
+    root.innerHTML=publicBox+'<div class="tv-layout"><div class="tv-public-panel">'+replay+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>A lista não revela quem recebeu cada poder.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>Quem recebeu cada item continua em segredo.</p><div class="tv-guide">'+items+'</div>')+'</div><div>'+watch+part('PARTICIPANTES',roster)+'</div></div>';
   }
   else {
-    root.innerHTML=publicBox+'<div class="grid"><div>'+personal+host+'</div><div>'+part('PARTICIPANTES • '+s.players.length,roster)+rules+btn('Sair deste aparelho','leave','warn')+'</div></div>';
+    root.innerHTML=publicBox+'<div class="grid game-grid"><div>'+personal+host+'</div><div>'+part('PARTICIPANTES • '+s.players.length,roster)+rules+btn('Sair deste aparelho','leave','warn')+'</div></div>';
     const selectedFile=p?.alive&&p.report&&phase!=='finished'?s.code+':'+p.id+':'+s.round:'';
     if(selectedFile&&selectedFile!==seenDossier){
       root.querySelector('.private-file')?.classList.add('file-arrived');
