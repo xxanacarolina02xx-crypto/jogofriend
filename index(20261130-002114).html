@@ -1,111 +1,1998 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f9fc"><title>Arquivo Zero | Dedução social</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111114"><title>Arquivo Zero</title>
 <style>
-:root{--wine:#79233e;--wine-dark:#56182c;--blue:#234c80;--blue-light:#edf3fb;--ink:#182c44;--muted:#607289;--line:#dce3ed;--paper:#fff;--bg:#f6f8fc;--radius:18px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #83a8db;outline-offset:3px}main{max-width:680px;margin:auto;padding:18px 18px 48px}body.tv main{max-width:1280px;padding:32px 40px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0 19px;gap:12px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.12em;color:var(--wine);font-size:.85rem}.mark{width:34px;height:34px;display:grid;place-items:center;color:white;background:var(--wine);border-radius:10px;font-weight:900;letter-spacing:0}.tag,.eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:800}.tag{letter-spacing:.02em;background:var(--blue-light);padding:5px 10px;border-radius:20px;white-space:nowrap}.tag.off{background:#fae9e9;color:var(--wine)}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:23px;margin-top:18px;box-shadow:0 5px 22px #193d6810}.hero{padding:30px 24px;background:linear-gradient(150deg,#fff 45%,#eaf1fb);position:relative;overflow:hidden}.hero:after{content:'0';position:absolute;right:-15px;bottom:-100px;font-weight:900;font-size:290px;line-height:1;color:#234c8009;pointer-events:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.06;letter-spacing:-.055em;color:var(--wine);margin:12px 0 16px}h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.03em;color:var(--wine);margin:8px 0 12px}h3{font-size:1rem;margin:0 0 8px}p{color:var(--muted);margin:8px 0}small,.small{font-size:.82rem;color:var(--muted)}.stack{display:grid;gap:10px;margin-top:20px}.btn{border:1px solid var(--wine);background:var(--wine);color:white;border-radius:11px;padding:13px 17px;font-weight:750;min-height:46px;text-align:center;position:relative;z-index:1}.btn:hover:not(:disabled){background:var(--wine-dark)}.btn.secondary{background:white;color:var(--blue);border-color:#b8cbe2}.btn.secondary:hover:not(:disabled){background:var(--blue-light)}.btn.danger{color:var(--wine);border-color:#e1b9c5;background:white}.btn.link{color:var(--blue);border:none;background:transparent;font-size:.9rem}.btn.link:hover:not(:disabled){background:var(--blue-light);color:var(--blue)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row .btn{flex:1}.full{width:100%}label{display:block;font-weight:700;font-size:.86rem;margin:15px 0 6px}input,select{border:1px solid #c8d5e4;border-radius:10px;background:white;color:var(--ink);padding:13px;width:100%;min-height:46px}.error{color:var(--wine);background:#fff1f3;border:1px solid #edc4ce;padding:12px;border-radius:10px;margin-top:12px;white-space:pre-line}.center{text-align:center}.code{font-size:clamp(2.4rem,9vw,6rem);font-weight:900;letter-spacing:.18em;color:var(--blue);line-height:1.1;margin:16px 0;overflow-wrap:anywhere}.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:17px}.person{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px;min-height:69px;overflow-wrap:anywhere}.person b{display:block;font-size:.9rem}.person .state{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:5px}.dot{display:inline-block;width:8px;height:8px;flex-shrink:0;border-radius:50%;background:#9cabbc}.dot.ok{background:var(--blue)}.dot.wait{background:#ad7d91}.person.complete{background:var(--blue-light);border-color:#b7cde8}.person.current{background:var(--wine);border-color:var(--wine);color:white}.person.current .state{color:white}.person.current .dot{background:white}.bar{height:9px;background:#e6edf5;border-radius:10px;overflow:hidden;margin:9px 0 16px}.bar>i{height:100%;display:block;background:var(--blue);border-radius:10px;transition:width .2s}.steps{display:flex;gap:6px;margin-top:16px}.step{flex:1;border-top:4px solid var(--line);font-size:.68rem;padding-top:7px;color:var(--muted);font-weight:700}.step.active{border-color:var(--wine);color:var(--wine)}.step.past{border-color:var(--blue);color:var(--blue)}.secret{background:var(--blue-light);border:1px solid #d0dfef;border-radius:14px;padding:19px;margin:14px 0}.role{font-size:1.75rem;font-weight:900;color:var(--wine);line-height:1.2;margin:9px 0}.secret p{color:var(--ink)}.timer{font-variant-numeric:tabular-nums;font-size:clamp(2.5rem,9vw,5rem);color:var(--blue);font-weight:850;line-height:1.15;letter-spacing:-.04em}.speaker{font-size:clamp(1.8rem,6vw,4rem);color:var(--wine);font-weight:850;line-height:1.1;margin:16px 0;overflow-wrap:anywhere}.clue{background:var(--blue-light);border-left:5px solid var(--blue);padding:25px 20px;border-radius:12px;color:var(--ink);font-weight:800;font-size:clamp(1.3rem,4vw,2.6rem);line-height:1.35;margin:18px 0;overflow-wrap:anywhere}.admin{border-top:5px solid var(--wine)}.admin .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.admin .controls .wide{grid-column:1/-1}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.option{padding:13px 8px;text-align:left;background:white;border:1px solid #bdcde1;border-radius:10px;color:var(--blue);font-weight:700;overflow-wrap:anywhere}.option.chosen{background:var(--blue);color:white;border-color:var(--blue)}.option:disabled{opacity:.6}.notice{background:#fff6f8;border:1px solid #ebcdd8;border-radius:11px;padding:12px;color:var(--wine);margin-top:12px;font-size:.85rem}.foot{text-align:center;color:var(--muted);font-size:.76rem;margin-top:22px}.tv .panel{padding:32px}.tv .names{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tv .person{padding:18px;min-height:95px}.tv .person b{font-size:clamp(1rem,2vw,1.6rem)}.tv .person .state{font-size:1rem}.tv h2{font-size:clamp(2rem,4vw,3.4rem)}.tv p{font-size:clamp(1rem,2vw,1.4rem)}.tv .steps{margin:24px 0}.tv .step{font-size:.9rem}.resultlist{display:grid;gap:6px;margin-top:12px}.resultrow{display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.resultrow strong{color:var(--wine)}.demo-label{color:var(--wine);font-weight:800;font-size:.76rem}details summary{cursor:pointer;font-weight:750;color:var(--blue)}@media(max-width:420px){main{padding:12px 12px 35px}.panel{padding:17px}.names{gap:6px}.person{padding:8px 6px}.person b{font-size:.81rem}.person .state{font-size:.65rem}.admin .controls{gap:7px}.btn{padding:11px 10px;font-size:.9rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.identity-banner{background:var(--wine);color:white;border-radius:16px;padding:19px 21px;margin-top:18px;display:flex;align-items:center;gap:13px}.identity-avatar{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border:1px solid #ffffff77;background:#ffffff20;border-radius:50%;font-size:1.15rem;font-weight:850}.identity-banner .eyebrow{color:#f2dbe3;letter-spacing:.1em}.identity-name{font-size:clamp(1.45rem,6vw,2rem);font-weight:850;line-height:1.2;overflow-wrap:anywhere}.identity-banner .id-info{min-width:0;flex:1}.identity-banner .id-round{font-size:.78rem;color:#f2dbe3;font-weight:700;margin-top:4px}.mission-focus{background:#fff;border:2px solid #234c80;border-radius:14px;padding:18px;margin:14px 0}.mission-focus h3{font-size:1.35rem;color:var(--blue);margin:6px 0}.mission-focus p{color:var(--ink)}.mission-focus .eyebrow{color:var(--wine)}.person.self{outline:2px solid var(--wine);outline-offset:-2px}.self-label{font-size:.7rem;color:var(--wine);font-weight:800}.role-compact{padding:13px}.role-compact .role{font-size:1.3rem}.mission-head{font-size:1.8rem;margin-top:16px}.private-note{font-size:.78rem;color:var(--muted);margin-top:5px}</style></head><body><main><header><div class="brand"><span class="mark">AZ</span> ARQUIVO ZERO</div><span id="badge" class="tag">Acesso</span></header><div id="app"></div><div class="foot">ARQUIVO ZERO · Jogo de dedução social</div></main>
+:root{color-scheme:dark;--bg:#111114;--paper:#1a1a20;--line:#393640;--ink:#f6f1ec;--muted:#bab2bf;--lime:#e0f493;--pink:#ffb2cd;--red:#ff6c9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+.shell{max-width:960px;margin:auto;padding:clamp(16px,4vw,40px)}header{border-top:6px solid var(--lime);display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:8px;margin-bottom:24px}.brand,.mono,small,.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}.brand{font-weight:900}.mono,small{color:var(--muted)}small{font-size:.79rem}.hero{padding:clamp(20px,5vw,52px) 0}.hero h1{font-size:clamp(3rem,12vw,8rem);font-weight:950;line-height:.83;letter-spacing:-.10em;margin:12px 0 24px}.hero b{color:var(--lime)}h2{line-height:1.12;margin:6px 0 14px;font-size:clamp(1.5rem,5vw,2.7rem);letter-spacing:-.05em}h3{font-size:1.1rem;margin:4px 0 8px}p{margin:6px 0 12px}label{display:block;font-weight:650;margin:10px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin-bottom:14px;overflow-wrap:anywhere}.card .card:last-child{margin-bottom:0}.strip{background:var(--lime);color:#161709;border-color:var(--lime)}.strip small{color:#34381c}.role{font-weight:900;font-size:clamp(2rem,8vw,4rem);line-height:1;margin:8px 0 12px;letter-spacing:-.06em}.infil{border-color:var(--red)}.infil .role{color:var(--pink)}.agent .role{color:var(--lime)}.code{font-size:clamp(1.8rem,8vw,3.7rem);font-weight:900;letter-spacing:.14em;margin:0 0 8px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px}.muted{color:var(--muted)}.danger{color:var(--pink)}
+input,select,button{font:inherit;border-radius:8px;min-height:48px}input,select{width:100%;border:1px solid #69616d;background:#101013;color:var(--ink);padding:8px 12px;margin-bottom:9px}button{border:1px solid var(--lime);padding:8px 14px;background:var(--lime);color:#191d08;font-weight:800;cursor:pointer}button:hover:not(:disabled){filter:brightness(1.1)}button.alt{background:transparent;color:var(--ink);border-color:#726875}button.warn{background:transparent;color:var(--pink);border-color:#88536a}button:disabled{opacity:.48;cursor:not-allowed}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+ol,ul{padding-left:22px}li+li{margin-top:5px}.member{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}.member:last-child{border:0}.tv .member{font-size:1.25rem}summary{cursor:pointer;font-weight:750}footer{margin-top:22px;border-top:1px solid var(--line);padding:15px 0 70px}
+.notebook-toggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:3;box-shadow:0 4px 14px #0009}
+.notebook-toggle[hidden]{display:none}
+.notebook{width:min(38rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);margin:auto;overflow:auto}
+.notebook::backdrop{background:#0b0a0dd9}
+.notebook textarea{display:block;resize:vertical;width:100%;min-height:clamp(144px,35dvh,320px);font:inherit;color:var(--ink);background:#101013;border:1px solid #69616d;border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.notebook small{display:block;margin:8px 0 16px}.notices{position:sticky;bottom:8px;z-index:2}.notice{background:#372636;color:#ffe6f1;border:1px solid #a7718b;padding:10px 14px;border-radius:8px}.notice:empty{display:none}
+.shell:has(.tv){max-width:1400px}
+.tv-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px;margin-top:12px}
+.tv-power{border:1px solid var(--line);border-radius:10px;padding:12px}.tv-power p{margin:4px 0 0;color:var(--muted)}
+.tv-reveal{padding:clamp(16px,3vw,40px);position:fixed;inset:0;z-index:8;background:#0c0c10ed;display:grid;place-items:center;text-align:center;overflow:auto}
+.tv-reveal[hidden]{display:none}
+.tv-reveal-stage{width:min(88vw,790px);border:1px solid var(--line);background:#191920;border-radius:18px;padding:clamp(20px,5vw,65px);box-shadow:0 20px 90px #000a;overflow:hidden;position:relative}
+.tv-reveal-stage .reveal-name{font-size:clamp(2.8rem,10vw,7rem);overflow-wrap:anywhere;margin:17px 0 12px;text-transform:uppercase}
+.reveal-emblem{display:inline-grid;place-items:center;width:clamp(72px,15vw,148px);aspect-ratio:1;border:3px solid var(--lime);border-radius:50%;color:var(--lime);font-size:clamp(2.2rem,8vw,5rem);margin:12px 0;line-height:1}
+.tv-reveal[data-mode="shot"] .reveal-emblem{animation:shot-mark .55s ease-out both}.tv-reveal[data-mode="shot"] .reveal-name{animation:shot-name .42s ease-out .18s both}
+.tv-reveal[data-mode="vote"] .reveal-emblem{border-radius:12px;border-color:var(--pink);color:var(--pink);animation:vote-stamp .58s cubic-bezier(.18,.7,.3,1.2) both}
+.tv-reveal[data-mode="vote"] .reveal-name{animation:vote-name .45s ease-out .15s both}
+@keyframes shot-mark{0%{transform:scale(1.65);opacity:.15}80%{transform:scale(.88);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes shot-name{0%{transform:translateX(14px)}30%{transform:translateX(-9px)}57%{transform:translateX(4px)}100%{transform:none}}
+@keyframes vote-stamp{from{transform:translateY(-24px) rotate(-18deg) scale(1.3);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
+@keyframes vote-name{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tv-reveal .reveal-emblem,.tv-reveal .reveal-name{animation:none!important}}
+.tv-stage{position:relative;isolation:isolate;overflow:hidden;margin:0 0 16px;border-radius:12px;border:1px solid var(--line);background:#1c2121;padding:clamp(12px,3vw,22px)}
+.tv-stage[hidden]{display:none}
+.tv-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#e0f49324,transparent 65%)}
+.tv-stage[data-tone="actions"]::before,.tv-stage[data-tone="vote"]::before{background:linear-gradient(100deg,#ffb2cd29,transparent 65%)}
+.tv-stage[data-tone="finished"]::before{background:linear-gradient(100deg,#e0f49355,transparent 80%)}
+.tv-stage-title{display:block;font-size:clamp(1.25rem,3vw,2.3rem);font-weight:950;line-height:1.1;letter-spacing:-.025em}
+.tv-stage-line{color:var(--muted);margin-top:3px}
+.tv-meter{height:9px;margin-top:10px;background:#353640;border-radius:999px;overflow:hidden}.tv-meter[hidden]{display:none}
+.tv-meter-fill{display:block;height:100%;width:0;background:var(--lime);border-radius:999px;transition:width .35s ease-out}
+.tv-stage[data-tone="vote"] .tv-meter-fill{background:var(--pink)}
+.tv-reveal[data-mode="defense"] .reveal-emblem{border-color:#c3e4ff;color:#c3e4ff;animation:shield-pulse .72s ease-out both}
+.tv-reveal[data-mode="stalemate"] .reveal-emblem{border-color:#efcf9e;color:#efcf9e;animation:vote-stamp .5s ease-out both}
+@keyframes shield-pulse{from{transform:scale(.63);box-shadow:0 0 0 25px #c3e4ff33;opacity:.4}to{transform:scale(1);box-shadow:0 0 0 2px #c3e4ff00;opacity:1}}
+@media(prefers-reduced-motion:reduce){.tv-meter-fill{transition:none}.tv-reveal[data-mode] .reveal-emblem{animation:none!important}}
+.shot-scene[hidden]{display:none}.shot-scene{margin:12px auto 8px;width:min(100%,620px)}
+.shot-track{height:clamp(95px,21vw,154px);position:relative;margin:.4rem auto;border:1px solid #68656d;border-radius:14px;background:linear-gradient(180deg,#252630,#1a1a21);overflow:hidden}
+.shot-track::before{content:"";position:absolute;left:8%;right:14%;top:50%;border-top:2px dashed #b5a1a8;opacity:.6}
+.shot-target,.shot-guard,.shot-vest,.shot-pulse{position:absolute;display:grid;place-items:center;top:50%;transform:translate(-50%,-50%);border-radius:50%;font-size:clamp(1rem,3vw,2rem);font-weight:800}
+.shot-target{left:87%;width:clamp(36px,10vw,68px);aspect-ratio:1;background:#dbd6d9;color:#211e23;border:2px solid #fff}
+.shot-pulse{left:8%;width:16px;height:16px;background:#ffe693;box-shadow:0 0 18px #ffe693;z-index:2;transition:left .66s ease-out,opacity .45s ease-out}
+.shot-scene[data-step="travel"] .shot-pulse{animation:slow-travel 2s linear both}
+.shot-guard,.shot-vest{opacity:0;z-index:3;transition:opacity .28s,transform .45s ease-out}
+.shot-guard{left:66%;width:clamp(34px,9vw,64px);aspect-ratio:1;transform:translate(-50%,20%);background:#433147;border:2px solid #f3bbdc;color:#fff}
+.shot-vest{left:87%;width:clamp(46px,11vw,82px);aspect-ratio:1;background:#c3e4ff;color:#0f2c45;border:3px double #fff}
+.shot-scene[data-step^="guard"] .shot-guard{opacity:1;transform:translate(-50%,-50%)}
+.shot-scene[data-step="guard_vest"] .shot-vest{left:66%;opacity:1}
+.shot-scene[data-step="vest"] .shot-vest{opacity:1}
+.shot-scene[data-step^="guard"] .shot-pulse{left:65%;opacity:.08}.shot-scene[data-step="vest"] .shot-pulse,.shot-scene[data-step="hit"] .shot-pulse{left:87%;opacity:.08}
+.shot-target svg,.shot-guard svg,.shot-vest svg{width:72%;height:72%}
+.shot-pulse{width:clamp(18px,4vw,40px);height:5px;border-radius:6px 85% 85% 6px;background:linear-gradient(90deg,#ffe89311,#ffbd5a 57%,#fff7c6);box-shadow:7px 0 16px 2px #ffd084}
+.shot-pulse::before{content:"";position:absolute;right:55%;width:clamp(25px,8vw,85px);height:2px;background:linear-gradient(90deg,transparent,#ffbf53 80%);opacity:.68}
+.shot-scene[data-step="hit"] .shot-target{animation:demo-impact .63s ease-out both}
+.shot-scene[data-step="vest"] .shot-vest,.shot-scene[data-step="guard_vest"] .shot-vest{animation:demo-armor .8s ease-out both}
+@keyframes demo-impact{25%{box-shadow:0 0 0 16px #ff6c9e55;transform:translate(-45%,-50%) rotate(8deg);background:#ff8eb3}100%{box-shadow:0 0 0 0 #ff6c9e00;background:#584b55;color:#f9e8ee}}
+@keyframes demo-armor{from{box-shadow:0 0 0 24px #c3e4ff60}to{box-shadow:0 0 0 0 #c3e4ff00}}
+@media(prefers-reduced-motion:reduce){.shot-scene .shot-target,.shot-scene .shot-vest{animation:none!important}}
+@keyframes slow-travel{from{left:8%}to{left:56%}}
+@media(prefers-reduced-motion:reduce){.shot-scene[data-step] .shot-pulse{animation:none;transition:none}.shot-scene[data-step="travel"] .shot-pulse{left:43%}.shot-guard,.shot-vest{transition:none}}
+.inventory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px}.inventory-unit{border:1px solid var(--line);border-radius:9px;padding:10px}
+.tv-tutorial{position:fixed;inset:0;z-index:12;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;color:var(--ink);background:radial-gradient(ellipse at 72% 25%,#242d21,#131419 55%,#101014 85%);padding:clamp(12px,2.5vw,42px);display:grid;grid-template-rows:auto 5px minmax(0,1fr) auto;gap:clamp(9px,1.6vh,24px)}
+.tv-tutorial[hidden]{display:none}
+.tv-tutorial:fullscreen{width:100%;height:100%}
+.tutorial-head,.tutorial-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tutorial-head p{margin:0;color:var(--lime);font:800 .86rem/1.4 ui-monospace,monospace;letter-spacing:.14em}
+.tutorial-head button,.tutorial-controls button{min-height:40px}
+.tutorial-bar{height:5px;background:#393640;border-radius:999px;overflow:hidden}
+.tutorial-fill{display:block;height:100%;background:var(--lime);transition:width .24s ease}
+.tutorial-grid{min-height:0;display:grid;grid-template-columns:minmax(235px,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(16px,4vw,70px);max-width:1550px;width:100%;margin:auto;height:100%}
+.tutorial-copy{padding-left:clamp(0px,2.2vw,34px);max-width:640px}
+.tutorial-copy h2{font-size:clamp(2.25rem,5.5vw,5.85rem);line-height:.94;margin:12px 0 15px;letter-spacing:-.07em;text-wrap:balance}
+.tutorial-copy p{font-size:clamp(1.04rem,2vw,1.85rem);line-height:1.32;max-width:28ch;margin:0;color:#e2dfdf}
+.tutorial-copy small{font-size:.83rem;color:var(--lime)}
+.tutorial-screen{align-self:center;justify-self:center;position:relative;width:min(100%,530px);height:100%;max-height:680px;min-height:240px;border:2px solid #74796f;border-radius:25px;box-shadow:0 20px 78px #000a,0 0 0 5px #080a08;overflow:hidden;background:var(--bg)}
+.tutorial-screen.frame-tv{width:100%;max-height:550px;border-radius:15px}
+.tutorial-screen iframe{display:block;width:100%;height:100%;border:none;pointer-events:none}
+.tutorial-frame-tag{position:absolute;top:7px;right:7px;z-index:1;padding:2px 7px;border-radius:4px;background:#e0f493;color:#191d08;font:800 .7rem/1.4 ui-monospace,monospace;pointer-events:none}
+.tutorial-controls{width:100%;max-width:1550px;margin:auto}
+.tutorial-steps{display:flex;gap:3px;flex-wrap:wrap}
+.tutorial-steps button{min-width:34px;padding:4px 8px;border-color:transparent}
+.tutorial-steps button[aria-current="step"]{color:#161709;background:var(--lime)}
+body.tutorial-lock{overflow:hidden}
+body.demo-frame{overflow:auto;scrollbar-width:none}
+body.demo-frame .shell{max-width:100%;padding:22px 15px 15px}
+body.demo-frame .grid{grid-template-columns:1fr}
+body.demo-frame header{margin-bottom:12px}
+body.demo-frame header #signal{color:var(--lime)}
+body.demo-frame .demo-focus{outline:3px solid var(--lime);outline-offset:2px;animation:demo-focus .75s ease-out both}
+body.demo-frame .tv-reveal-stage{width:min(100%,790px);padding:clamp(13px,3vw,40px)}
+body.demo-frame .tv-reveal-stage .reveal-name{font-size:clamp(2.25rem,8vw,5.5rem);margin:9px 0}
+body.demo-frame .shot-track{height:clamp(70px,16vw,140px)}
+body.demo-frame .tv-reveal{padding:12px}
+body.demo-frame .notebook textarea{min-height:90px;height:clamp(90px,28vh,210px)}
+@keyframes demo-focus{from{box-shadow:0 0 0 9px #e0f4935e}to{box-shadow:0 0 0 1px #e0f49300}}
+@keyframes tutorial-in{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:none}}
+.tutorial-in{animation:tutorial-in .35s ease-out both}
+@media(max-width:700px) and (orientation:portrait){
+ .tv-tutorial{grid-template-rows:auto 4px minmax(330px,1fr) auto}
+ .tutorial-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(210px,1fr);gap:10px}
+ .tutorial-copy{padding:1px 0}.tutorial-copy h2{font-size:clamp(1.65rem,8vw,2.6rem);margin:4px 0 6px}.tutorial-copy p{font-size:1rem;max-width:none}
+ .tutorial-screen{min-height:0}.tutorial-steps{display:none}.tutorial-head p{font-size:.7rem}
+ .tutorial-head button,.tutorial-controls button{font-size:.88rem;padding:5px 9px}
+}
+@media(max-height:550px) and (orientation:landscape){.tv-tutorial{padding:9px;gap:6px}.tutorial-copy h2{font-size:clamp(1.65rem,5vw,3rem)}.tutorial-screen{min-height:150px}.tutorial-head button,.tutorial-controls button{min-height:34px;padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.tutorial-fill{transition:none}.tutorial-in,body.demo-frame .demo-focus{animation:none}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero{padding-top:20px}.card{margin-bottom:10px}.status{font-size:.72rem}header{margin-bottom:14px}}
+/* TV broadcast: these cues depend on public phase counts, never on private choices. */
+.tv-stage{--broadcast:#e0f493;display:grid;gap:3px;min-height:112px}
+.tv-stage[data-tone="actions"],.tv-stage[data-tone="reveal"]{--broadcast:#ffb2cd}
+.tv-stage[data-tone="vote"],.tv-stage[data-tone="consent"]{--broadcast:#ffdb91}
+.tv-stage[data-tone="discussion"]{--broadcast:#c3e4ff}
+.tv-stage::before{background:linear-gradient(106deg,color-mix(in srgb,var(--broadcast) 20%,transparent),transparent 67%)}
+.tv-stage::after{content:"";position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(90deg,transparent,#fff1,transparent);transform:translateX(-110%) skewX(-22deg);pointer-events:none;z-index:-1}
+.tv-stage.has-new-phase::after{animation:az-phase-sweep .72s ease-out}
+.tv-stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--broadcast);font:800 .79rem/1.45 ui-monospace,monospace;letter-spacing:.14em}
+.tv-phase-code{border:1px solid color-mix(in srgb,var(--broadcast) 65%,transparent);border-radius:4px;padding:2px 6px}
+.tv-meter{background:transparent;height:auto;overflow:visible}
+.tv-meter-summary{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-bottom:5px}
+.tv-meter-summary output{font-variant-numeric:tabular-nums;font-weight:850;color:var(--broadcast)}
+.tv-pips{display:flex;gap:5px}
+.tv-pip{display:block;height:8px;flex:1;min-width:0;border-radius:3px;background:#34343e;transition:background-color .25s ease}
+.tv-pip.is-set{background:var(--broadcast)}
+.tv-pip.newly-set{animation:az-badge .52s ease-out both;transform-origin:center}
+@keyframes az-phase-sweep{to{transform:translateX(380%) skewX(-22deg)}}
+@keyframes az-badge{0%{opacity:.2;transform:scaleY(.45)}43%{opacity:1;transform:scaleY(1.45);box-shadow:0 0 12px var(--broadcast)}100%{transform:none}}
+.tv-reveal[data-mode="vote"] .tv-reveal-stage{border-color:#a8758a;background:radial-gradient(ellipse at 50% 12%,#442833,#191920 68%)}
+.tv-reveal[data-mode="vote"][data-step="stamp"] .tv-reveal-stage{animation:az-file-shock .4s ease both}
+@keyframes az-file-shock{0%,100%{transform:none}27%{transform:translate(2px,5px)}54%{transform:translate(-2px,-2px)}}
+.tv-reveal[data-mode="vote"] .reveal-emblem{display:grid;margin:7px auto;width:clamp(74px,14vw,124px);font-size:clamp(2.2rem,7vw,4.5rem);border-style:double;border-width:6px}
+.tv-reveal[data-mode="vote"] .tv-reveal-stage::before{content:"";position:absolute;inset:14px;border:1px dashed #ffb2cd6b;border-radius:10px;pointer-events:none}
+.tv-reveal[data-mode="vote"] .tv-reveal-stage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 7px,#edafc405 7px 8px);pointer-events:none}
+.tv-reveal[data-mode="vote"][data-step="pending"] .reveal-emblem{opacity:.25;animation:none;border-style:dashed}
+.tv-reveal[data-mode="vote"][data-step="pending"] .reveal-name{animation:none}
+.tv-verdict-label{display:none;color:#ffb2cd;font:900 clamp(.82rem,2vw,1.22rem)/1.1 ui-monospace,monospace;letter-spacing:.15em;border:2px solid currentColor;border-radius:4px;padding:4px 12px;margin:0 auto 5px;width:max-content;transform:rotate(-6deg)}
+.tv-reveal[data-mode="vote"][data-step="stamp"] .tv-verdict-label{display:block;animation:az-stamp-tag .54s cubic-bezier(.13,.79,.22,1.12) both}
+@keyframes az-stamp-tag{from{opacity:0;transform:translateY(-22px) scale(1.6) rotate(12deg)}to{opacity:1;transform:rotate(-6deg)}}
+.tv-reveal[data-mode="victory"]{--win:#dbf69b}
+.tv-reveal[data-mode="victory"][data-faction="infil"]{--win:#ffb2cd}
+.tv-reveal[data-mode="victory"] .tv-reveal-stage{border:2px solid var(--win);background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--win) 20%,#171720),#16161b 65%);box-shadow:0 0 70px color-mix(in srgb,var(--win) 25%,transparent)}
+.tv-reveal[data-mode="victory"] .reveal-emblem{margin:6px auto 0;color:var(--win);border-color:var(--win);border-style:double;border-width:7px}
+.tv-reveal[data-mode="victory"] .reveal-name{color:var(--win);font-size:clamp(2.6rem,9vw,6.3rem);letter-spacing:-.045em}
+.tv-reveal[data-mode="victory"][data-step="win"] .reveal-emblem{animation:az-winner .9s cubic-bezier(.13,.78,.2,1) both}
+.tv-reveal[data-mode="victory"][data-step="win"] .reveal-name{animation:tutorial-in .5s .13s ease-out both}
+@keyframes az-winner{0%{transform:scale(.5) rotate(-25deg);opacity:.2}60%{box-shadow:0 0 0 19px color-mix(in srgb,var(--win) 25%,transparent);transform:scale(1.05)}100%{transform:none}}
+.tv-rays{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none}
+.tv-reveal[data-mode="victory"][data-step="win"] .tv-rays{display:block}
+.tv-rays i{position:absolute;top:27%;left:50%;width:clamp(4px,1vw,10px);height:clamp(10px,2.4vw,25px);background:var(--win);border-radius:2px;transform:rotate(var(--r)) translateY(-4vh);opacity:0;animation:az-ray .94s var(--d) ease-out both}
+@keyframes az-ray{0%{opacity:0;transform:rotate(var(--r)) translateY(-4vh) scaleY(.5)}32%{opacity:.82}100%{opacity:0;transform:rotate(var(--r)) translateY(-31vh) scaleY(.75)}}
+.shot-track::after{content:"";position:absolute;left:87%;top:50%;width:clamp(42px,10vw,92px);aspect-ratio:1;border:3px solid #c6e9ff;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.38);pointer-events:none}
+.shot-scene[data-step="vest"] .shot-track::after,.shot-scene[data-step^="guard"] .shot-track::after{animation:az-shield-ring .92s ease-out both}
+.shot-scene[data-step^="guard"] .shot-track::after{left:66%;border-color:#ffb2cd}
+@keyframes az-shield-ring{18%{opacity:.9}to{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+.tv-tutorial[data-gallery="true"] .tutorial-steps{display:flex}
+.tv-tutorial[data-gallery="true"] .tutorial-steps button{border:1px solid #55515d}
+@media(max-width:700px) and (orientation:portrait){.tv-tutorial[data-gallery="true"] .tutorial-controls .tutorial-steps{order:-1;width:100%}.tv-tutorial[data-gallery="true"] .tutorial-steps button{min-height:34px}}
+@media(prefers-reduced-motion:reduce){
+ .tv-stage.has-new-phase::after,.tv-pip.newly-set,.tv-reveal[data-mode] .tv-reveal-stage,.tv-reveal[data-mode] .reveal-name,.tv-reveal[data-mode] .reveal-emblem,.tv-reveal[data-mode] .tv-verdict-label,.tv-rays i,.shot-scene[data-step] .shot-track::after{animation:none!important}
+ .tv-pip{transition:none}.tv-rays{display:none!important}
+}
+</style></head><body><div class="shell">
+<header><span class="brand">◉ ARQUIVO ZERO</span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
+<aside id="tv-stage" class="tv-stage" hidden><div class="tv-stage-top"><span>TRANSMISSÃO DA SALA</span><span class="tv-phase-code"></span></div><strong class="tv-stage-title"></strong><div class="tv-stage-line"></div><div class="tv-meter" role="progressbar" aria-valuemin="0" hidden><div class="tv-meter-summary" aria-hidden="true"><span></span><output></output></div><div class="tv-pips" aria-hidden="true"></div></div></aside><main id="app"></main><div class="notices"><p class="notice" id="notice" role="status"></p></div>
+<footer><small>CONFIDENCIAL • NÃO MOSTRE SEU DOSSIÊ</small></footer></div>
+<button type="button" id="notebook-open" class="notebook-toggle" aria-haspopup="dialog" hidden>Anotações</button>
+<dialog id="notebook" class="card notebook" aria-labelledby="notebook-title">
+  <h2 id="notebook-title">Anotações privadas</h2>
+  <p id="notebook-help" class="muted">Ficam neste navegador. Não aparecem pros outros jogadores, pra organização ou na TV.</p>
+  <label for="notebook-input">Seu bloco de anotações</label>
+  <textarea id="notebook-input" rows="8" maxlength="8000" spellcheck="false" placeholder="Pistas, suspeitas, quem disse o quê..." aria-describedby="notebook-help"></textarea>
+  <small id="notebook-status" role="status"></small>
+  <button type="button" id="notebook-close">Voltar ao jogo</button>
+</dialog>
+<div id="tv-reveal" class="tv-reveal" role="status" aria-live="polite" hidden>
+  <section class="tv-reveal-stage">
+    <div class="tv-rays" aria-hidden="true"></div><small id="tv-reveal-round"></small><br>
+    <div id="tv-reveal-icon" class="reveal-emblem" aria-hidden="true"></div>
+    <h2 id="tv-reveal-name" class="reveal-name"></h2>
+    <div id="shot-scene" class="shot-scene" hidden><div class="shot-track" aria-hidden="true"><div class="shot-pulse"></div><div class="shot-target"><svg viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="16" r="8"/><path d="M10 39c0-8 6-13 14-13s14 5 14 13z"/></svg></div><div class="shot-guard"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M7 41l3-12 4-3-1-7C13 9 18 4 24 4s11 5 11 15l-1 7 4 3 3 12zm10-21 7 3 7-3-7-3z" fill-rule="evenodd"/></svg></div><div class="shot-vest"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M11 7h8l2 10h6l2-10h8l5 15-5 4v15H11V26l-5-4zm6 22v5h14v-5z" fill-rule="evenodd"/></svg></div></div></div>
+    <div class="tv-verdict-label" aria-hidden="true">EXPULSÃO</div><p id="tv-reveal-caption"></p>
+    <button type="button" id="tv-reveal-close" class="alt">Fechar resultado</button>
+  </section>
+</div>
+<section id="tv-tutorial" class="tv-tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" hidden>
+ <div class="tutorial-head"><p>ARQUIVO ZERO / TREINAMENTO</p><div class="row"><button id="tutorial-full" class="alt" type="button">Tela cheia</button><button id="tutorial-close" class="alt" type="button">Fechar</button></div></div>
+ <div class="tutorial-bar" aria-hidden="true"><span class="tutorial-fill"></span></div>
+ <div class="tutorial-grid">
+  <div class="tutorial-copy" aria-live="polite"><small id="tutorial-count"></small><h2 id="tutorial-title"></h2><p id="tutorial-text"></p></div>
+  <div class="tutorial-screen"><span class="tutorial-frame-tag" id="tutorial-view">CELULAR • DEMO</span><iframe id="tutorial-frame" title="Tela real do jogo com dados fictícios" tabindex="-1"></iframe></div>
+ </div>
+ <div class="tutorial-controls"><div class="row"><button type="button" class="alt" id="tutorial-back">Voltar</button><button type="button" class="alt" id="tutorial-auto">Pausar avanço</button></div><div class="tutorial-steps" id="tutorial-steps" aria-label="Ir para a etapa"></div><div class="row"><button type="button" class="alt" id="tutorial-replay">Rever cena</button><button type="button" id="tutorial-next">Avançar</button></div></div>
+</section>
 <script>
-'use strict';
-const $=id=>document.getElementById(id), app=$('app');
-const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const norm=v=>String(v).trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
-const ADMIN='ana carolina',MAX=9,ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-function randomHex(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
-const FIXED_ROOM='az-0adea21a8aa34f66b5f6ad7b';
-function roomCode(){return FIXED_ROOM}
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const storage={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
-function newGame(code){return {code,revision:0,phase:'lobby',round:0,config:{spies:3},players:[],order:[],speaker:0,deadline:0,remaining:0,paused:false,clue:'',history:[],result:null,ended:false}}
-const nameOf=(s,id)=>s.players.find(p=>p.id===id)?.name||'?';
-function addPlayer(s,name,token){name=String(name||'').trim().replace(/\s+/g,' ');if(!name||name.length>30||/[\x00-\x1f]/.test(name))return {error:'Digite um nome de até 30 caracteres.'};if(typeof token!=='string'||!/^[a-f0-9]{32}$/.test(token))return {error:'Identificação inválida.'};let p=s.players.find(x=>x.token===token);if(p){if(norm(p.name)!==norm(name))return {error:'Este dispositivo já tem outro nome cadastrado.'};p.online=true;return {p}}if(s.phase!=='lobby')return {error:'A partida já começou. Apenas jogadores cadastrados podem voltar.'};if(s.players.length>=MAX)return {error:'A sala já tem nove jogadores.'};if(s.players.some(x=>norm(x.name)===norm(name)))return {error:'Esse nome já está em uso.'};p={id:randomHex(),name,token,admin:norm(name)===ADMIN,online:true,role:null,eliminated:false,done:false,mission:null,vote:null};s.players.push(p);return {p}}
-function relation(a,b){return a.role===b.role?'pertencem à mesma equipe':'pertencem a equipes diferentes'}
-const active=s=>s.players.filter(p=>!p.eliminated);
-function makeClue(s){let a=shuffle(active(s)),types=[()=>`${a[0].name} e ${a[1].name} ${relation(a[0],a[1])}.`,()=>`Entre ${a.slice(0,3).map(p=>p.name).join(', ')}, há ${a.slice(0,3).filter(p=>p.role==='spy').length} espião(ões).`,()=>`${a[0].name} e ${a[1].name} ${relation(a[0],a[1])}.`];return types[(s.round-1)%types.length]()}
-function makeMission(s,p,i){let a=shuffle(active(s).filter(x=>x!==p)),type=(i+s.round-1)%5;
-if(type===0)return {type:'pair',title:'Interceptação',description:'Escolha dois outros jogadores. O sistema revelará a equipe de cada um. Você decide o que contar durante a discussão.',answer:null};
-if(type===1)return {type:'relation',title:'Escuta clandestina',description:'Escolha dois outros jogadores para descobrir se pertencem à mesma equipe.',answer:null};
-if(type===2)return {type:'fixed',title:'Dossiê parcial',description:'Você interceptou uma mensagem confidencial.',answer:`Entre ${a.slice(0,3).map(x=>x.name).join(', ')}, há ${a.slice(0,3).filter(x=>x.role==='spy').length} espião(ões).`};
-if(type===3)return {type:'one',title:'Grampo telefônico',description:'Escolha um jogador para descobrir sua equipe real.',answer:null};
-return {type:'fixed',title:'Informação cruzada',description:'Uma fonte confirmou a seguinte informação.',answer:`${a[0].name} e ${a[1].name} ${relation(a[0],a[1])}.`}}
-function nextRound(s){s.round++;s.phase='missions';s.order=[];s.speaker=0;s.clue=makeClue(s);s.verdict=null;s.players.forEach((p,i)=>{p.done=false;p.mission=p.eliminated?null:makeMission(s,p,i);p.vote=null})}
-function startDiscussion(s){s.phase='discussion';s.order=shuffle(active(s).map(p=>p.id));s.speaker=0}
-function reveal(s){s.phase='clue';s.history.push({round:s.round,text:s.clue})}
-function results(s){let living=active(s),scores=living.map(p=>({id:p.id,name:p.name,count:living.filter(x=>x.vote?.includes(p.id)).length})).sort((a,b)=>b.count-a.count);let tie=scores[0].count===scores[1].count;let removed=tie?null:living.find(p=>p.id===scores[0].id);if(removed)removed.eliminated=true;s.verdict={tie,name:removed?.name||null,scores};let spies=active(s).filter(p=>p.role==='spy').length,agents=active(s).length-spies;if(!spies||spies>=agents){s.result={winner:!spies?'Agentes':'Espiões',reason:!spies?'Todos os espiões foram eliminados.':'Os espiões igualaram ou superaram o número de agentes ativos.',scores:s.players.map(p=>({id:p.id,name:p.name,role:p.role,count:scores.find(x=>x.id===p.id)?.count||0}))};s.phase='result'}else s.phase='verdict'}
-function action(s,p,a,now=Date.now()){
-if(!p||!a||typeof a.type!=='string')return 'Ação inválida.';if(a.round!==undefined&&a.round!==s.round)return 'Esta rodada já mudou.';
-if(a.type==='inspect'){if(p.eliminated)return 'Você foi eliminado.';if(s.phase!=='missions'||p.done||!p.mission||p.mission.answer)return 'Operação indisponível.';let m=p.mission,n=m.type==='one'?1:2,ids=a.targets;if(!Array.isArray(ids)||ids.length!==n||new Set(ids).size!==n||ids.includes(p.id))return 'Selecione os jogadores necessários.';let q=ids.map(id=>active(s).find(x=>x.id===id));if(q.some(x=>!x))return 'Jogador inválido.';m.answer=m.type==='relation'?`${q[0].name} e ${q[1].name} ${relation(q[0],q[1])}.`:q.map(x=>`${x.name}: ${x.role==='spy'?'Espião':'Agente'}`).join(' · ');return null}
-if(a.type==='done'){if(p.eliminated)return 'Você foi eliminado.';if(s.phase!=='missions'||!p.mission?.answer)return 'Conclua a operação primeiro.';p.done=true;if(active(s).every(x=>x.done))startDiscussion(s,now);return null}
-if(a.type==='vote'){if(p.eliminated)return 'Você foi eliminado.';if(s.phase!=='voting'||p.vote)return 'Votação indisponível.';if(!Array.isArray(a.targets)||a.targets.length!==1||new Set(a.targets).size!==a.targets.length||a.targets.some(id=>id===p.id||!active(s).some(x=>x.id===id)))return 'Selecione a quantidade correta de suspeitos.';p.vote=[...a.targets];if(active(s).every(x=>x.vote))results(s);return null}
-if(!p.admin)return 'Apenas a organizadora pode controlar a partida.';
-switch(a.type){case 'config':if(s.phase!=='lobby')return 'Configuração encerrada.';let c=a.config;if(!c||!Number.isInteger(c.spies)||c.spies<1||c.spies>4)return 'Configuração inválida.';s.config={spies:c.spies};return null;
-case 'start':if(a.config){if(!Number.isInteger(a.config.spies)||a.config.spies<1||a.config.spies>4)return 'Configuração inválida.';}if(s.phase!=='lobby'||s.players.length!==MAX||!s.players.every(x=>x.online))return 'Aguarde os nove jogadores conectados.';if(a.config)s.config={spies:a.config.spies};let spies=new Set(shuffle(s.players.map(x=>x.id)).slice(0,s.config.spies));s.players.forEach(x=>{x.role=spies.has(x.id)?'spy':'agent';x.eliminated=false});s.history=[];nextRound(s);return null;
-case 'speaker':if(s.phase!=='discussion')return 'Discussão indisponível.';if(s.speaker<s.order.length-1)s.speaker++;return null;
-case 'reveal':if(s.phase!=='discussion')return 'A pista ainda não está disponível.';reveal(s);return null;
-case 'next':if(s.phase!=='verdict')return 'Aguarde o resultado da votação.';nextRound(s);return null;
-case 'voting':if(s.phase!=='clue')return 'Revele a pista antes de votar.';s.phase='voting';s.players.forEach(x=>x.vote=null);return null;
-case 'end':if(s.phase==='result'||s.phase==='ended')return 'Partida já encerrada.';s.phase='ended';s.ended=true;s.result=null;return null;
-case 'restart':if(!['result','ended'].includes(s.phase))return 'Encerre a partida primeiro.';s.phase='lobby';s.round=0;s.order=[];s.speaker=0;s.clue='';s.history=[];s.deadline=0;s.result=null;s.ended=false;s.players.forEach(x=>{x.role=null;x.eliminated=false;x.done=false;x.mission=null;x.vote=null});return null;
-default:return 'Ação desconhecida.'}}
-function snapshot(s,p,now=Date.now()){return {code:s.code,revision:s.revision,phase:s.phase,round:s.round,config:{...s.config},players:s.players.map(x=>({id:x.id,name:x.name,online:x.online,eliminated:!!x.eliminated,done:x.done,voted:!!x.vote})),order:[...s.order],speaker:s.speaker,verdict:s.verdict||null,clue:s.phase==='clue'?s.clue:null,history:s.history.map(x=>({...x})),result:s.phase==='result'?s.result:null,self:p?{id:p.id,name:p.name,admin:p.admin,role:p.role,eliminated:!!p.eliminated,done:p.done,mission:p.mission?{...p.mission}:null,vote:p.vote?[...p.vote]:null}:null}}
-let mode='home',state=null,view=null,peer=null,conn=null,connections=new Map(),connected=false,loading=false,error='',selection=[],roleVisible=false,viewAt=0,identity=null,retry=null,sessionEpoch=0,peerLoading=null,demoTimers=[],lastPhase='',lastRound=-1;
-function setBadge(){let b=$('badge');const cls='tag'+(mode==='player'&&!connected?' off':'');const text=mode==='demo'?'Demonstração':mode==='tv'?'Painel coletivo':mode==='player'?(connected?'Conectado':'Reconectando'):'Acesso';if(b.className!==cls)b.className=cls;if(b.textContent!==text)b.textContent=text}
-function setView(v){if(!v)return;let changed=!view||v.phase!==lastPhase||v.round!==lastRound;view=v;viewAt=Date.now();if(changed){selection=[];roleVisible=false;lastPhase=v.phase;lastRound=v.round}render()}
-function updateHost(){state.revision++;if(mode==='demo'){let p=state.players.find(x=>x.admin);setView(snapshot(state,p));scheduleDemo()}}
-function showError(e){error=String(e||'');render()}
-let busy=false, pollTimer=null, generation=0;
-function clearConnection(){generation++;clearTimeout(pollTimer);connected=false;loading=false;busy=false;for(const t of demoTimers)clearTimeout(t);demoTimers=[]}
-async function api(path,data){if(location.protocol==='file:')throw Error('Abra a versão hospedada para jogar online. Use a demonstração offline para testar.');const res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(8000):undefined});let r=await res.json();if(!res.ok||r.error)throw Error(r.error||'Falha de conexão');return r}
-function accept(v){let changed=!connected||!view||view.revision!==v.revision;connected=true;loading=false;if(changed){let old=error;error='';let config=$('spies')?.value;setView(v);if(config&&$('spies'))$('spies').value=config}else setBadge()}
-function schedulePoll(g){clearTimeout(pollTimer);if(location.protocol!=='file:'&&g===generation&&['tv','player'].includes(mode))pollTimer=setTimeout(()=>poll(g),connected?900:3000)}
-async function poll(g){if(g!==generation)return;if(busy){schedulePoll(g);return}busy=true;try{let v=await api('state',{token:mode==='player'?identity?.token:null});if(g===generation)accept(v)}catch(e){if(g===generation){connected=false;loading=false;showError(e.message)}}finally{if(g===generation){busy=false;schedulePoll(g)}}}
-function createTV(){if(mode!=='tv'){try{window.history.pushState({azTV:true},'','#tv')}catch{}}clearConnection();mode='tv';view=null;error='';loading=location.protocol!=='file:';render();if(location.protocol!=='file:')poll(generation)}
-async function joinPlayer(name){name=String(name||'').trim().replace(/\s+/g,' ');if(!name||name.length>30){showError('Informe seu nome.');return}let saved=storage.get('az-server-player-v1');identity={name,token:saved&&norm(saved.name)===norm(name)?saved.token:randomHex()};clearConnection();let g=generation;mode='player';view=null;error='';loading=true;render();busy=true;try{let v=await api('join',identity);if(g!==generation)return;storage.set('az-server-player-v1',identity);accept(v);schedulePoll(g)}catch(e){if(g===generation){loading=false;showError(e.message)}}finally{if(g===generation)busy=false}}
-async function send(type,extra={}){error='';let a={type,round:view?.round,...extra};if(mode==='demo'){let p=state.players.find(x=>x.admin),e=action(state,p,a);if(e)showError(e);else updateHost();return}if(!connected)return;let g=generation;while(busy&&g===generation)await new Promise(r=>setTimeout(r,50));if(g!==generation)return;busy=true;try{let v=await api('action',{token:identity.token,action:a});if(g===generation)accept(v)}catch(e){if(g===generation)showError(e.message)}finally{if(g===generation){busy=false;schedulePoll(g)}}}
-function startDemo(){clearConnection();mode='demo';state=newGame('DEMO');view=null;lastPhase='';error='';connected=true;for(let name of ['Ana Carolina','Beatriz','Caio','Daniel','Eduarda','Felipe','Gabriel','Isabela','Julia'])addPlayer(state,name,randomHex());updateHost()}
-function scheduleDemo(){for(let t of demoTimers)clearTimeout(t);demoTimers=[];let phase=state.phase,round=state.round;if(phase==='missions'||phase==='voting'){active(state).filter(p=>!p.admin&&(phase==='missions'?!p.done:!p.vote)).forEach((p,i)=>{demoTimers.push(setTimeout(()=>{if(mode!=='demo'||state.phase!==phase||state.round!==round)return;if(phase==='missions'){if(!p.mission.answer){let n=p.mission.type==='one'?1:2;action(state,p,{type:'inspect',targets:shuffle(active(state).filter(x=>x!==p).map(x=>x.id)).slice(0,n)})}action(state,p,{type:'done'})}else action(state,p,{type:'vote',targets:shuffle(active(state).filter(x=>x!==p).map(x=>x.id)).slice(0,1)});updateHost()},500+i*150))})}}
-const btn=(label,a,cls='',disabled=false)=>`<button class="btn ${cls}" data-a="${a}" ${disabled?'disabled':''}>${label}</button>`;
-const isOnline=()=>mode==='demo'||connected;
-const nDone=v=>active(v).filter(p=>p.done).length;
-function progress(n,total=9){return `<div class="row" style="justify-content:space-between"><b>${n} de ${total}</b><span class="small">${Math.round(n/total*100)}%</span></div><div class="bar"><i style="width:${n/total*100}%"></i></div>`}
-function names(v,phase=v.phase){return `<div class="names">${Array.from({length:MAX},(_,i)=>{let p=v.players[i];let label=!p?'Aguardando':p.eliminated?'Eliminado':!p.online?'Desconectado':phase==='lobby'?'Conectado':phase==='voting'?(p.voted?'Votou':'Votando'):p.done?'Missão concluída':'Realizando missão';let ok=p&&!p.eliminated&&p.online&&(phase==='lobby'||(phase==='voting'?p.voted:p.done));return `<div class="person ${ok?'complete':''} ${p&&p.id===v.self?.id?'self':''}"><b>${p?esc(p.name):'Vaga '+(i+1)}</b>${p&&p.id===v.self?.id?'<span class="self-label">Você</span>':''}<div class="state"><span class="dot ${ok?'ok':p?.online?'wait':''}"></span>${label}</div></div>`}).join('')}</div>`}
-function steps(v){let a=['missions','discussion','clue','voting'],ix=a.indexOf(v.phase);return ix<0?'':`<div class="steps">${['Missão','Discussão','Pista','Votação'].map((t,i)=>`<div class="step ${i===ix?'active':i<ix?'past':''}">${t}</div>`).join('')}</div>`}
-function order(v){return `<div class="names">${v.order.map((id,i)=>`<div class="person ${i===v.speaker?'current':''}"><b>${i+1}. ${esc(v.players.find(p=>p.id===id)?.name)}</b><div class="state">${i===v.speaker?'Vez de falar':i<v.speaker?'Já falou':'Aguardando'}</div></div>`).join('')}</div>`}
-function history(v){return v.history.length?`<details class="panel"><summary>Pistas já reveladas (${v.history.length})</summary>${v.history.map(x=>`<p><b>Rodada ${x.round}:</b> ${esc(x.text)}</p>`).join('')}</details>`:''}
-function resultView(v){if(v.phase==='ended')return `<section class="panel center"><span class="eyebrow">Operação interrompida</span><h1>Partida encerrada</h1><p>A organizadora encerrou o jogo.</p></section>`;return `<section class="panel center"><span class="eyebrow">Resultado final</span><h1>${esc(v.result.winner)} venceram</h1><p>${esc(v.result.reason)}</p><div class="resultlist">${v.result.scores.map(p=>`<div class="resultrow"><span>${esc(p.name)} · ${p.role==='spy'?'Espião':'Agente'}</span><strong>${p.count} voto(s)</strong></div>`).join('')}</div></section>`}
-function tvView(v){let body='';if(v.phase==='lobby')body=`<section class="panel center"><span class="eyebrow">Sala de espera</span><h1>Partida aberta</h1><p>Abra este mesmo site no celular, escolha Jogador e digite seu nome.</p>${progress(v.players.filter(p=>p.online).length)}${names(v)}<p>Aguardando a organizadora iniciar a partida.</p></section>`;
-else if(v.phase==='missions')body=`<section class="panel center"><span class="eyebrow">Rodada ${v.round} · Missões privadas</span><h2>Operação em andamento</h2>${steps(v)}${progress(nDone(v),active(v).length)}${names(v)}<p>A discussão começa quando todos concluírem suas missões. A pista coletiva está bloqueada.</p></section>`;
-else if(v.phase==='discussion')body=`<section class="panel center"><span class="eyebrow">Rodada ${v.round} · Discussão</span>${steps(v)}<p>Discussão livre · sem cronômetro</p><p>Vez de falar · ${v.speaker+1}/${v.order.length}</p><div class="speaker">${esc(v.players.find(p=>p.id===v.order[v.speaker])?.name)}</div>${order(v)}<p>A pista será liberada pela organizadora após a discussão.</p></section>`;
-else if(v.phase==='clue')body=`<section class="panel center"><span class="eyebrow">Rodada ${v.round} · Pista coletiva</span>${steps(v)}<h2>Informação revelada</h2><div class="clue">${esc(v.clue)}</div><p>Aguardando a próxima etapa.</p></section>`;
-else if(v.phase==='voting')body=`<section class="panel center"><span class="eyebrow">Rodada ${v.round}</span><h2>Votação secreta</h2><p>Cada jogador ativo escolhe um suspeito no celular.</p>${progress(active(v).filter(p=>p.voted).length,active(v).length)}${names(v)}</section>`;
-else if(v.phase==='verdict')body=verdictView(v);else body=resultView(v);return body+(v.phase!=='lobby'&&v.phase!=='result'&&v.phase!=='ended'?history(v):'')}
-function verdictView(v){return `<section class="panel center"><span class="eyebrow">Resultado · Rodada ${v.round}</span><h2>${v.verdict.tie?'Empate na votação':esc(v.verdict.name)+' foi eliminado(a)'}</h2><p>${v.verdict.tie?'Ninguém foi eliminado.':'A identidade permanece em segredo.'} A partida continua.</p><div class="resultlist">${v.verdict.scores.map(p=>`<div class="resultrow"><span>${esc(p.name)}</span><strong>${p.count} voto(s)</strong></div>`).join('')}</div></section>`}
-function options(v,need,kind){return `<div class="options">${active(v).filter(p=>p.id!==v.self.id).map(p=>`<button class="option ${selection.includes(p.id)?'chosen':''}" data-pick="${esc(p.id)}" aria-pressed="${selection.includes(p.id)}" ${!isOnline()||(!selection.includes(p.id)&&selection.length>=need)?'disabled':''}>${esc(p.name)}${selection.includes(p.id)?' ✓':''}</button>`).join('')}</div>${btn(kind==='vote'?'Confirmar voto':'Consultar informação',kind==='vote'?'vote':'inspect','full',selection.length!==need||!isOnline())}`}
-function secret(v){return `<div class="secret role-compact"><span class="eyebrow">Identidade pessoal · Não mostre sua tela</span><div class="role">${roleVisible?esc(v.self.role==='spy'?'Espião':'Agente'):'••••••••'}</div>${btn(roleVisible?'Ocultar identidade':'Revelar identidade','role','secondary full')} ${roleVisible?`<p>${v.self.role==='spy'?'Engane o grupo e evite ser identificado.':'Investigue as informações e identifique os espiões.'}</p>`:''}</div>`}
-function mission(v){let m=v.self.mission;if(!m)return '';let need=m.type==='one'?1:2;return `<div class="mission-focus"><span class="eyebrow">Sua missão secreta · Rodada ${v.round}</span><h3>${esc(m.title)}</h3><p>${esc(m.description)}</p>${m.answer?`<p style="font-weight:800;color:var(--blue)">${esc(m.answer)}</p>`:options(v,need,'inspect')}</div>`}
-function admin(v){let a='';let off=!isOnline();if(v.phase==='lobby')a=`<p>Defina a composição antes de iniciar. Sua equipe também será sorteada.</p><label for="spies">Espiões / agentes</label><select id="spies" ${off?'disabled':''}>${[1,2,3,4].map(n=>`<option value="${n}" ${n===v.config.spies?'selected':''}>${n} espião(ões) · ${MAX-n} agentes</option>`).join('')}</select><div class="stack">${btn('Salvar configurações','config','secondary full',off)}${btn('Iniciar partida','start','full',off||v.players.length!==MAX||!v.players.every(p=>p.online))}</div>`;
-else if(v.phase==='missions')a=`<p>${nDone(v)}/${active(v).length} missões concluídas. A discussão começará automaticamente quando todos terminarem.</p>`;
-else if(v.phase==='discussion')a=`<p>Sem limite de tempo. Encerre quando quiser.</p><div class="controls">${btn('Próxima pessoa','speaker','secondary wide',off||v.speaker===v.order.length-1)}${btn('Encerrar discussão e revelar pista','reveal','wide',off)}</div>`;
-else if(v.phase==='clue')a=`<div class="stack">${btn('Abrir votação','voting','full',off)}</div>`;
-else if(v.phase==='voting')a=`<p>${active(v).filter(p=>p.voted).length}/${active(v).length} votos recebidos.</p>`;else if(v.phase==='verdict')a=btn('Iniciar próxima rodada','next','full',off);
-else a=btn('Nova partida com os mesmos jogadores','restart','full',off);
-return `<section class="panel admin"><span class="eyebrow">Acesso exclusivo · Organização</span><h2>Controle da partida</h2>${a}${!['result','ended'].includes(v.phase)?`<div class="stack">${btn('Encerrar jogo para todos','end','danger full',off)}</div>`:''}<p class="small">Seus controles não revelam as identidades nem os votos dos outros jogadores.</p></section>`}
-function playerView(v){let p=v.self;if(!p)return '<section class="panel">Aguardando sua identificação…</section>';let body='';if(v.phase==='lobby')body=`<section class="panel"><span class="eyebrow">Você entrou na partida</span><h2>${esc(p.name)}</h2><p>Aguardando todos os jogadores.</p>${progress(v.players.filter(x=>x.online).length)}${names(v)}</section>`;
-else if(p.eliminated&&!['result','ended','verdict'].includes(v.phase))body=`<section class="panel"><h2>Você foi eliminado(a)</h2><p>Acompanhe a partida como espectador. ${p.admin?'Seu painel de controle continua disponível.':''}</p>${names(v)}</section>`+(v.phase==='clue'?`<section class="panel"><h2>Pista coletiva</h2><div class="clue">${esc(v.clue)}</div></section>`:v.phase==='discussion'?`<section class="panel"><h2>Discussão</h2>${order(v)}</section>`:'');else if(v.phase==='missions')body=`<section class="panel"><span class="eyebrow">Rodada ${v.round} · Etapa individual</span>${steps(v)}<h2 class="mission-head">${p.done?'Missão concluída':'Sua missão da rodada'}</h2><p class="private-note">Somente você pode ver esta informação.</p>${mission(v)}${p.done?'<p>Aguardando os outros jogadores.</p>':btn('Concluir missão','done','full',!isOnline()||!p.mission?.answer)}${secret(v)}<h3 style="margin-top:20px">Progresso coletivo</h3>${progress(nDone(v),active(v).length)}${names(v)}</section>`;
-else if(v.phase==='discussion')body=`<section class="panel"><span class="eyebrow">Rodada ${v.round} · Discussão presencial</span>${steps(v)}<h2>${v.order[v.speaker]===p.id?'Sua vez de falar':'Acompanhe a discussão'}</h2><p>Discussão livre · Vez de ${esc(v.players.find(x=>x.id===v.order[v.speaker])?.name)}</p>${order(v)}${secret(v)}${mission(v)}</section>`;
-else if(v.phase==='clue')body=`<section class="panel center"><span class="eyebrow">Rodada ${v.round} · Pista coletiva</span>${steps(v)}<h2>Pista coletiva</h2><p>A pista está disponível para todos os jogadores e no painel coletivo.</p><div class="clue">${esc(v.clue)}</div></section>`;
-else if(v.phase==='voting')body=`<section class="panel"><span class="eyebrow">Votação secreta</span><h2>${p.vote?'Voto registrado':'Quem são os espiões?'}</h2>${p.vote?'<p>Aguardando os outros jogadores.</p>':`<p>Selecione um suspeito. Sua escolha é secreta e definitiva.</p>${options(v,1,'vote')}`}${progress(active(v).filter(x=>x.voted).length,active(v).length)}${names(v)}</section>`;
-else if(v.phase==='verdict')body=verdictView(v);else body=resultView(v);
-return `<div class="identity-banner"><div class="identity-avatar">${esc(p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</div><div class="id-info"><div class="eyebrow">Você está jogando como</div><div class="identity-name">${esc(p.name)}</div><div class="id-round">${v.phase==='lobby'?'Conectado · Aguardando início':v.phase==='result'||v.phase==='ended'?'Partida encerrada':'Rodada '+v.round+' · '+({missions:'Missão individual',discussion:'Discussão',clue:'Pista coletiva',voting:'Votação',verdict:'Resultado'}[v.phase]||'')}</div></div></div>`+body+(p.admin?admin(v):'')+(mode==='demo'&&v.phase!=='lobby'?`<p class="demo-label">Modo teste: os outros oito jogadores agem automaticamente.</p>`:'')}
-let renderedHTML=null;
-function render(){setBadge();document.body.classList.toggle('tv',mode==='tv');let html='';if(mode==='home'){let saved=storage.get('az-server-player-v1'),host=null;html=`<section class="panel hero"><span class="eyebrow">Dedução social · 9 participantes</span><h1>Em quem você confia?</h1><p>Informações secretas, missões individuais e uma decisão coletiva. Descubra quem está mentindo.</p><div class="stack">${btn('Entrar como jogador','join')}${btn('Televisão','tv','secondary')}${btn('Testar demonstração offline','demo','link')}</div></section>${saved?`<section class="panel"><p>Recuperar seu acesso como ${esc(saved.name)}.</p>${btn('Reconectar à partida','resume-player','secondary full')}</section>`:''}${host?`<section class="panel"><p>Recuperar a partida nesta TV.</p>${btn('Recuperar sala da TV','resume-tv','secondary full')}</section>`:''}`}
-else if(mode==='join'){html=`<section class="panel"><span class="eyebrow">Acesso individual</span><h2>Entrar na sala</h2><form id="joinForm"><label for="playerName">Seu nome</label><input id="playerName" maxlength="30" autocomplete="off" required placeholder="Digite seu nome"><div class="stack"><button class="btn" type="submit">Entrar na partida</button>${btn('Voltar','home','link')}</div></form></section>`}
-else if(mode==='tv'){html=tvView(view||snapshot(newGame(FIXED_ROOM),null));if(location.protocol==='file:')html+=`<p class="foot">Prévia local do painel. Para receber os jogadores reais, abra o endereço do servidor.</p>`;else if(!connected)html+=`<p class="foot">${loading?'Aguardando o servidor da partida…':'Aguardando atualização do servidor. Tentativa automática em andamento.'}</p>`;}
-else if(mode==='player'&&!view)html=`<section class="panel"><span class="eyebrow">Acesso individual</span><h2>${esc(identity?.name)}</h2><p>${loading?'Conectando ao servidor…':'Não foi possível entrar na sala.'}</p>${btn('Tentar novamente','retry-player','secondary full',loading)}${btn('Corrigir nome','join','link full')}</section>`;
-else if(view)html=playerView(view);
-const output=html+(error&&mode!=='tv'?`<div class="error" role="alert">${esc(error)}</div>`:'');if(output!==renderedHTML){app.innerHTML=output;renderedHTML=output;}}
-app.addEventListener('submit',e=>{if(e.target.id==='joinForm'){e.preventDefault();joinPlayer($('playerName').value,FIXED_ROOM)}});
-app.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.pick){let id=b.dataset.pick;selection=selection.includes(id)?selection.filter(x=>x!==id):[...selection,id];render();return}let a=b.dataset.a;if(!a)return;e.preventDefault();switch(a){case 'home':clearConnection();mode='home';error='';view=null;render();break;case 'join':clearConnection();mode='join';error='';view=null;render();break;case 'tv':case 'resume-tv':case 'retry-tv':createTV();break;case 'resume-player':{let x=storage.get('az-server-player-v1');if(x)joinPlayer(x.name,x.code,true);break}case 'retry-player':joinPlayer(identity.name,identity.code,true);break;case 'demo':startDemo();break;case 'role':roleVisible=!roleVisible;render();break;case 'inspect':case 'vote':send(a,{targets:[...selection]});break;case 'config':send('config',{config:{spies:Number($('spies').value)}});break;case 'start':send('start',{config:{spies:Number($('spies').value)}});break;case 'end':if(confirm('Encerrar a partida para todos?'))send('end');break;case 'voting':send('voting');break;default:send(a)}});
+var QRCodeInvite=(function(){var defs={"QR8bitByte":function(require,module,exports){
+var QRMode = require('./QRMode');
 
-function leaveTV(){if(mode!=='tv')return;clearConnection();mode='home';error='';view=null;render()}
-window.addEventListener('popstate',leaveTV);window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='tv'){if(location.hash==='#tv')window.history.back();else leaveTV()}});
-render();
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"QRBitBuffer":function(require,module,exports){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"QRErrorCorrectLevel":function(require,module,exports){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"QRMaskPattern":function(require,module,exports){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"QRMath":function(require,module,exports){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"QRMode":function(require,module,exports){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"QRPolynomial":function(require,module,exports){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"QRRSBlock":function(require,module,exports){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"QRUtil":function(require,module,exports){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"index":function(require,module,exports){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};var cache={};function req(id){if(id.startsWith("./"))id=id.slice(2);if(cache[id])return cache[id].exports;var m={exports:{}};cache[id]=m;defs[id](req,m,m.exports);return m.exports}return req("index")}());
+const root=document.querySelector('#app'), notice=document.querySelector('#notice'), signal=document.querySelector('#signal');
+const overlay=document.querySelector('#tv-reveal');
+let revealTimer, lastTVEvent="";
+let stageSeen="",pipSeen="";
+function updateTVStage(){
+  const el=document.querySelector('#tv-stage');
+  if(!state?.tv){el.hidden=true;stageSeen="";pipSeen="";return;}
+  const s=state,c=s.counts,n=s.players.filter(p=>p.alive).length;
+  const labels={lobby:['Sala aberta','Esperando o grupo entrar.'],identity:['Identidades liberadas','Olhem os celulares. A TV não revela papéis.'],actions:['Ações secretas','Cada jogador decide seu próximo movimento.'],reveal:['Revelação na TV','O resultado aparece quando a cena terminar.'],discussion:['Mesa de discussão','Conversem. A maioria em Pronto encerra a conversa.'],consent:['Votar ou seguir?','Cada pessoa responde pelo próprio celular.'],vote:['Voto secreto','O último voto fecha a rodada.'],result:['Resultado confirmado','Veja o que aconteceu nesta rodada.'],finished:[s.winner?s.winner+' venceram':'Caso encerrado','Agora vocês podem comparar o que realmente aconteceu.']};
+  const key=s.code+':'+s.phase+':'+s.round;
+  if(stageSeen!==key){
+    stageSeen=key;el.dataset.tone=s.phase;
+    el.querySelector('.tv-phase-code').textContent=s.round?'RODADA '+String(s.round).padStart(2,'0'):'AGUARDANDO';
+    el.classList.remove('has-new-phase');void el.offsetWidth;el.classList.add('has-new-phase');
+    el.querySelector('.tv-stage-title').textContent=labels[s.phase][0];
+    el.querySelector('.tv-stage-line').textContent=labels[s.phase][1];
+    el.hidden=false;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.getAnimations().forEach(a=>a.cancel());
+      el.animate([{opacity:.5,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+    }
+  }
+  const meter=el.querySelector('.tv-meter');
+  let progress=null;
+  if(s.phase==='lobby')progress=[n,s.expected,'Entrada'];
+  if(s.phase==='identity'||s.phase==='discussion')progress=[c.ready,c.need,'Jogadores prontos'];
+  if(s.phase==='actions')progress=[c.actions,n,'Ações enviadas'];
+  if(s.phase==='consent')progress=[c.consents,c.eligible,'Respostas registradas'];
+  if(s.phase==='vote')progress=[c.votes,c.ballotTotal,'Votos registrados'];
+  meter.hidden=!progress;
+  if(progress){const [value,total,label]=progress;
+    meter.setAttribute('aria-label',label);meter.setAttribute('aria-valuemax',String(total));meter.setAttribute('aria-valuenow',String(value));
+    meter.querySelector('.tv-meter-summary span').textContent=label;
+    meter.querySelector('output').textContent=value+' / '+total;
+    const pips=meter.querySelector('.tv-pips');
+    if(pipSeen!==key||pips.children.length!==total){
+      pipSeen=key;pips.replaceChildren(...Array.from({length:total},()=>Object.assign(document.createElement('i'),{className:'tv-pip'})));
+    }
+    [...pips.children].forEach((pip,i)=>{
+      const set=i<value;
+      if(pip.classList.contains('is-set')!==set){pip.classList.toggle('is-set',set);pip.classList.toggle('newly-set',set);}
+    });
+  }
+}
+
+let sceneTimers=[];
+const tutorial=document.querySelector('#tv-tutorial');
+const tutorialFrame=tutorial.querySelector('#tutorial-frame');
+const tutorialGuides=[
+  {id:'role',label:'Papel',title:'Seu papel é segredo.',line:'Entre pelo link ou QR. O seu dossiê aparece só no seu celular.',ms:4400},
+  {id:'power',label:'Poder',title:'Poder e item não são a mesma coisa.',line:'Escolha um alvo em Sua habilidade. Prepare o item separado, no Inventário.',ms:7600},
+  {id:'notes',label:'Notas',title:'Anote o que descobrir.',line:'Abra Anotações no canto da tela. O bloco é só seu; organize como quiser por rodada.',ms:6500},
+  {id:'cover',label:'Blefe',title:'Vai contar a verdade?',line:'Infiltrados recebem duas pistas marcadas só pra eles: uma verdadeira e uma falsa. Contar é opcional.',ms:4200},
+  {id:'shots',label:'Disparos',title:'O disparo começa sempre igual.',line:'O disparo da equipe começa na 2ª rodada. Veja três finais possíveis na TV, antes da conversa.',ms:13200,tv:true},
+  {id:'talk',label:'Conversa',title:'Conversem antes de decidir.',line:'Acabou de falar? Toque em Pronto. Com 9 pessoas ativas, 5 fazem a rodada avançar.',ms:4400},
+  {id:'vote',label:'Voto',title:'Vote sem mostrar sua escolha.',line:'Escolha um nome ou Voto nulo. Veja quantos faltam acima. O último voto fecha a votação.',ms:7600},
+];
+const tutorialFilm=[
+  tutorialGuides.find(c=>c.id==='shots'),
+  {id:'expulsion',label:'Expulsão',title:'Saiu no voto.',line:'Quando chega o último voto, a TV carimba o nome de quem saiu. O papel continua em segredo.',ms:5500,tv:true},
+  {id:'victory',label:'Vitória',title:'Caso encerrado.',line:'A TV celebra a equipe vencedora. Só depois a lista final mostra o papel de cada pessoa.',ms:6500,tv:true},
+];
+let tutorialClips=tutorialGuides;
+let tutorialIndex=0,tutorialAuto=true,tutorialAdvance,tutorialFocus,tutorialSwipe;
+const tutorialButton=id=>tutorial.querySelector('#tutorial-'+id);
+function tutorialSteps(gallery){
+  tutorialButton('steps').innerHTML=tutorialClips.map((c,i)=>'<button class="alt" type="button" data-clip="'+i+'" aria-label="'+c.label+'" title="'+c.label+'">'+(gallery?c.label:i+1)+'</button>').join('');
+}
+function tutorialPlay(){
+  if(tutorial.hidden||!tutorialFrame.contentWindow)return;
+  const demo=tutorialClips[tutorialIndex];
+  if(tutorialFrame.src.startsWith(location.origin+'/'))tutorialFrame.contentWindow.postMessage({azDemo:demo.id},location.origin);
+  clearTimeout(tutorialAdvance);
+  if(tutorialAuto&&tutorialIndex<tutorialClips.length-1){
+    tutorialAdvance=setTimeout(()=>tutorialSlide(tutorialIndex+1),demo.ms);
+  }
+}
+function tutorialSlide(index){
+  tutorialIndex=Math.max(0,Math.min(tutorialClips.length-1,index));const clip=tutorialClips[tutorialIndex];
+  tutorialButton('count').textContent=(tutorialIndex+1)+' / '+tutorialClips.length+' • '+clip.label.toUpperCase();
+  tutorialButton('title').textContent=clip.title;tutorialButton('text').textContent=clip.line;
+  tutorial.querySelector('.tutorial-fill').style.width=100*(tutorialIndex+1)/tutorialClips.length+'%';
+  tutorial.querySelector('.tutorial-screen').classList.toggle('frame-tv',!!clip.tv);
+  tutorialButton('view').textContent=(clip.tv?'TV':'CELULAR')+' • DEMO';
+  tutorialButton('back').disabled=tutorialIndex===0;
+  tutorialButton('next').textContent=tutorialIndex===tutorialClips.length-1?'Concluir':'Avançar';
+  for(const step of tutorialButton('steps').children){
+    if(+step.dataset.clip===tutorialIndex)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');
+  }
+  const intro=tutorial.querySelector('.tutorial-copy');
+  intro.classList.remove('tutorial-in');void intro.offsetWidth;intro.classList.add('tutorial-in');
+  tutorialPlay();
+}
+function tutorialFullscreen(){
+  if(document.fullscreenElement===tutorial){document.exitFullscreen?.().catch(()=>{});return;}
+  tutorial.requestFullscreen?.().catch(()=>{});
+}
+function openTutorial(mode='guide',fullscreen=false){
+  if(!tutorial.hidden)return;
+  tutorialFocus=document.activeElement;
+  tutorial.hidden=false;baseShell.inert=true;noteOpen.inert=true;document.body.classList.add('tutorial-lock');
+  const gallery=mode!=='guide';
+  tutorialClips=gallery?tutorialFilm:tutorialGuides;
+  tutorial.dataset.gallery=String(gallery);
+  tutorial.querySelector('.tutorial-head p').textContent=gallery?'ARQUIVO ZERO / CENAS DA TV':'ARQUIVO ZERO / TREINAMENTO';
+  tutorialSteps(gallery);
+  tutorialAuto=!gallery;tutorialButton('auto').textContent=tutorialAuto?'Pausar avanço':'Reproduzir tudo';
+  tutorialButton('full').hidden=!document.fullscreenEnabled;
+  const demoURL=new URL(location.pathname,location.origin);demoURL.searchParams.set('demo-frame','1');
+  tutorialFrame.src=demoURL.href;
+  tutorialSlide(Math.max(0,tutorialClips.findIndex(clip=>clip.id===mode)));
+  tutorialButton('close').focus({preventScroll:true});
+  if(fullscreen&&document.fullscreenEnabled)tutorialFullscreen();
+}
+function closeTutorial(){
+  if(tutorial.hidden)return;
+  clearTimeout(tutorialAdvance);tutorial.hidden=true;baseShell.inert=!overlay.hidden;noteOpen.inert=false;
+  tutorialFrame.src='about:blank';document.body.classList.remove('tutorial-lock');
+  if(document.fullscreenElement===tutorial)document.exitFullscreen?.().catch(()=>{});
+  tutorialFocus?.focus({preventScroll:true});
+}
+function tutorialNext(){if(tutorialIndex===tutorialClips.length-1)closeTutorial();else tutorialSlide(tutorialIndex+1)}
+tutorialFrame.addEventListener('load',()=>{if(!tutorial.hidden)tutorialPlay()});
+tutorialButton('close').addEventListener('click',closeTutorial);
+tutorialButton('full').addEventListener('click',tutorialFullscreen);
+document.addEventListener('fullscreenchange',()=>{
+  tutorialButton('full').textContent=document.fullscreenElement===tutorial?'Sair da tela cheia':'Tela cheia';
+});
+tutorialButton('back').addEventListener('click',()=>tutorialSlide(tutorialIndex-1));
+tutorialButton('next').addEventListener('click',tutorialNext);
+tutorialButton('replay').addEventListener('click',()=>tutorialSlide(tutorialIndex));
+tutorialButton('steps').addEventListener('click',event=>{
+  const item=event.target.closest('button[data-clip]');if(item)tutorialSlide(+item.dataset.clip);
+});
+tutorialButton('auto').addEventListener('click',()=>{
+  tutorialAuto=!tutorialAuto;
+  tutorialButton('auto').textContent=tutorialAuto?'Pausar avanço':'Reproduzir tudo';
+  if(tutorialAuto)tutorialSlide(0);else clearTimeout(tutorialAdvance);
+});
+function tutorialKey(key){
+  if(key==='ArrowRight'){tutorialNext();return true;}
+  if(key==='ArrowLeft'){if(tutorialIndex>0)tutorialSlide(tutorialIndex-1);return true;}
+  if(key==='Escape'){closeTutorial();return true;}
+  return false;
+}
+tutorial.addEventListener('keydown',e=>{if(tutorialKey(e.key))e.preventDefault()});
+window.addEventListener('message',event=>{
+  if(event.origin===location.origin&&event.source===tutorialFrame.contentWindow&&!tutorial.hidden&&event.data?.azDemoKey)
+    tutorialKey(event.data.azDemoKey);
+});
+tutorial.addEventListener('touchstart',event=>{
+  const t=event.changedTouches[0];tutorialSwipe=[t.clientX,t.clientY];
+},{passive:true});
+tutorial.addEventListener('touchend',event=>{
+  if(!tutorialSwipe)return;
+  const t=event.changedTouches[0],dx=t.clientX-tutorialSwipe[0],dy=t.clientY-tutorialSwipe[1];tutorialSwipe=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){
+    if(dx<0)tutorialNext();else if(tutorialIndex>0)tutorialSlide(tutorialIndex-1);
+  }
+},{passive:true});
+
+const scene=document.querySelector('#shot-scene'), baseShell=document.querySelector('.shell');
+overlay.querySelector('.tv-rays').replaceChildren(...Array.from({length:16},(_,i)=>{
+  const ray=document.createElement('i');ray.style.setProperty('--r',(i*22.5)+'deg');ray.style.setProperty('--d',(i%4)*55+'ms');return ray;
+}));
+function tvVictory(s){
+  if(s?.phase!=='finished'||!['Agentes','Infiltrados'].includes(s.winner))return null;
+  return {id:s.round+':victory:'+s.winner,round:s.round,kind:'victory',name:s.winner,caption:'Venceram a partida. Os dossiês estão liberados.'};
+}
+function closeReveal(){
+  clearTimeout(revealTimer);sceneTimers.forEach(clearTimeout);sceneTimers=[];
+  overlay.hidden=true;baseShell.inert=!tutorial.hidden;
+}
+function showTVEvent(e,manual=false){
+  if(!state?.tv||!e)return;
+  const key='az-tv-reveal:'+state.code;
+  if(!manual){
+    let earlier="";try{earlier=sessionStorage.getItem(key)||""}catch{}
+    if(earlier===e.id||lastTVEvent===e.id)return;
+    try{sessionStorage.setItem(key,e.id)}catch{}
+  }
+  lastTVEvent=e.id;
+  closeReveal();
+  const round=document.querySelector('#tv-reveal-round'), icon=document.querySelector('#tv-reveal-icon'),
+    name=document.querySelector('#tv-reveal-name'), caption=document.querySelector('#tv-reveal-caption'),
+    dismiss=document.querySelector('#tv-reveal-close');
+  if(!tutorial.hidden)closeTutorial();
+  overlay.dataset.step=''; delete overlay.dataset.faction;
+  overlay.hidden=false;baseShell.inert=true;
+  if(e.scenes?.length){
+    overlay.dataset.mode='cinematic';scene.hidden=false;icon.style.display='none';
+    for(const [i,part] of e.scenes.entries()){
+      const intro=()=>{
+        // Identical opening for every hit, vest, and anonymous interception.
+        round.textContent='RODADA '+e.round+(e.scenes.length>1?' • DISPARO '+(i+1)+' DE '+e.scenes.length:' • DISPARO');
+        name.textContent=part.target;caption.textContent='Disparo a caminho…';dismiss.hidden=true;
+        scene.dataset.step='';void scene.offsetWidth;scene.dataset.step='travel';
+      };
+      if(i===0)intro();else sceneTimers.push(setTimeout(intro,i*4200));
+      sceneTimers.push(setTimeout(()=>{
+        scene.dataset.step=part.outcome;
+        caption.textContent=part.outcome.startsWith('guard')?'Alguém entrou na frente!':part.outcome==='vest'?'Colete!':'Impacto!';
+      },i*4200+2050));
+      sceneTimers.push(setTimeout(()=>{
+        name.textContent=part.name;caption.textContent=part.caption;
+        if(i===e.scenes.length-1)dismiss.hidden=false;
+      },i*4200+3050));
+    }
+    revealTimer=setTimeout(closeReveal,e.scenes.length*4200+1800);
+  }else{
+    dismiss.hidden=false;scene.hidden=true;icon.style.display='';
+    overlay.dataset.mode=e.kind;
+    if(e.kind==='victory'){
+      overlay.dataset.step='win';
+      overlay.dataset.faction=e.name==='Agentes'?'agent':'infil';
+      round.textContent='OPERAÇÃO CONCLUÍDA';
+      icon.textContent=e.name==='Agentes'?'✦':'◈';
+      name.textContent=e.name;
+      caption.textContent=e.caption||'Venceram a partida.';
+      revealTimer=setTimeout(closeReveal,5900);
+    }else if(e.kind==='vote'){
+      round.textContent='RESULTADO DA RODADA '+e.round;
+      overlay.dataset.step='pending';
+      icon.textContent='✓';name.textContent='Votação fechada';caption.textContent='Confirmando a expulsão…';
+      sceneTimers.push(setTimeout(()=>{
+        overlay.dataset.step='stamp';icon.textContent='×';
+        name.textContent=e.name;caption.textContent=e.caption||'Expulso por votação. O papel continua em segredo.';
+      },820));
+      revealTimer=setTimeout(closeReveal,5400);
+    }else{
+      round.textContent='RESULTADO DA RODADA '+e.round;
+      icon.textContent=({shot:'⊕',defense:'◇',stalemate:'≈'})[e.kind]||'◉';
+      name.textContent=e.name;caption.textContent=e.caption||(e.kind==='shot'?'Eliminado pelo disparo da rodada.':'Rodada resolvida.');
+      revealTimer=setTimeout(closeReveal,5400);
+    }
+  }
+}
+document.querySelector('#tv-reveal-close').addEventListener('click',closeReveal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeReveal()});
+const noteOpen=document.querySelector('#notebook-open'), noteDialog=document.querySelector('#notebook'),
+  noteInput=document.querySelector('#notebook-input'), noteStatus=document.querySelector('#notebook-status');
+const privateNotes=new Map();
+let noteKey=null;
+function noteMessage(text){if(noteStatus.textContent!==text)noteStatus.textContent=text}
+function syncNotebook(){
+  const key=demoFrame&&state?.me?'demo-notes':state?.me?.id&&!state.tv&&sess?.code?'az-notebook-v1:'+sess.code+':'+state.me.id:null;
+  if(key!==noteKey){
+    if(noteDialog.open)noteDialog.close();
+    noteKey=key;noteInput.value="";noteMessage("");
+  }
+  noteOpen.hidden=!noteKey;
+}
+noteOpen.addEventListener('click',()=>{
+  if(!noteKey)return;
+  if(demoFrame){noteInput.value=privateNotes.get(noteKey)||'';noteMessage('Salva automaticamente neste navegador.');if(!noteDialog.open)noteDialog.showModal();return;}
+  let saved="";
+  try{saved=localStorage.getItem(noteKey)||"";noteMessage("Salva automaticamente neste navegador.")}
+  catch{noteMessage("O navegador não deixou salvar. O texto só fica nesta aba enquanto ela estiver aberta.")}
+  noteInput.value=privateNotes.has(noteKey)?privateNotes.get(noteKey):saved;
+  if(!noteDialog.open){noteDialog.showModal();noteInput.focus();}
+});
+noteInput.addEventListener('input',()=>{
+  if(!noteKey)return;
+  privateNotes.set(noteKey,noteInput.value);
+  if(demoFrame){noteMessage('Salvo neste navegador.');return;}
+  try{localStorage.setItem(noteKey,noteInput.value);noteMessage("Salvo neste navegador.")}
+  catch{noteMessage("O navegador não deixou salvar. O texto só fica nesta aba enquanto ela estiver aberta.")}
+});
+document.querySelector('#notebook-close').addEventListener('click',()=>noteDialog.close());
+noteDialog.addEventListener('close',()=>{if(!noteDialog.open)noteInput.value="";if(!noteOpen.hidden&&!noteDialog.open)noteOpen.focus()});
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params=new URLSearchParams(location.search), fragment=new URLSearchParams(location.hash.slice(1));
+const demoFrame=params.get('demo-frame')==='1'&&parent!==window;
+const linkCode=params.get('convite')||params.get('sala')||"";
+const apiBase="https://arquivo-zero-ana.xxanacarolina02xx.chatgpt.site";
+let sess=null,state=null,busy=false,network=false,polling=false,lastRender="",noticeTimer,conns=0;
+if(!demoFrame){try{sess=JSON.parse(localStorage.getItem('az-session-v1'))}catch{}}
+if(fragment.has('tv')&&linkCode){sess={code:linkCode,token:fragment.get('tv'),tv:true}}
+if(sess&&linkCode&&sess.code!==linkCode.toUpperCase())sess=null;
+const tell=m=>{clearTimeout(noticeTimer);notice.textContent=m;noticeTimer=setTimeout(()=>notice.textContent='',6500)};
+const storeSession=()=>{try{if(!sess?.tv)localStorage.setItem('az-session-v1',JSON.stringify(sess))}catch{}};
+const btn=(label,op,cls='alt',disabled=false)=>'<button class="'+cls+'" data-op="'+op+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+const part=(label,body,cls='')=>'<section class="card '+cls+'"><small>'+label+'</small>'+body+'</section>';
+const phases={lobby:'Sala de espera',identity:'Identidades',discussion:'Discussão',reveal:'Resultado em instantes',actions:'Ações secretas',consent:'Votar ou não?',vote:'Votação secreta',result:'Resultado',finished:'Caso encerrado'};
+const rules='<details class="card"><summary>Como jogar</summary><ol><li>A organização cria a sala e também joga. De 4 a 12 pessoas entram pelo convite, só com um apelido; com 9, são 6 agentes e 3 infiltrados.</li><li>Rodada 1: cada um vê só o próprio papel. Infiltrados conhecem seus aliados. Ninguém sai.</li><li>Da 2ª rodada em diante: relatórios privados e disparo normal dos infiltrados. Cada infiltrado recebe também uma pista verdadeira e uma falsa. Ele decide se quer contar alguma. Não mostrem a tela.</li><li>Não há voto para expulsar nas três primeiras rodadas. Itens, incluindo bala extra, só a partir da 4ª.</li><li>Conversem à vontade. Quando a maioria das pessoas ativas tocar em Pronto, o jogo avança sozinho. Com 9, são 5.</li><li>Da 2ª rodada em diante, cada infiltrado pode indicar um alvo em segredo ou, se recebeu um poder, usar esse poder. Só o alvo mais escolhido recebe o disparo da equipe. Uma bala extra do inventário é separada. Empate cancela o ataque. Colete, fumaça e guarda-costas podem mudar o resultado. O nome de quem saiu no ataque aparece antes da conversa. Itens são separados do poder. Uma bala extra pode atingir outro alvo; não há votação de eliminação quando alguém já saiu no ataque. A votação secreta fecha quando todos os ativos votarem, inclusive com voto nulo. Empate não tira ninguém.</li><li>Agentes vencem ao eliminar todos os infiltrados. Infiltrados vencem ao igualar ou ultrapassar os agentes. A vitória espera a conversa. Na TV opcional, os papéis só aparecem no fim.</li></ol></details>';
+function updateCounters(){
+  if(!state)return;
+  const c=state.counts;
+  const labels={ready:c.ready+' de '+c.need+' prontos pra avançar.',missing:'Faltam '+(c.ballotTotal-c.votes)+' de '+c.ballotTotal+' votar',actions:c.actions+' escolha(s) recebida(s). Passar também conta.',consents:c.consents+' de '+c.eligible+' responderam. O jogo conta a maioria automaticamente.</span>'};
+  for(const el of root.querySelectorAll('[data-counter]')){
+    const next=labels[el.dataset.counter];if(next&&el.textContent!==next)el.textContent=next;
+  }
+}
+function teamShotLabel(q){const base=q.target?'Mirou em '+q.target:q.closed?'Sem disparo da equipe':'Ainda não escolheu';return base+(q.extraTarget?' • Bala extra em '+q.extraTarget:'')}
+function updateTeamShots(){
+  if(!state?.teamShots)return;
+  for(const el of root.querySelectorAll('[data-team-slot]')){
+    const q=state.teamShots.find(u=>u.id===el.dataset.teamSlot);
+    if(q){const value=teamShotLabel(q);if(el.textContent!==value)el.textContent=value;}
+  }
+}
+function render(force=false){
+  syncNotebook();
+  if(state?.tv)showTVEvent(tvVictory(state)||state.tvReveal);else closeReveal();
+  updateCounters();
+  updateTeamShots();
+  updateTVStage();
+  // Counter-only updates must not recreate dropdowns, move focus or discard a pending vote.
+  const key=JSON.stringify(state?{...state,counts:undefined,teamShots:undefined}:null);
+  if(!force&&key===lastRender)return;
+  const formFocus=document.activeElement?.matches('input, select')&&root.contains(document.activeElement);
+  if(formFocus&&!force)return;
+  lastRender=key;
+  if(!state){
+    root.className='';
+    root.innerHTML='<div class="hero"><small>OPERAÇÃO DE DEDUÇÃO SOCIAL • 4 A 12 JOGADORES</small><h1>ARQUIVO<br><b>ZERO</b></h1><p>Descubra quem joga contra vocês. Ou minta melhor.</p></div><div class="grid">'+
+    (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link que a organização te mandou. Depois é só digitar seu apelido.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+rules;
+    return;
+  }
+  let s=state,p=s.me, phase=s.phase;root.className=s.tv?'tv':'';
+  let roster=s.players.map(q=>'<div class="member"><span>'+esc(q.name)+(q.id===p?.id?' <small>(você)</small>':'')+'</span><span class="muted">'+(q.role?esc(q.role):q.alive?'Em jogo':'Eliminado')+'</span></div>').join('');
+  let publicBox=part('OPERAÇÃO EM ANDAMENTO','<h2>'+phases[phase]+'</h2>'+(s.round?'<p>Rodada '+s.round+'</p>'+(['identity','discussion'].includes(phase)?'<p data-counter="ready">'+s.counts.ready+' de '+s.counts.need+' prontos pra avançar.</p>':''):'<p><b>'+s.players.length+' de '+s.expected+' entraram.</b> A partida começa sozinha quando todo mundo entrar.</p>')+(s.winner?'<p><b>'+esc(s.winner)+' venceram.</b></p>':'')+(s.publicText?'<p>'+esc(s.publicText)+'</p>':'')+(s.clue?'<p><b>'+esc(s.clueTitle||'Pista coletiva')+':</b> '+esc(s.clue)+'</p>':''),'strip');
+  let personal='',host='';
+  if(phase==='vote')publicBox+=part('VOTAÇÃO EM ANDAMENTO','<h3 data-counter="missing">Faltam '+(s.counts.ballotTotal-s.counts.votes)+' de '+s.counts.ballotTotal+' votar</h3><p>O resultado sai quando chegar o último voto, mesmo nulo.</p>');
+  if(s.previousResult&&phase!=='finished')publicBox+=part('RESULTADO DA RODADA '+s.previousResult.round,'<p>'+esc(s.previousResult.text)+'</p>');
+  if(p&&phase!=='lobby'){
+    personal=part('SEU DOSSIÊ • SECRETO','<div class="role">'+esc(p.role)+'</div>'+(p.alive?'<p>'+(p.role==='Agente'?'Seu objetivo: descubra e elimine os infiltrados.':'Seu objetivo: faça os infiltrados igualarem ou superarem o número de agentes.')+'</p>':'')+(p.allies.length?'<p>Seus aliados: <b>'+esc(p.allies.join(', '))+'</b></p>':'')+(!p.alive?'<p class="danger">Se fudeu. Sua carreira acabou. Agora você só observa.</p>':''),p.role==='Infiltrado'?'infil':'agent');
+    if(p.alive&&p.info&&phase!=='finished'){
+      personal+=part('INFORMAÇÃO PRIVADA',(p.report?'<h3>'+esc(p.report.title)+'</h3>':'')+'<p>'+esc(p.info)+'</p>'+(p.report?'<small>NÃO MOSTRE A TELA. CONTE DO SEU JEITO.</small>':''));
+    }
+    if(p.alive&&p.coverClues&&phase!=='finished'){
+      personal+=part('COBERTURA • SÓ INFILTRADOS','<h3>Uma verdade e uma mentira</h3><p>Você pode contar uma, inventar outra ou ficar quieto.</p><p><b>Verdadeira:</b> '+esc(p.coverClues.truth)+'</p><p><b>Falsa:</b> '+esc(p.coverClues.lie)+'</p>','infil');
+    }
+    if(p.archive?.length&&p.alive&&phase!=='finished')personal+='<details class="card"><summary>Meus relatórios anteriores</summary><ul>'+p.archive.map(x=>'<li><b>Rodada '+x.round+' • '+esc(x.title)+'</b><br>'+esc(x.line)+'</li>').join('')+'</ul></details>';
+    if(p.alive&&['identity','discussion'].includes(phase))personal+=part('CONVERSA DO GRUPO','<p>Discutam em voz alta. Toque em Pronto quando quiser encerrar a conversa desta rodada.</p><p><b data-counter="ready">'+s.counts.ready+' de '+s.counts.need+' prontos pra avançar.</b></p>'+(p.ready?'<p>✓ Você já marcou Pronto.</p>':btn('Pronto','ready','')));
+    if(p.inbox?.length)personal+=part('RECADOS DO SISTEMA','<ul>'+p.inbox.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');
+    if(p.alive&&phase==='actions'){
+      if(p.power)personal+=part('SUA HABILIDADE','<h3>'+esc(p.power)+'</h3><p>'+esc(p.powerText)+'</p>'+(p.action?'<p>✓ Ação enviada.</p>':p.shot?'<p>Você escolheu disparar nesta rodada.</p>':p.passed?'<p>Você passou nesta rodada.</p>':p.power==='Férias remuneradas'?'':targetForm('action',['Colete','Cortina de fumaça','Contravigilância'].includes(p.power),false)));
+      if(p.canShoot)personal+=part('ATAQUE DOS INFILTRADOS • SECRETO','<p>Só o alvo mais escolhido recebe o disparo. Empate cancela. Se você recebeu um poder, escolha entre usá-lo e disparar.</p>'+(p.action?'<p>Você já usou seu poder nesta rodada.</p>':p.passed?'<p>Você passou nesta rodada.</p>':(p.shot?'<p>Escolha salva. Você pode mudar de alvo até a resolução.</p>':'')+targetForm('shot',false,false)+(p.shot?'<div class="row">'+btn('Retirar meu disparo','clear_shot')+'</div>':'')),'infil');
+      if(s.teamShots)personal+=part('CONSELHO DOS INFILTRADOS • SÓ A EQUIPE','<h3>Estratégia em equipe</h3><p>O painel muda quando um aliado muda de alvo.</p>'+s.teamShots.map(q=>'<div class="member"><span>'+esc(q.name)+(q.id===p.id?' (você)':'')+'</span><span class="muted" data-team-slot="'+esc(q.id)+'">'+esc(teamShotLabel(q))+'</span></div>').join(''),'infil');
+      if(!p.action&&!p.shot&&!p.passed)personal+=part('NÃO VAI AGIR?',btn('Passar nesta rodada','pass'));
+    }
+    if(p.alive&&phase!=='finished')personal+=inventoryUI(p,phase);
+    if(p.alive&&phase==='consent')personal+=part('DECISÃO DO GRUPO',p.banned?'<p>Você não pode responder à consulta. Se abrir votação, pode votar normalmente.</p>':p.consent!==null?'<p>✓ Resposta registrada.</p>':'<p>Quer abrir uma votação de eliminação?</p><div class="row">'+btn('Sim, quero votar','yes','')+btn('Não','no')+'</div>');
+    if(p.alive&&phase==='vote')personal+=part('VOTO SECRETO',p.vote?'<p>✓ Voto registrado. Aguarde os demais.</p>':targetForm('vote',false,true));
+  }
+  if(p?.owner){
+    let actions='', hint='';
+    if(phase==='lobby')actions=btn('Copiar link do convite','copy')+btn('Mostrar QR code','qr')+btn('Copiar link da TV','copytv');
+    if(phase==='identity'){hint='A rodada avança sozinha quando a maioria tocar em Pronto.';actions=btn('Copiar link da TV','copytv')}
+    if(phase==='actions'){hint='<span data-counter="actions">'+s.counts.actions+' escolha(s) recebida(s). Passar também conta.</span> Deixe todos escolherem antes de resolver.';actions=btn('Resolver ações','resolve','')}
+    if(phase==='discussion'){
+      hint='A conversa termina sozinha quando a maioria tocar em Pronto.';
+      actions=btn('Revelar pista coletiva','clue','alt',!!s.clue)
+    }
+    if(phase==='consent'){hint='<span data-counter="consents">'+s.counts.consents+' de '+s.counts.eligible+' responderam. O jogo conta a maioria automaticamente.</span>'}
+    if(phase==='vote'){hint='Os votos são secretos. A apuração é automática.'}
+    if(phase==='result')actions=btn('Abrir próxima rodada','next','');
+    if(!['lobby','finished'].includes(phase))actions+=btn('Encerrar partida','abort','warn');
+    if(phase==='finished')actions=btn('Criar outra partida','leave','');
+    host=part('CONTROLE DA ORGANIZAÇÃO',(hint?'<p>'+hint+'</p>':'')+'<div class="row">'+actions+'</div>');
+  }
+  if(s.tv){
+    const items=(s.tvItems||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
+    const guide=(s.tvPowers||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
+    root.innerHTML=publicBox+part('ANTES DE JOGAR','<p>Veja a tela real de um jogador, em menos de um minuto.</p>'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+(s.tvReveal||tvVictory(s)?part('ÚLTIMO RESULTADO',(s.tvReveal?btn('Rever animação','replay'):'')+(tvVictory(s)?btn('Rever vitória','replay-win'):'')):'')+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>O guia mostra os poderes que podem aparecer, não quem recebeu cada um.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>O jogo não mostra quem recebeu suprimentos.</p><div class="tv-guide">'+items+'</div>')+part('PARTICIPANTES',roster);
+  }
+  else root.innerHTML=publicBox+'<div class="grid"><div>'+personal+host+'</div><div>'+part('PARTICIPANTES • '+s.players.length,roster)+rules+btn('Sair deste aparelho','leave','warn')+'</div></div>';
+}
+function inventoryUI(p,phase){
+  if(!p.alive||!p.inventory)return '';
+  const cards=p.inventory.map((i,n)=>{
+    const label=esc(i.name), chosen=p.itemPlan?.itemId===i.id;
+    const opts=state.players.filter(q=>q.alive&&(i.self||q.id!==p.id)).map(q=>'<option value="'+esc(q.id)+'" '+(chosen&&q.id===p.itemPlan.target?'selected':'')+'>'+esc(q.name)+(q.id===p.id?' (você)':'')+'</option>').join('');
+    return '<article class="inventory-unit"><h3>'+label+'</h3><p>'+esc(i.text)+'</p>'+(phase==='actions'&&state.round>=4?'<form id="supply-'+n+'" data-form-op="item" data-item-slot="'+n+'"><label for="supply-target-'+n+'">Alvo de '+label+'</label><select id="supply-target-'+n+'" name="target" required><option value="">Selecione</option>'+opts+'</select><button>'+(chosen?'Mudar alvo do item':'Preparar item')+'</button></form>':'')+'</article>';
+  }).join('');
+  return part('INVENTÁRIO • PARTICULAR',(cards?'<p>Você pode usar um item separado do seu poder ou disparo normal.</p><div class="inventory-list">'+cards+'</div>':'<p>Nenhum item disponível.</p>')+(phase==='actions'&&p.itemPlan?'<p>Item preparado. Só será gasto quando as ações forem resolvidas.</p>'+btn('Guardar o item','clear_item'):''));
+}
+function targetForm(op,self,abstain){
+ let opts=state.players.filter(q=>q.alive&&(self||q.id!==state.me.id)).map(q=>'<option value="'+esc(q.id)+'" '+(op==='shot'&&q.id===state.me.shot?'selected':'')+'>'+esc(q.name)+(q.id===state.me.id?' (você)':'')+'</option>').join('');
+ return '<form id="'+op+'"><label for="'+op+'-target">'+(abstain?'Seu voto':op==='shot'?'Alvo do disparo':'Escolha o alvo')+'</label><select name="target" id="'+op+'-target" required><option value="">Selecione</option>'+opts+(abstain?'<option value="abstain">Voto nulo</option>':'')+'</select><button>'+ (abstain?'Registrar voto':op==='shot'?(state.me.shot?'Alterar disparo':'Confirmar disparo'):'Usar habilidade')+'</button></form>';
+}
+async function api(op,payload){
+ const path=apiBase+'/api/'+op+(op==='state'?'?code='+encodeURIComponent(sess.code):'');
+ const headers={};if(sess?.token)headers.Authorization='Bearer '+sess.token;if(payload)headers['Content-Type']='application/json';
+ const res=await fetch(path,{headers,method:payload?'POST':'GET',body:payload?JSON.stringify(payload):undefined,cache:'no-store'});
+ let data;try{data=await res.json()}catch{throw Error('O servidor não respondeu. Abra o link no navegador e tente de novo.')}
+ if(!res.ok)throw Object.assign(Error(data.error||'Não consegui conectar.'),{status:res.status});return data;
+}
+async function poll(){
+ if(!sess||busy||polling)return;polling=true;const current=sess;
+ try{let next=await api('state');if(sess!==current||busy)return; state=next;signal.textContent='SALA CONECTADA';network=true;conns=0;render()}
+ catch(e){if(sess!==current)return;if([401,404].includes(e.status)){if(!current.tv){sess=null;storeSession()}state=null;render(true);tell(e.message);if(current.tv)sess=null}
+ else if(++conns>=2){signal.textContent='RECONECTANDO…';if(network)tell('Conexão instável. A sessão será retomada quando a rede voltar.');network=false}}
+ finally{polling=false}
+}
+function setBusy(v){busy=v;root.setAttribute('aria-busy',String(v))}
+async function cmd(op,extras={}){
+ if(busy||!sess)return;setBusy(true);
+ try{state=await api('command',{code:sess.code,op,round:state.round,...extras});render(true)}
+ catch(e){tell(e.message)}finally{setBusy(false)}
+}
+root.addEventListener('submit',async event=>{
+ event.preventDefault();if(busy)return;const f=event.target,d=Object.fromEntries(new FormData(f)),op=f.dataset.formOp||f.id;
+ if(demoFrame){
+   if(op==='action')state.me={...state.me,action:true};
+   if(op==='item')state.me={...state.me,itemPlan:{itemId:'vest-demo',target:d.target}};
+   if(op==='vote'){state.me={...state.me,vote:true};state.counts={...state.counts,votes:7};}
+   render(true);return;
+ }
+ if(op==='item'){await cmd(op,{target:f.querySelector('select').value,itemSlot:Number(f.dataset.itemSlot)});return}
+ if(['vote','action','shot'].includes(op)){await cmd(op,d);return}
+ setBusy(true);
+ try{const out=await api(op,d);sess={code:out.code,token:out.token,tvToken:out.tvToken};storeSession();state=out.state;history.replaceState(null,'',location.pathname);signal.textContent='SALA CONECTADA';render(true)}
+ catch(e){tell(e.message)}finally{setBusy(false)}
+});
+root.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-op]');if(!b)return;
+ const op=b.dataset.op;
+ if(demoFrame){
+   if(op==='ready'&&state?.me){state.me={...state.me,ready:true};state.counts={...state.counts,ready:4};render(true);}
+   return;
+ }
+ if(op==='tutorial'){openTutorial('guide',true);return;}
+ if(op==='tutorial-shots'){openTutorial('shots',true);return;}
+ if(op==='replay-win'){showTVEvent(tvVictory(state),true);return;}
+ if(op==='replay'){showTVEvent(state?.tvReveal,true);return;}
+ if(op==='copy'||op==='copytv'||op==='qr'){
+   const u=new URL(location.pathname,location.origin);u.searchParams.set('convite',sess.code);
+   if(op==='qr'){showQR(u.href);return}
+   if(op==='copytv'){if(!sess.tvToken){tell('Link da TV indisponível neste navegador.');return}u.hash='tv='+sess.tvToken}
+   try{await navigator.clipboard.writeText(u.href);tell(op==='copytv'?'Link da TV copiado.':'Convite copiado.')}catch{prompt('Copie este link:',u.href)}
+ }else if(op==='leave'){
+   if(state.phase!=='finished'&&!confirm('Sair neste aparelho? Isso não retira seu jogador da sala.'))return;
+   sess=null;storeSession();state=null;history.replaceState(null,'',location.pathname);signal.textContent='CENTRAL DE INVESTIGAÇÃO';render(true)
+ }else if(op==='abort'){if(confirm('Encerrar para todo mundo, sem vencedor?'))await cmd('abort')}
+ else if(op==='yes'||op==='no')await cmd('consent',{yes:op==='yes'});
+ else await cmd(op);
+});
+
+function showQR(value){
+  let dialog=document.getElementById('qr-dialog');
+  if(!dialog){
+    dialog=document.createElement('dialog');dialog.id='qr-dialog';dialog.className='card';
+    dialog.innerHTML='<h2>Convite da partida</h2><p>É só apontar a câmera. Não precisa digitar código.</p><canvas style="width:min(65vw,300px);height:auto;display:block;margin:12px auto" aria-label="QR code do convite"></canvas><form method="dialog"><button>Fechar</button></form>';
+    document.body.append(dialog);
+  }
+  const qr=new QRCodeInvite(-1,0);qr.addData(value);qr.make();
+  const canvas=dialog.querySelector('canvas'), n=qr.getModuleCount(), cell=8;
+  canvas.width=canvas.height=(n+8)*cell;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#101014';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*cell,(y+4)*cell,cell,cell);
+  dialog.showModal();
+}
+let demoTimers=[];
+function runDemo(clip){
+  demoTimers.forEach(clearTimeout);demoTimers=[];
+  if(noteDialog.open)noteDialog.close();
+  if(noteKey)privateNotes.delete(noteKey);
+  closeReveal();
+  const later=(ms,fn)=>demoTimers.push(setTimeout(fn,ms));
+  const players=['Nina','Theo','Luna','Davi','Maya','Caio','Iris','Léo','Jade'].map((name,i)=>({name,id:'p'+i,alive:true}));
+  const me={...players[0],role:'Agente',allies:[],power:'Guarda-costas',powerText:'Escolha outra pessoa para proteger do disparo desta rodada.',inventory:[{id:'vest-demo',name:'Colete',text:'Você pode usar em si ou entregar para outra pessoa.',self:true}]};
+  const base={me,players,expected:9,code:'DEMO',round:4,counts:{ready:3,need:5,votes:6,ballotTotal:9,actions:3}};
+  const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+  const paint=(phase,extra={})=>{state={...base,phase,...extra};render(true);};
+  const spot=(selector)=>{
+    const el=typeof selector==='string'?document.querySelector(selector):selector;if(!el)return;
+    document.querySelectorAll('.demo-focus').forEach(x=>x.classList.remove('demo-focus'));
+    el.classList.add('demo-focus');
+    if(el!==noteOpen)el.scrollIntoView({block:'center',behavior:motion()});
+  };
+  const select=(id,val)=>{const el=document.querySelector(id);if(el)el.value=val;};
+  if(clip==='role'){
+    paint('identity',{round:1,me:{...me,inventory:null}});scrollTo(0,0);
+    later(600,()=>spot('.agent'));
+  }else if(clip==='power'){
+    paint('actions');scrollTo(0,0);spot('#action');
+    later(850,()=>select('#action-target','p1'));
+    later(1950,()=>document.querySelector('#action')?.requestSubmit());
+    later(3050,()=>spot('.inventory-unit'));
+    later(4100,()=>select('#supply-target-0','p0'));
+    later(5200,()=>document.querySelector('#supply-0')?.requestSubmit());
+    later(5480,()=>spot('.inventory-unit'));
+  }else if(clip==='notes'){
+    const clue={title:'Vínculo'};
+    paint('discussion',{round:2,me:{...me,info:'Theo e Luna não são da mesma equipe.',report:clue,inventory:null}});scrollTo(0,0);
+    spot('.agent + .card');
+    later(900,()=>spot(noteOpen));
+    later(1900,()=>noteOpen.click());
+    const typed='Rodada 2: Theo e Luna são de equipes diferentes.';
+    for(let i=1;i<=typed.length;i++)later(2300+32*i,()=>{
+      noteInput.value=typed.slice(0,i);noteInput.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    later(5200,()=>document.querySelector('#notebook-close').click());
+    later(5450,()=>spot(noteOpen));
+  }else if(clip==='cover'){
+    paint('discussion',{round:2,me:{...me,role:'Infiltrado',allies:['Léo','Jade'],inventory:null,coverClues:{
+      truth:'Theo e Luna estão na mesma equipe.',
+      lie:'Davi e Léo estão na mesma equipe.'
+    }}});
+    spot('.infil + .infil');
+  }else if(clip==='shots'){
+    paint('reveal',{me:null,tv:true});scrollTo(0,0);
+    showTVEvent({id:'demo-shots',round:4,kind:'shot',scenes:[
+      {target:'Luna',outcome:'vest',name:'Luna',caption:'O colete segurou o disparo. Luna continua no jogo.'},
+      {target:'Luna',outcome:'guard_vest',name:'Luna',caption:'Um guarda-costas entrou na frente. Ninguém saiu.'},
+      {target:'Luna',outcome:'hit',name:'Luna',caption:'Luna foi eliminada. Hora de conversar.'}
+    ]},true);
+  }else if(clip==='expulsion'){
+    paint('result',{round:4,me:null,tv:true});scrollTo(0,0);
+    showTVEvent({id:'demo-expulsion',round:4,kind:'vote',name:'Theo'},true);
+  }else if(clip==='victory'){
+    paint('finished',{round:5,me:null,tv:true,winner:'Agentes',players:players.map((p,i)=>({...p,role:i<6?'Agente':'Infiltrado'}))});scrollTo(0,0);
+    showTVEvent(tvVictory(state),true);
+  }else if(clip==='talk'){
+    paint('discussion',{previousResult:{round:4,text:'Luna foi eliminada no disparo. Conversem antes de seguir.'}});
+    const ready='button[data-op="ready"]';
+    spot(ready);
+    later(1350,()=>document.querySelector(ready)?.click());
+    later(2500,()=>{state.counts={...state.counts,ready:5};updateCounters();});
+  }else if(clip==='vote'){
+    paint('vote',{round:5});spot('#vote');
+    later(650,()=>select('#vote-target','p4'));
+    later(1550,()=>select('#vote-target','abstain'));
+    later(2530,()=>document.querySelector('#vote')?.requestSubmit());
+    later(3000,()=>spot('[data-counter="missing"]'));
+    later(3950,()=>{state.counts={...state.counts,votes:8};updateCounters();});
+    later(5250,()=>{
+      const box=document.querySelector('[data-counter="missing"]');
+      if(box){box.textContent='9 de 9 votaram';const line=box.nextElementSibling;if(line)line.textContent='Votação encerrada automaticamente.';}
+    });
+  }
+}
+if(demoFrame){
+  document.body.classList.add('demo-frame');signal.textContent='DEMONSTRAÇÃO';
+  window.addEventListener('message',e=>{
+    if(e.source===parent&&e.origin===location.origin&&[...tutorialGuides,...tutorialFilm].some(c=>c.id===e.data?.azDemo))runDemo(e.data.azDemo);
+  });
+  document.addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowRight','Escape'].includes(e.key)){
+      e.preventDefault();parent.postMessage({azDemoKey:e.key},location.origin);
+    }
+  });
+}else{
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+  render(true);poll();setInterval(()=>{if(!document.hidden)poll()},1800);
+  if(params.has('tutorial'))openTutorial(({disparos:'shots',expulsao:'expulsion',vitoria:'victory',cenas:'shots'})[params.get('tutorial')]||'guide');
+}
 </script></body></html>
