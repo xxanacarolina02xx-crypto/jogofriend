@@ -258,6 +258,22 @@ body.demo-frame .tv-reveal[data-mode="cinematic"] .shot-track{height:clamp(84px,
 @keyframes az-notebook{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.op-receipt{left:12px;bottom:calc(max(15px,env(safe-area-inset-bottom)) + 54px)}}
 @media(prefers-reduced-motion:reduce){.op-receipt.in-flight,.op-receipt.in-flight .receipt-emblem,.op-receipt.in-flight::after,.card.private-file.file-arrived,.notebook[open]{animation:none!important}}
+.profile-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:10px}
+.profile-pick{color:var(--ink);background:#232631;border:1px solid #717785;overflow:hidden;text-align:center;padding:8px;display:grid;justify-items:center;gap:5px;width:100%;border-radius:10px}
+.profile-pick[aria-pressed=true]{border:2px solid var(--lime);background:#2b3424}
+.profile-pick:disabled{opacity:.72;background:#191a20}
+.profile-pick small{font-size:.73rem;letter-spacing:0}
+.profile-face{flex-shrink:0;display:inline-grid;place-items:center;object-fit:cover;width:2.85rem;height:2.85rem;border-radius:8px;background:#2f3340;color:#e0f493;border:1px solid #606877}
+.profile-pick .profile-face{object-fit:contain;width:100%;height:clamp(110px,26vw,156px);background:#24262f}
+.member-identity{display:flex;gap:8px;align-items:center;min-width:0}
+.profile-claim-form{margin:12px 0 0;padding:12px;border:1px solid var(--lime);border-radius:10px}
+.profile-claim-form input[name=pin]{max-width:10ch;display:block;font-size:1.2rem;letter-spacing:.22em}
+.tv-target-photo{display:block;object-fit:contain;width:100%;height:100%;filter:drop-shadow(0 0 8px #d5f4f3b5);border-radius:8px}
+.shot-target:has(.tv-target-photo:not([hidden])){width:clamp(50px,15vw,144px);height:86%;aspect-ratio:auto;border:0;background:none;box-shadow:none}
+.shot-target:has(.tv-target-photo:not([hidden])) svg,.tv-target-photo[hidden],.tv-expulsion-photo[hidden]{display:none}
+.tv-expulsion-photo{object-fit:contain;width:min(24vw,156px);height:clamp(76px,20vh,155px);margin:4px auto;border-radius:8px;display:block;filter:drop-shadow(0 0 12px #4e232f);opacity:.85}
+.tv-reveal[data-step=stamp] .tv-expulsion-photo{animation:az-stamp-tag .46s ease-out both}
+@media(prefers-reduced-motion:reduce){.tv-reveal[data-step=stamp] .tv-expulsion-photo{animation:none}}
 </style></head><body><div class="shell">
 <header><span class="brand">◉ ARQUIVO ZERO</span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
 <aside id="tv-stage" class="tv-stage" hidden><div class="tv-stage-top"><span>TRANSMISSÃO DA SALA</span><span class="tv-phase-code"></span></div><strong class="tv-stage-title"></strong><div class="tv-stage-line"></div><div class="tv-meter" role="progressbar" aria-valuemin="0" hidden><div class="tv-meter-summary" aria-hidden="true"><span></span><output></output></div><div class="tv-pips" aria-hidden="true"></div></div></aside><main id="app"></main><div class="notices"><p class="notice" id="notice" role="status"></p></div>
@@ -288,8 +304,8 @@ body.demo-frame .tv-reveal[data-mode="cinematic"] .shot-track{height:clamp(84px,
 <ellipse cx="721" cy="163" rx="300" ry="170" fill="url(#set-glow)"/>
 <path d="M0 54h1000M0 269h1000" fill="none" stroke="#d8faef" stroke-opacity=".09" stroke-dasharray="8 6"/>
 </svg><div class="shot-film-hud" aria-hidden="true"><span>◉ ARQUIVO ZERO / CENA</span><span>CÂMERA LENTA</span></div>
-<div class="shot-pulse"></div><div class="shot-target"><svg viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="16" r="8"/><path d="M10 39c0-8 6-13 14-13s14 5 14 13z"/></svg></div><div class="shot-guard"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M7 41l3-12 4-3-1-7C13 9 18 4 24 4s11 5 11 15l-1 7 4 3 3 12zm10-21 7 3 7-3-7-3z" fill-rule="evenodd"/></svg></div><div class="shot-vest"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M11 7h8l2 10h6l2-10h8l5 15-5 4v15H11V26l-5-4zm6 22v5h14v-5z" fill-rule="evenodd"/></svg></div></div></div>
-    <div class="tv-verdict-label" aria-hidden="true">EXPULSÃO</div><p id="tv-reveal-caption"></p>
+<div class="shot-pulse"></div><div class="shot-target"><img class="tv-target-photo" alt="" hidden><svg viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="16" r="8"/><path d="M10 39c0-8 6-13 14-13s14 5 14 13z"/></svg></div><div class="shot-guard"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M7 41l3-12 4-3-1-7C13 9 18 4 24 4s11 5 11 15l-1 7 4 3 3 12zm10-21 7 3 7-3-7-3z" fill-rule="evenodd"/></svg></div><div class="shot-vest"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M11 7h8l2 10h6l2-10h8l5 15-5 4v15H11V26l-5-4zm6 22v5h14v-5z" fill-rule="evenodd"/></svg></div></div></div>
+    <img class="tv-expulsion-photo" alt="" hidden><div class="tv-verdict-label" aria-hidden="true">EXPULSÃO</div><p id="tv-reveal-caption"></p>
     <button type="button" id="tv-reveal-close" class="alt">Fechar resultado</button>
   </section>
 </div>
@@ -1742,6 +1758,8 @@ function showTVEvent(e,manual=false){
     name=document.querySelector('#tv-reveal-name'), caption=document.querySelector('#tv-reveal-caption'),
     dismiss=document.querySelector('#tv-reveal-close');
   if(!tutorial.hidden)closeTutorial();
+  const shotPhoto=overlay.querySelector('.tv-target-photo'),expulsionPhoto=overlay.querySelector('.tv-expulsion-photo');
+  setTVPortrait(shotPhoto,null);setTVPortrait(expulsionPhoto,null);
   overlay.dataset.step=''; delete overlay.dataset.faction;
   overlay.hidden=false;baseShell.inert=true;
   if(e.scenes?.length){
@@ -1750,7 +1768,7 @@ function showTVEvent(e,manual=false){
       const intro=()=>{
         // Identical opening for every hit, vest, and anonymous interception.
         round.textContent='RODADA '+e.round+(e.scenes.length>1?' • DISPARO '+(i+1)+' DE '+e.scenes.length:' • DISPARO');
-        name.textContent=part.target;caption.textContent='Disparo a caminho…';dismiss.hidden=true;
+        name.textContent=part.target;caption.textContent='Disparo a caminho…';dismiss.hidden=true;setTVPortrait(shotPhoto,part.portrait);
         scene.dataset.step='';void scene.offsetWidth;scene.dataset.step='travel';
       };
       if(i===0)intro();else sceneTimers.push(setTimeout(intro,i*4200));
@@ -1785,7 +1803,7 @@ function showTVEvent(e,manual=false){
       overlay.dataset.step='pending';
       icon.textContent='✓';name.textContent='Votação fechada';caption.textContent='Confirmando a expulsão…';
       sceneTimers.push(setTimeout(()=>{
-        overlay.dataset.step='stamp';icon.textContent='×';
+        overlay.dataset.step='stamp';icon.textContent='×';setTVPortrait(expulsionPhoto,e.portrait);
         name.textContent=e.name;caption.textContent=e.caption||'Expulso por votação. O papel continua em segredo.';
       },820));
       revealTimer=setTimeout(closeReveal,5400);
@@ -1835,6 +1853,55 @@ const params=new URLSearchParams(location.search), fragment=new URLSearchParams(
 const demoFrame=params.get('demo-frame')==='1'&&parent!==window;
 const linkCode=params.get('convite')||params.get('sala')||"";
 const apiBase="https://arquivo-zero-ana.xxanacarolina02xx.chatgpt.site";
+const profileInvite=!!linkCode&&params.get('perfis')==='1';
+const profileOrganizer=profileInvite?fragment.get('organizar')||'':'';
+let profileBoard=null, profileIssue="", selectedSlot="", provisioned=null;
+function deviceSecret(){
+  const key='az-device-v1';
+  let old=localStorage.getItem(key);
+  if(!old){old=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem(key,old);}
+  return old;
+}
+function profileUrl(code,slot){
+  return apiBase+'/api/portrait?code='+encodeURIComponent(code)+'&slot='+encodeURIComponent(slot);
+}
+function setTVPortrait(el,slot){
+  el.hidden=true;el.removeAttribute('src');
+  if(!slot||!state?.profileRoom)return;
+  el.onerror=()=>{el.hidden=true};
+  el.hidden=false;el.src=profileUrl(state.code,slot);
+}
+function profileFace(code,slot,img,name){
+  return img?'<img class="profile-face" src="'+esc(profileUrl(code,slot))+'" alt="" loading="lazy">':
+    '<span class="profile-face" aria-hidden="true">'+esc(String(name).trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())+'</span>';
+}
+async function refreshProfiles(){
+  if(!profileInvite||sess||demoFrame)return;
+  try{
+    const h={};if(profileOrganizer)h.Authorization='Bearer '+profileOrganizer;
+    const out=await fetch(apiBase+'/api/profile-list?code='+encodeURIComponent(linkCode),{headers:h,cache:'no-store'});
+    const data=await out.json();if(!out.ok)throw Error(data.error||'Não consegui abrir a lista.');
+    profileBoard=data;profileIssue="";if(!sess)render(true);
+  }catch(e){profileIssue=e.message;if(!sess)render(true);}
+}
+function profileEntry(){
+  if(!profileBoard)return part('CONVITE COM PERFIS','<h2>Escolha seu perfil</h2><p>'+esc(profileIssue||'Buscando os perfis da sala…')+'</p>'+(profileIssue?btn('Tentar de novo','retry-profiles'):''));
+  const list=profileBoard.profiles.map(q=>'<button type="button" class="profile-pick" data-op="choose-profile" data-slot="'+esc(q.id)+'" aria-pressed="'+(q.id===selectedSlot)+'" '+(q.reserved?'disabled':'')+'>'+profileFace(linkCode,q.id,q.portrait,q.name)+'<strong>'+esc(q.name)+'</strong><small>'+(q.reserved?'Organização':q.occupied?'Já entrou • voltar':'Escolher perfil')+'</small></button>').join('');
+  const q=profileBoard.profiles.find(q=>q.id===selectedSlot&&!q.reserved);
+  const form=q?'<form class="profile-claim-form" id="claim"><h3>'+esc(q.name)+'</h3><label for="profile-pin">'+(q.occupied?'Seu PIN de dois dígitos':'Crie seu PIN de dois dígitos')+'</label><input id="profile-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="2" minlength="2" pattern="[0-9]{2}" required><input type="hidden" name="slot" value="'+esc(q.id)+'"><button>Entrar como '+esc(q.name)+'</button></form>':'';
+  return part('CREDENCIAIS DA OPERAÇÃO','<h2>Escolha seu perfil</h2><p>Toque no seu apelido. Cada perfil fica vinculado a um navegador.</p><div class="profile-list">'+list+'</div>'+form);
+}
+function sundayLink(code,organizer){
+  const u=new URL(location.pathname,location.origin);
+  u.searchParams.set('convite',code);u.searchParams.set('perfis','1');
+  if(organizer)u.hash='organizar='+organizer;
+  return u.href;
+}
+function profilePlanner(){
+  const importForm='<form id="plan"><label for="profile-plan-file">Arquivo privado de perfis (.json)</label><input type="file" id="profile-plan-file" accept=".json,application/json" required><button>Preparar sala com perfis</button></form>';
+  const links=provisioned?'<p>Não mande o link da organização no grupo. Convide o pessoal com o link de jogadores.</p><label for="room-host-link">Link da organização</label><input id="room-host-link" type="text" readonly value="'+esc(sundayLink(provisioned.code,provisioned.organizer))+'"><label for="room-player-link">Link dos jogadores</label><input id="room-player-link" type="text" readonly value="'+esc(sundayLink(provisioned.code))+'"><div class="row"><a class="chip" href="'+esc(sundayLink(provisioned.code,provisioned.organizer))+'">Abrir como organização</a></div>':importForm;
+  return part('SALA COM PERFIS','<h2>Preparar sala reservada</h2>'+links);
+}
 let sess=null,state=null,busy=false,network=false,polling=false,lastRender="",noticeTimer,conns=0;
 if(!demoFrame){try{sess=JSON.parse(localStorage.getItem('az-session-v1'))}catch{}}
 if(fragment.has('tv')&&linkCode){sess={code:linkCode,token:fragment.get('tv'),tv:true}}
@@ -1894,12 +1961,14 @@ function render(force=false){
   lastRender=key;
   if(!state){
     root.className='';seenDossier='';clearPlayerReceipt();
+    if(profileInvite&&!sess){root.innerHTML=profileEntry();return;}
+    if(params.get('preparar')==='perfis'&&!demoFrame){root.innerHTML=profilePlanner();return;}
     root.innerHTML='<div class="hero"><small>OPERAÇÃO DE DEDUÇÃO SOCIAL • 4 A 12 JOGADORES</small><h1>ARQUIVO<br><b>ZERO</b></h1><p>Descubra quem joga contra vocês. Ou minta melhor.</p></div><div class="grid">'+
     (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link que a organização te mandou. Depois é só digitar seu apelido.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots'))+rules;
     return;
   }
   let s=state,p=s.me, phase=s.phase;root.className=s.tv?'tv':'';
-  let roster=s.players.map(q=>'<div class="member"><span>'+esc(q.name)+(q.id===p?.id?' <small>(você)</small>':'')+'</span><span class="muted">'+(q.role?esc(q.role):q.alive?'Em jogo':'Eliminado')+'</span></div>').join('');
+  let roster=s.players.map(q=>'<div class="member"><span class="member-identity">'+(s.profileRoom?profileFace(s.code,q.portrait,!!q.portrait,q.name):'')+'<span>'+esc(q.name)+(q.id===p?.id?' <small>(você)</small>':'')+'</span></span><span class="muted">'+(q.role?esc(q.role):q.alive?'Em jogo':'Eliminado')+'</span></div>').join('');
   let publicBox=part('OPERAÇÃO EM ANDAMENTO','<h2>'+phases[phase]+'</h2>'+(s.round?'<p>Rodada '+s.round+'</p>'+(['identity','discussion'].includes(phase)?'<p data-counter="ready">'+s.counts.ready+' de '+s.counts.need+' prontos pra avançar.</p>':''):'<p><b>'+s.players.length+' de '+s.expected+' entraram.</b> A partida começa sozinha quando todo mundo entrar.</p>')+(s.winner?'<p><b>'+esc(s.winner)+' venceram.</b></p>':'')+(s.publicText?'<p>'+esc(s.publicText)+'</p>':'')+(s.clue?'<p><b>'+esc(s.clueTitle||'Pista coletiva')+':</b> '+esc(s.clue)+'</p>':''),'strip');
   let personal='',host='';
   if(phase==='vote')publicBox+=part('VOTAÇÃO EM ANDAMENTO','<h3 data-counter="missing">Faltam '+(s.counts.ballotTotal-s.counts.votes)+' de '+s.counts.ballotTotal+' votar</h3><p>O resultado sai quando chegar o último voto, mesmo nulo.</p>');
@@ -1927,7 +1996,10 @@ function render(force=false){
   }
   if(p?.owner){
     let actions='', hint='';
-    if(phase==='lobby')actions=btn('Copiar link do convite','copy')+btn('Mostrar QR code','qr')+btn('Copiar link da TV','copytv');
+    if(phase==='lobby'){
+      actions=btn('Copiar link do convite','copy')+btn('Mostrar QR code','qr')+btn('Copiar link da TV','copytv');
+      if(s.profileRoom&&s.players.length>1)hint='<label for="reset-profile-target">Se alguém entrou no perfil errado</label><select id="reset-profile-target">'+s.players.filter(q=>q.id!==p.id).map(q=>'<option value="'+esc(q.id)+'">'+esc(q.name)+'</option>')+'</select>'+btn('Liberar perfil antes de começar','reset-profile');
+    }
     if(phase==='identity'){hint='A rodada avança sozinha quando a maioria tocar em Pronto.';actions=btn('Copiar link da TV','copytv')}
     if(phase==='actions'){hint='<span data-counter="actions">'+s.counts.actions+' escolha(s) recebida(s). Passar também conta.</span> Deixe todos escolherem antes de resolver.';actions=btn('Resolver ações','resolve','')}
     if(phase==='discussion'){
@@ -1996,6 +2068,21 @@ root.addEventListener('submit',async event=>{
    if(op==='vote'){state.me={...state.me,vote:true};state.counts={...state.counts,votes:7};}
    render(true);confirmPlayer(op);return;
  }
+ if(op==='plan'){
+   setBusy(true);
+   try{const file=f.querySelector('input[type=file]').files[0];if(!file||file.size>740000)throw Error('Use um arquivo de perfis de até 740 KB.');
+     provisioned=await api('plan',JSON.parse(await file.text()));render(true);
+   }catch(e){tell(e.message)}finally{setBusy(false)}
+   return;
+ }
+ if(op==='claim'){
+   setBusy(true);
+   try{const out=await api('claim',{...d,code:linkCode,device:deviceSecret(),organizer:profileOrganizer});
+     sess={code:out.code,token:out.token,tvToken:out.tvToken,profileRoom:true,...(profileOrganizer?{organizer:profileOrganizer}:{})};
+     storeSession();state=out.state;history.replaceState(null,'',location.pathname);signal.textContent='SALA CONECTADA';render(true);
+   }catch(e){tell(e.message)}finally{setBusy(false)}
+   return;
+ }
  if(op==='item'){await cmd(op,{target:f.querySelector('select').value,itemSlot:Number(f.dataset.itemSlot)});return}
  if(['vote','action','shot'].includes(op)){await cmd(op,d);return}
  setBusy(true);
@@ -2009,18 +2096,25 @@ root.addEventListener('click',async e=>{
    if(op==='ready'&&state?.me){state.me={...state.me,ready:true};state.counts={...state.counts,ready:4};render(true);confirmPlayer(op);}
    return;
  }
+ if(op==='choose-profile'){selectedSlot=b.dataset.slot;render(true);const pin=document.querySelector('#profile-pin');pin?.scrollIntoView({block:'nearest'});pin?.focus({preventScroll:true});return;}
+ if(op==='retry-profiles'){await refreshProfiles();return;}
+ if(op==='reset-profile'){const target=document.querySelector('#reset-profile-target')?.value;if(target&&confirm('Liberar este perfil para a pessoa certa entrar?'))await cmd('reset_profile',{target});return;}
  if(op==='tutorial'){openTutorial('guide',true);return;}
  if(op==='tutorial-shots'){openTutorial('opening',true);return;}
  if(op==='replay-win'){showTVEvent(tvVictory(state),true);return;}
  if(op==='replay'){showTVEvent(state?.tvReveal,true);return;}
  if(op==='copy'||op==='copytv'||op==='qr'){
    const u=new URL(location.pathname,location.origin);u.searchParams.set('convite',sess.code);
+   if(state?.profileRoom)u.searchParams.set('perfis','1');
    if(op==='qr'){showQR(u.href);return}
    if(op==='copytv'){if(!sess.tvToken){tell('Link da TV indisponível neste navegador.');return}u.hash='tv='+sess.tvToken}
    try{await navigator.clipboard.writeText(u.href);tell(op==='copytv'?'Link da TV copiado.':'Convite copiado.')}catch{prompt('Copie este link:',u.href)}
  }else if(op==='leave'){
    if(state.phase!=='finished'&&!confirm('Sair neste aparelho? Isso não retira seu jogador da sala.'))return;
-   sess=null;storeSession();state=null;history.replaceState(null,'',location.pathname);signal.textContent='CENTRAL DE INVESTIGAÇÃO';render(true)
+   const back=sess?.profileRoom?sundayLink(sess.code,sess.organizer):null;
+   sess=null;storeSession();state=null;
+   if(back){location.assign(back);return;}
+   history.replaceState(null,'',location.pathname);signal.textContent='CENTRAL DE INVESTIGAÇÃO';render(true)
  }else if(op==='abort'){if(confirm('Encerrar para todo mundo, sem vencedor?'))await cmd('abort')}
  else if(op==='yes'||op==='no')await cmd('consent',{yes:op==='yes'});
  else await cmd(op);
@@ -2134,7 +2228,11 @@ if(demoFrame){
   });
 }else{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
-  render(true);poll();setInterval(()=>{if(!document.hidden)poll()},1800);
+  render(true);if(profileInvite&&!sess)refreshProfiles();
+  if(profileInvite)window.addEventListener('hashchange',()=>{
+    if(!sess&&(new URLSearchParams(location.hash.slice(1)).get('organizar')||'')!==profileOrganizer)location.reload();
+  });
+  poll();setInterval(()=>{if(!document.hidden)poll()},1800);
   if(params.has('tutorial'))openTutorial(({abertura:'opening',disparos:'shots',expulsao:'expulsion',vitoria:'victory',cenas:'opening',celular:'phone'})[params.get('tutorial')]||'guide');
 }
 </script></body></html>
