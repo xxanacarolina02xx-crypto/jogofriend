@@ -411,6 +411,19 @@ button.notebook-toggle{background:#e4c58d;border-color:#e4c58d;color:#1f1710;bor
 .game-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,.81fr);align-items:start}
 .game-grid h2,.game-grid h3{scroll-margin-top:22px}
 .profile-refresh{margin-top:16px}
+.organizer-entry h2{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.2rem)}
+.organizer-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.organizer-options>*{min-width:0;min-height:clamp(126px,20vw,162px);display:grid;justify-items:center;align-content:center;gap:7px;text-align:center;border-radius:15px}
+.organizer-options .owner-choice{background:linear-gradient(145deg,#31493b,#172a26);border-color:#a5b787}
+.owner-choice img.profile-face{height:73px}
+.organizer-options a.hero-link{background:linear-gradient(144deg,#ece0b7,#d1aa65);border-color:#ebce94;font-size:1.06rem;text-decoration:none}
+.organizer-options svg{width:50px;height:50px}
+.organizer-options .owner-choice strong,.organizer-options .hero-link strong{line-height:1.2}
+.organizer-options span.description{font-size:clamp(.71rem,1.6vw,.84rem);font-weight:550;line-height:1.25;color:inherit}
+.organizer-cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr));gap:7px;margin-top:8px}
+.organizer-portrait{display:grid;justify-items:center;gap:5px;background:#1a2829;padding:7px;border:1px solid #455d55;border-radius:9px;text-align:center;min-width:0}
+.organizer-portrait img.profile-face{width:auto;height:61px;aspect-ratio:63/100;object-fit:cover}
+.organizer-portrait strong{font-size:.81rem;overflow-wrap:anywhere}
 .profile-tools{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid #6d866f;border-radius:12px;padding:12px;margin:13px 0 18px;background:#20342d}
 .profile-tools h3{margin:0 0 3px;color:#f4dbab}
 .profile-tools p{margin:0;font-size:.93rem;color:#d6e4d8}
@@ -2168,12 +2181,18 @@ async function refreshProfiles(){
 }
 function profileEntry(){
   if(!profileBoard)return part('CONVITE COM PERFIS','<h2>Escolha seu perfil</h2><p>'+esc(profileIssue||'Buscando os perfis da sala…')+'</p>'+(profileIssue?btn('Tentar de novo','retry-profiles'):''));
+  const owner=profileBoard.tvToken?profileBoard.profiles.find(q=>q.id===profileBoard.ownerSlot):null;
+  const target=profileBoard.profiles.find(q=>q.id===selectedSlot&&!q.reserved&&(!owner||q.id===owner.id));
+  const form=target?'<form class="profile-claim-form" id="claim"><h3>'+esc(target.name)+'</h3><label for="profile-pin">'+(target.occupied?'Seu PIN de dois dígitos':'Crie seu PIN de dois dígitos')+'</label><input id="profile-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="2" minlength="2" pattern="[0-9]{2}" required><input type="hidden" name="slot" value="'+esc(target.id)+'"><button>'+(owner?'Confirmar PIN':'Entrar como '+esc(target.name))+'</button></form>':'';
+  if(owner){
+    const tv=tvUrl(linkCode,true,profileBoard.tvToken).href, label='Entrar como '+esc(owner.name);
+    const card='<button type="button" class="profile-pick owner-choice" data-op="choose-profile" data-slot="'+esc(owner.id)+'" aria-label="'+label+'" aria-pressed="'+(owner.id===selectedSlot)+'">'+profileFace(linkCode,owner.id,owner.portrait,owner.name)+'<strong>'+label+'</strong><span class="description">Jogar pelo seu celular</span></button>';
+    const tvCard='<a class="hero-link" href="'+esc(tv)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir TV"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="8" width="38" height="26" rx="4"/><path d="M24 34v6m-10 0h20"/><path d="m20 16 10 6-10 6z"/></svg><strong>Abrir TV</strong><span class="description">Mostrar a sala sem ocupar vaga</span></a>';
+    const others=profileBoard.profiles.filter(q=>q.id!==owner.id).map(q=>'<div class="organizer-portrait">'+profileFace(linkCode,q.id,q.portrait,q.name)+'<strong>'+esc(q.name)+'</strong></div>').join('');
+    return part('ENTRADA DA ORGANIZAÇÃO','<h2>Como você quer entrar?</h2><div class="organizer-options">'+card+tvCard+'</div>'+form+'<h3>Elenco da partida</h3><p>Os convidados escolhem a própria figurinha pelo link deles ou pelo QR Code da TV.</p><div class="organizer-cast">'+others+'</div>','organizer-entry');
+  }
   const list=profileBoard.profiles.map(q=>'<button type="button" class="profile-pick" data-op="choose-profile" data-slot="'+esc(q.id)+'" aria-pressed="'+(q.id===selectedSlot)+'" '+(q.reserved?'disabled':'')+'>'+profileFace(linkCode,q.id,q.portrait,q.name)+'<strong>'+esc(q.name)+'</strong><small>'+(q.reserved?'Organização':q.occupied?'Já entrou • voltar':'Escolher perfil')+'</small></button>').join('');
-  const q=profileBoard.profiles.find(q=>q.id===selectedSlot&&!q.reserved);
-  const form=q?'<form class="profile-claim-form" id="claim"><h3>'+esc(q.name)+'</h3><label for="profile-pin">'+(q.occupied?'Seu PIN de dois dígitos':'Crie seu PIN de dois dígitos')+'</label><input id="profile-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="2" minlength="2" pattern="[0-9]{2}" required><input type="hidden" name="slot" value="'+esc(q.id)+'"><button>Entrar como '+esc(q.name)+'</button></form>':'';
-  const tv=profileBoard.tvToken?tvUrl(linkCode,true,profileBoard.tvToken).href:'';
-  const tools=tv?'<aside class="profile-tools"><div><h3>Organização da partida</h3><p>Pode abrir a TV antes de entrar no seu perfil.</p></div><div class="row"><a class="hero-link" href="'+esc(tv)+'" target="_blank" rel="noopener noreferrer">Abrir TV</a>'+btn('Copiar convite dos jogadores','copy-profile-guest')+'</div></aside>':'';
-  return part(tv?'ENTRADA DA ORGANIZAÇÃO':'CONVITE DOS JOGADORES','<h2>Escolha seu perfil</h2><p>Toque na sua figurinha e crie seu PIN de dois dígitos no primeiro acesso. Seu perfil fica vinculado a este navegador.</p>'+tools+'<div class="profile-list">'+list+'</div>'+form+'<div class="row profile-refresh">'+btn('Atualizar perfis','retry-profiles')+'</div>','profile-entrance');
+  return part('CONVITE DOS JOGADORES','<h2>Escolha seu perfil</h2><p>Toque na sua figurinha e crie seu PIN de dois dígitos no primeiro acesso. Seu perfil fica vinculado a este navegador.</p><div class="profile-list">'+list+'</div>'+form+'<div class="row profile-refresh">'+btn('Atualizar perfis','retry-profiles')+'</div>','profile-entrance');
 }
 function sundayLink(code,organizer){
   const u=new URL(location.pathname,location.origin);
@@ -2217,6 +2236,10 @@ function autoTVEvent(s){
 if(!demoFrame){try{sess=JSON.parse(localStorage.getItem('az-session-v1'))}catch{}}
 if(fragment.has('tv')&&linkCode){sess={code:linkCode,token:fragment.get('tv'),tv:true}}
 if(sess&&linkCode&&sess.code!==linkCode.toUpperCase())sess=null;
+let savedOrganizerSession=null;
+if(profileOrganizer&&sess?.profileRoom&&!sess.tv){
+  savedOrganizerSession=sess;sess=null;
+}
 const tell=m=>{clearTimeout(noticeTimer);notice.textContent=m;noticeTimer=setTimeout(()=>notice.textContent='',6500)};
 const storeSession=()=>{try{if(!sess?.tv)localStorage.setItem('az-session-v1',JSON.stringify(sess))}catch{}};
 const btn=(label,op,cls='alt',disabled=false)=>'<button class="'+cls+'" data-op="'+op+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
@@ -2510,7 +2533,7 @@ function render(force=false){
     if(profileInvite&&!sess){root.innerHTML=profileEntry();return;}
     if(params.get('preparar')==='perfis'&&!demoFrame){root.innerHTML=profilePlanner();return;}
     root.innerHTML='<div class="hero hero-cut"><div><small class="hero-meta">DEDUÇÃO SOCIAL / 4 A 12 JOGADORES</small><h1>Arquivo<br><b>Zero</b></h1><p class="hero-description">Descubra quem joga contra vocês. Ou minta melhor.</p><div class="hero-links"><a class="hero-link" href="#entry">'+(linkCode?'Entrar':'Criar partida')+'</a>'+btn('Assistir às cenas','tutorial-shots')+'</div></div>'+heroGraphic+'</div><div class="home-ways"><div><strong>Entre pelo convite</strong><small>Sem conta, sem código pra digitar.</small></div><div><strong>Guarde seu segredo</strong><small>Seu papel só aparece no seu celular.</small></div><div><strong>Veja o desfecho na TV</strong><small>O suspense é pra todo mundo.</small></div></div><div class="grid" id="entry">'+
-    (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link que a organização te mandou. Depois é só digitar seu apelido.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+' <a class="chip" href="?tutorial=partida">Ver uma rodada inteira</a>')+rules;
+    (linkCode?part('CONVITE RECEBIDO','<h3>Entrar na partida</h3><form id="join"><label for="guest-name">Seu apelido</label><input id="guest-name" name="name" maxlength="24" required placeholder="Ex.: Agente X"><input type="hidden" name="code" value="'+esc(linkCode)+'"><button>Entrar na partida</button></form>'):part('ORGANIZAÇÃO','<h3>Criar partida</h3><form id="create"><label for="host-name">Seu apelido</label><input id="host-name" name="name" maxlength="24" required placeholder="Ex.: Ana"><label for="total">Quantas pessoas vão jogar? (incluindo você)</label><input id="total" type="number" name="expected" min="4" max="12" value="9" required><button>Criar minha partida</button></form>')+part('JOGADORES','<h3>Recebeu um convite?</h3><p>Abra o link da sua sala. Se ela já tem figurinhas, é lá que você escolhe o perfil. Não crie outra partida aqui.</p>'))+'</div>'+part('ANTES DE JOGAR',btn('Ver tutorial','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+' <a class="chip" href="?tutorial=partida">Ver uma rodada inteira</a>')+rules;
     return;
   }
   let s=state,p=s.me, phase=s.phase;root.className=s.tv?'tv':'game';
@@ -2680,12 +2703,18 @@ root.addEventListener('click',async e=>{
    }
    return;
  }
- if(op==='choose-profile'){selectedSlot=b.dataset.slot;render(true);const pin=document.querySelector('#profile-pin');pin?.scrollIntoView({block:'nearest'});pin?.focus({preventScroll:true});return;}
- if(op==='retry-profiles'){await refreshProfiles();return;}
- if(op==='copy-profile-guest'){
-   if(profileBoard?.tvToken)await copyInvite(guestUrl(linkCode,true).href,'Convite dos jogadores copiado.');
-   return;
+ if(op==='choose-profile'){
+   if(profileBoard?.ownerSlot&&b.dataset.slot!==profileBoard.ownerSlot)return;
+   if(savedOrganizerSession?.tvToken&&savedOrganizerSession.tvToken===profileBoard?.tvToken){
+     sess=savedOrganizerSession;savedOrganizerSession=null;
+     await poll();
+     if(state?.me?.owner)history.replaceState(null,'',location.pathname);
+     return;
+   }
+   selectedSlot=b.dataset.slot;render(true);
+   const pin=document.querySelector('#profile-pin');pin?.scrollIntoView({block:'nearest'});pin?.focus({preventScroll:true});return;
  }
+ if(op==='retry-profiles'){await refreshProfiles();return;}
  if(op==='reset-profile'){const target=document.querySelector('#reset-profile-target')?.value;if(target&&confirm('Liberar este perfil para a pessoa certa entrar?'))await cmd('reset_profile',{target});return;}
  if(op==='tutorial'){openTutorial('guide',true);return;}
  if(op==='tutorial-shots'){openTutorial('opening',true);return;}
@@ -2833,8 +2862,9 @@ if(demoFrame){
 }else{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(profileInvite&&!sess&&!busy)void refreshProfiles();else void poll()}});
   render(true);if(profileInvite&&!sess)refreshProfiles();
-  if(profileInvite)window.addEventListener('hashchange',()=>{
-    if(!sess&&(new URLSearchParams(location.hash.slice(1)).get('organizar')||'')!==profileOrganizer)location.reload();
+  if(linkCode)window.addEventListener('hashchange',()=>{
+    const to=new URLSearchParams(location.hash.slice(1));
+    if((to.get('tv')||'')!==(fragment.get('tv')||'')||(profileInvite&&(to.get('organizar')||'')!==profileOrganizer))location.reload();
   });
   poll();setInterval(()=>{if(!document.hidden)poll()},1800);
   if(params.has('tutorial'))openTutorial(({abertura:'opening',disparos:'shots',expulsao:'expulsion',vitoria:'victory',cenas:'opening',celular:'phone'})[params.get('tutorial')]||'guide');
