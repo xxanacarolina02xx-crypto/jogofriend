@@ -446,6 +446,26 @@ button.notebook-toggle{background:#e4c58d;border-color:#e4c58d;color:#1f1710;bor
 }
 @media(max-width:370px){.header-edition small,header .status{font-size:.57rem}.profile-entrance .profile-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.profile-entrance .profile-pick small{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.hero-graphic .case-art{animation:none}.hero-link{transition:none}.hero-link:hover{transform:none}}
+.tv-lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.33fr);gap:clamp(16px,3vw,37px);align-items:center;margin:0 0 17px}
+.tv-lobby-copy>small:first-child{color:var(--brass)}
+.tv-lobby h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.65rem);letter-spacing:-.059em;margin:8px 0 7px}
+.tv-seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr));gap:8px;padding:0;margin:15px 0 0;list-style:none}
+.tv-seat{display:grid;justify-items:center;align-content:center;gap:5px;padding:7px;min-width:0;min-height:clamp(93px,11vw,122px);margin:0!important;background:#1d2e2a;border:1px solid #607b6a;border-radius:11px;text-align:center;box-shadow:inset 0 0 0 2px #080d1133;color:#f1edd8}
+.tv-seat strong{font-size:clamp(.75rem,1.12vw,1rem);line-height:1.16;overflow-wrap:anywhere}
+.tv-seat .profile-face{width:auto;height:clamp(52px,6.4vw,83px);aspect-ratio:63/100;object-fit:cover;border:1px solid #6a876f;background:#172521;border-radius:5px;place-items:center}
+.tv-seat span.profile-face{font-size:1.2rem;font-weight:850}
+.tv-seat.empty{border-style:dashed;border-color:#576759;background:#17231f;color:#b5c7be;box-shadow:none}
+.seat-slot{height:clamp(52px,6.4vw,83px);display:grid;place-items:center;color:var(--brass)}
+.seat-slot svg{width:25px;height:25px;opacity:.65}
+.tv-seat.empty strong{font-weight:500;font-size:.73rem}
+.tv-seat.new{animation:az-seat-in .65s cubic-bezier(.15,.85,.3,1) both}
+.tv-invite{padding:16px;border-radius:14px;border:1px solid #81936e;background:linear-gradient(145deg,#24382e,#16231f);text-align:center}
+.tv-invite h3{margin:0 0 9px;color:#f6e0b6;font-size:clamp(.96rem,1.6vw,1.35rem)}
+.tv-invite p{margin:6px auto 0;color:#d4e0d2;font-size:.87rem;line-height:1.4;max-width:28ch}
+.tv-invite canvas{width:min(100%,222px);height:auto;display:block;border-radius:5px;margin:auto;image-rendering:pixelated}
+@keyframes az-seat-in{from{opacity:.42;transform:translateY(8px) scale(.96);border-color:#f2d89d;box-shadow:inset 0 0 19px #eed4a03d}to{opacity:1;transform:none}}
+@media(max-width:720px){.tv-lobby{grid-template-columns:1fr}.tv-invite{width:100%}.tv-invite canvas{width:min(52vw,160px)}}
+@media(prefers-reduced-motion:reduce){.tv-seat.new{animation:none!important}}
 </style></head><body><div class="shell">
 <header><span class="header-edition"><span class="brand-seal" aria-hidden="true">Ø</span><span><span class="brand">ARQUIVO ZERO</span><small>JOGO DE DEDUÇÃO</small></span></span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
 <div id="sense-controls" class="sense-control" hidden><small>Áudio das cenas na TV</small><button id="tv-sound" type="button" class="alt" aria-pressed="false">Ativar som</button><button id="haptics-control" type="button" class="alt" aria-pressed="false" hidden>Ativar vibração</button></div>
@@ -2245,6 +2265,26 @@ function confirmPlayer(op){
   void receipt.offsetWidth;receipt.classList.add('in-flight');
   receiptTimer=setTimeout(clearPlayerReceipt,2700);
 }
+function guestUrl(code,profileRoom){
+  const u=new URL(location.pathname,location.origin);u.searchParams.set('convite',code);
+  if(profileRoom)u.searchParams.set('perfis','1');
+  return u;
+}
+let lobbyCode='', lobbySeats=new Set();
+const seatSlot='<span class="seat-slot"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></span>';
+function tvLobby(s){
+  const initial=s.code!==lobbyCode;
+  if(initial){lobbyCode=s.code;lobbySeats=new Set();}
+  const present=s.players.slice(0,s.expected);
+  const cards=present.map(p=>{
+    const grow=!initial&&!lobbySeats.has(p.id);
+    const face=profileFace(s.code,p.portrait,!!(s.profileRoom&&p.portrait),p.name);
+    return '<li class="tv-seat'+(grow?' new':'')+'">'+face+'<strong>'+esc(p.name)+'</strong></li>';
+  });
+  lobbySeats=new Set(present.map(p=>p.id));
+  while(cards.length<s.expected)cards.push('<li class="tv-seat empty">'+seatSlot+'<strong>Aguardando</strong></li>');
+  return '<section class="card tv-lobby"><div class="tv-lobby-copy"><small>ARQUIVO ZERO • SALA DE ESPERA</small><h2>O elenco está chegando.</h2><p>Assim que todo mundo entrar, a partida começa sozinha.</p><ul class="tv-seats" aria-label="Lugares na partida">'+cards.join('')+'</ul></div><div class="tv-invite"><h3>Entre pelo QR Code</h3><canvas id="tv-invite-qr" aria-label="QR Code do convite dos jogadores"></canvas><p>Aponte a câmera do celular. Não precisa digitar código.</p></div></section>';
+}
 function updateCounters(){
   if(!state)return;
   const c=state.counts;
@@ -2334,7 +2374,8 @@ function render(force=false){
     const guide=(s.tvPowers||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
     const watch=part('ANTES DE JOGAR','<h3>Direto na tela grande</h3><p>Veja a tela real de um jogador, em menos de um minuto.</p><div class="row">'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+'</div>');
     const replay=s.tvReveal||tvVictory(s)?part('ÚLTIMO RESULTADO','<div class="row">'+(s.tvReveal?btn('Rever animação','replay'):'')+(tvVictory(s)?btn('Rever vitória','replay-win'):'')+'</div>'):'';
-    root.innerHTML=publicBox+'<div class="tv-layout"><div class="tv-public-panel">'+replay+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>A lista não revela quem recebeu cada poder.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>Quem recebeu cada item continua em segredo.</p><div class="tv-guide">'+items+'</div>')+'</div><div>'+watch+part('PARTICIPANTES',roster)+'</div></div>';
+    root.innerHTML=(phase==='lobby'?tvLobby(s):publicBox)+'<div class="tv-layout"><div class="tv-public-panel">'+replay+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>A lista não revela quem recebeu cada poder.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>Quem recebeu cada item continua em segredo.</p><div class="tv-guide">'+items+'</div>')+'</div><div>'+watch+(phase==='lobby'?'':part('PARTICIPANTES',roster))+'</div></div>';
+    if(phase==='lobby')drawInviteQR(root.querySelector('#tv-invite-qr'),guestUrl(s.code,s.profileRoom).href);
   }
   else {
     root.innerHTML=publicBox+'<div class="grid game-grid"><div>'+personal+host+'</div><div>'+part('PARTICIPANTES • '+s.players.length,roster)+rules+btn('Sair deste aparelho','leave','warn')+'</div></div>';
@@ -2443,8 +2484,7 @@ root.addEventListener('click',async e=>{
  if(op==='replay-win'){showTVEvent(tvVictory(state),true);return;}
  if(op==='replay'){showTVEvent(state?.tvReveal,true);return;}
  if(op==='copy'||op==='copytv'||op==='qr'){
-   const u=new URL(location.pathname,location.origin);u.searchParams.set('convite',sess.code);
-   if(state?.profileRoom)u.searchParams.set('perfis','1');
+   const u=guestUrl(sess.code,state?.profileRoom);
    if(op==='qr'){showQR(u.href);return}
    if(op==='copytv'){if(!sess.tvToken){tell('Link da TV indisponível neste navegador.');return}u.hash='tv='+sess.tvToken}
    try{await navigator.clipboard.writeText(u.href);tell(op==='copytv'?'Link da TV copiado.':'Convite copiado.')}catch{prompt('Copie este link:',u.href)}
@@ -2471,12 +2511,17 @@ function showQR(value){
     dialog.innerHTML='<h2>Convite da partida</h2><p>É só apontar a câmera. Não precisa digitar código.</p><canvas style="width:min(65vw,300px);height:auto;display:block;margin:12px auto" aria-label="QR code do convite"></canvas><form method="dialog"><button>Fechar</button></form>';
     document.body.append(dialog);
   }
-  const qr=new QRCodeInvite(-1,0);qr.addData(value);qr.make();
-  const canvas=dialog.querySelector('canvas'), n=qr.getModuleCount(), cell=8;
-  canvas.width=canvas.height=(n+8)*cell;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#101014';
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*cell,(y+4)*cell,cell,cell);
+  drawInviteQR(dialog.querySelector('canvas'),value);
   dialog.showModal();
+}
+function drawInviteQR(canvas,value){
+  if(!canvas)return;
+  const qr=new QRCodeInvite(-1,0);qr.addData(value);qr.make();
+  const n=qr.getModuleCount(),cell=7;
+  canvas.width=canvas.height=(n+8)*cell;
+  const ctx=canvas.getContext('2d');if(!ctx)return;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#101014';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*cell,(y+4)*cell,cell,cell);
 }
 let demoTimers=[];
 function runDemo(clip){
