@@ -1881,7 +1881,7 @@ const tutorial=document.querySelector('#tv-tutorial');
 const tutorialFrame=tutorial.querySelector('#tutorial-frame');
 const tutorialGuides=[
   {id:'role',label:'Papel',title:'Seu papel é segredo.',line:'Entre pelo link ou QR. O seu dossiê aparece só no seu celular.',ms:4400},
-  {id:'power',label:'Poder',title:'Poder e item não são a mesma coisa.',line:'Escolha um alvo em Sua habilidade. Prepare o item separado, no Inventário.',ms:7600},
+  {id:'power',label:'Poder',title:'O guarda-costas muda a cada rodada.',line:'Da rodada 2 em diante, só um jogador recebe esse poder. Se for você, escolha quem proteger em Sua habilidade. Itens só vêm depois de uma expulsão no voto.',ms:7600},
   {id:'notes',label:'Notas',title:'Anote o que descobrir.',line:'Abra Anotações no canto da tela. O bloco é só seu; organize como quiser por rodada.',ms:6500},
   {id:'cover',label:'Blefe',title:'Vai contar a verdade?',line:'Infiltrados recebem duas pistas marcadas só pra eles: uma verdadeira e uma falsa. Contar é opcional.',ms:4200},
   {id:'shots',label:'Disparos',title:'O disparo começa sempre igual.',line:'O disparo da equipe começa na 2ª rodada. Veja três finais possíveis na TV, antes da conversa.',ms:13200,tv:true},
@@ -2259,7 +2259,7 @@ function phaseRail(phase){
   const current={lobby:0,identity:1,actions:1,reveal:2,discussion:3,consent:4,vote:4,result:5,finished:5}[phase];
   return '<ol class="phase-rail" aria-label="Etapa atual">'+['Sala',phase==='actions'?'Ações':'Dossiê','Revelação','Conversa','Votação','Resultado'].map((label,i)=>'<li'+(i===current?' aria-current="step"':'')+'>'+(i===current?'<i aria-hidden="true"></i>':'')+label+'</li>').join('')+'</ol>';
 }
-const rules='<details class="card"><summary>Como jogar</summary><ol><li>A organização cria a sala e também joga. De 4 a 12 pessoas entram pelo convite, só com um apelido; com 9, são 6 agentes e 3 infiltrados.</li><li>Rodada 1: cada um vê só o próprio papel. Infiltrados conhecem seus aliados. Ninguém sai.</li><li>Da 2ª rodada em diante: relatórios privados e disparo normal dos infiltrados. Cada infiltrado recebe também uma pista verdadeira e uma falsa. Ele decide se quer contar alguma. Não mostrem a tela.</li><li>Não há voto para expulsar nas três primeiras rodadas. Itens, incluindo bala extra, só a partir da 4ª.</li><li>Conversem à vontade. Quando a maioria das pessoas ativas tocar em Pronto, o jogo avança sozinho. Com 9, são 5.</li><li>Da 2ª rodada em diante, cada infiltrado pode indicar um alvo em segredo ou, se recebeu um poder, usar esse poder. Só o alvo mais escolhido recebe o disparo da equipe. Uma bala extra do inventário é separada. Empate cancela o ataque. Colete, fumaça e guarda-costas podem mudar o resultado. O nome de quem saiu no ataque aparece antes da conversa. Itens são separados do poder. Uma bala extra pode atingir outro alvo; não há votação de eliminação quando alguém já saiu no ataque. A votação secreta fecha quando todos os ativos votarem, inclusive com voto nulo. Empate não tira ninguém.</li><li>Agentes vencem ao eliminar todos os infiltrados. Infiltrados vencem ao igualar ou ultrapassar os agentes. A vitória espera a conversa. Na TV opcional, os papéis só aparecem no fim.</li></ol></details>';
+const rules='<details class="card"><summary>Como jogar</summary><ol><li>A organização cria a sala e também joga. De 4 a 12 pessoas entram pelo convite, só com um apelido; com 9, são 6 agentes e 3 infiltrados.</li><li>Rodada 1: cada um vê só o próprio papel. Infiltrados conhecem seus aliados. Ninguém sai.</li><li>Da 2ª rodada em diante: relatórios privados e disparo normal dos infiltrados. Cada infiltrado recebe também uma pista verdadeira e uma falsa. Ele decide se quer contar alguma. Não mostrem a tela.</li><li>Não há voto para expulsar nas três primeiras rodadas. Não há itens iniciais. Após uma expulsão por voto, um jogador ativo da equipe oposta recebe um item em segredo na rodada seguinte. Empate, votos nulos e disparos não dão item. A partir da 2ª rodada, apenas uma pessoa é sorteada como guarda-costas, sem repetir quem teve a habilidade na rodada anterior.</li><li>Conversem à vontade. Quando a maioria das pessoas ativas tocar em Pronto, o jogo avança sozinho. Com 9, são 5.</li><li>Da 2ª rodada em diante, cada infiltrado pode indicar um alvo em segredo ou, se recebeu um poder, usar esse poder. Só o alvo mais escolhido recebe o disparo da equipe. Uma bala extra do inventário é separada. Empate cancela o ataque. Colete, fumaça e guarda-costas podem mudar o resultado. O nome de quem saiu no ataque aparece antes da conversa. Itens são separados do poder. Uma bala extra pode atingir outro alvo; não há votação de eliminação quando alguém já saiu no ataque. A votação secreta fecha quando todos os ativos votarem, inclusive com voto nulo. Empate não tira ninguém.</li><li>Agentes vencem ao eliminar todos os infiltrados. Infiltrados vencem ao igualar ou ultrapassar os agentes. A vitória espera a conversa. Na TV opcional, os papéis só aparecem no fim.</li></ol></details>';
 const mobileHaptics=document.querySelector('#haptics-control'), settings=document.querySelector('#sense-controls');
 const tvSound=document.querySelector('#tv-sound'), tutorialSound=document.querySelector('#tutorial-sound'), reelSound=document.querySelector('#reel-sound');
 const audioType=window.AudioContext||window.webkitAudioContext;
@@ -2333,14 +2333,14 @@ function syncSense(){
 
 const reel=document.querySelector('#reel'), reelPhone=document.querySelector('#reel-phone'),reelTV=document.querySelector('#reel-tv');
 const reelChapters=[
- {id:'actions',label:'Ações',round:4,phase:'actions',title:'Cada pessoa faz a sua jogada.',line:'Nina consegue preparar o colete pra Luna. Theo escolhe um alvo; só os outros infiltrados veem em quem ele mirou.',proof:'Compare os dois celulares. Na TV só aparece o número de ações enviadas.'},
- {id:'shield',label:'Revelação',round:4,phase:'reveal',title:'O disparo veio. O colete segurou.',line:'Antes de alguém falar, a TV mostra Luna sendo protegida. Do lado dos celulares, o jogo aguarda a revelação.',proof:'A TV mostra o resultado, mas não diz quem entregou o colete.'},
+ {id:'actions',label:'Ações',round:4,phase:'actions',title:'Cada pessoa faz a sua jogada.',line:'Nina foi sorteada como guarda-costas. Theo escolhe um alvo; só os outros infiltrados veem em quem ele mirou. Como ninguém foi expulso no voto ainda, ninguém tem item.',proof:'Compare os dois celulares. Na TV só aparece o número de ações enviadas.'},
+ {id:'shield',label:'Revelação',round:4,phase:'reveal',title:'Sem acordo, sem disparo.',line:'Os infiltrados escolheram três alvos diferentes. Antes da conversa, a TV mostra que ninguém saiu.',proof:'O guarda-costas não precisou entrar em ação. A TV não mostra quem tinha o poder nem os alvos escolhidos.'},
  {id:'talk',label:'Discussão',round:4,phase:'discussion',title:'Agora é hora de juntar as versões.',line:'Ninguém saiu. Cada pessoa pode contar o que viu, blefar ou guardar a informação. Toque em Pronto quando acabar.',proof:'Pode abrir Anotações no celular e escrever uma suspeita só pra você.'},
  {id:'consent',label:'Abrir voto?',round:4,phase:'consent',title:'O grupo decide se quer votar.',line:'A maioria escolhe se abre a votação. Nesse ensaio, decidiram abrir.',proof:'Essa etapa só pode acontecer a partir da rodada 4 e não abre se alguém já saiu pelo disparo naquela rodada.'},
  {id:'vote',label:'Votação',round:4,phase:'vote',title:'O último voto encerra a apuração.',line:'Já chegaram oito votos. No celular, escolha um nome ou Voto nulo. Na TV aparece quantos votaram, não em quem.',proof:'O roteiro já tem uma maioria; seu clique demonstra o voto secreto.'},
  {id:'expel',label:'Expulsão',round:4,phase:'result',title:'Davi saiu. O papel dele não aparece.',line:'O carimbo da TV mostra quem saiu na votação. A sala não anuncia nem a equipe dele nem quem vai receber um item.',proof:'Espere a próxima rodada para procurar uma consequência. Ainda não dá pra afirmar qual lado perdeu alguém.'},
- {id:'supply',label:'Item secreto',round:5,phase:'actions',title:'Na rodada seguinte, Theo recebe bala extra.',line:'Troque para o celular do Theo e confira o Inventário. No celular da Nina e na TV, não existe aviso de que Theo ganhou algo.',proof:'O lado oposto ao expulsado pode ganhar um item, mas a rodada também pode sortear suprimentos normalmente. O aviso privado não diz de onde o item veio.'},
- {id:'double',label:'Dois disparos',round:5,phase:'reveal',title:'Agora as peças começam a encaixar.',line:'A TV mostra dois disparos. Luna e Caio saem, um de cada vez. Só depois o grupo volta a conversar.',proof:'Dois disparos sugerem uma bala extra. Pra ligar isso ao Davi, ainda precisa descobrir de onde veio o item e quem usou. Qualquer equipe pode usar, e o item pode ter vindo de um sorteio normal ou estar guardado.'},
+ {id:'supply',label:'Item secreto',round:5,phase:'actions',title:'Na rodada seguinte, Theo recebe bala extra.',line:'Troque para o celular do Theo e confira o Inventário. No celular da Nina e na TV, não existe aviso de que Theo ganhou algo.',proof:'Uma pessoa do lado oposto ao de quem saiu no voto recebe um item na rodada seguinte. Nina já não é a guarda-costas: o poder foi sorteado de novo.'},
+ {id:'double',label:'Dois disparos',round:5,phase:'reveal',title:'Agora as peças começam a encaixar.',line:'A TV mostra dois disparos. Luna e Caio saem, um de cada vez. Só depois o grupo volta a conversar.',proof:'Dois disparos sugerem uma bala extra. Qualquer equipe pode usá-la. Aqui foi a primeira expulsão no voto; mais tarde, uma bala também pode ter ficado guardada de uma votação anterior.'},
  {id:'lastTalk',label:'Última conversa',round:5,phase:'discussion',title:'Ainda tem conversa antes da vitória.',line:'Não há nova votação nesta rodada, porque houve eliminações. O grupo pode discutir os dois disparos antes de marcar Pronto.',proof:'O que mudou? Antes, teve uma expulsão sem papel revelado. Agora, o padrão dos disparos dá uma pista para investigar.'},
  {id:'infilWin',label:'Infiltrados vencem',round:5,phase:'finished',title:'Os infiltrados empataram em número.',line:'Depois da conversa, a TV anuncia a vitória. Nos créditos você confirma que Davi era agente e vê os papéis de todos.',proof:'Neste roteiro, a bala veio da expulsão. Numa partida real, os papéis no final confirmam a equipe do Davi, mas não revelam de onde veio cada item.'},
  {id:'agentWin',label:'Agentes vencem',round:6,phase:'finished',title:'Outro final: os agentes eliminam o último infiltrado.',line:'É um desfecho alternativo. Veja a TV mostrar a expulsão do Theo primeiro. Os créditos com os papéis aparecem depois.',proof:'A equipe dos agentes vence quando não sobra nenhum infiltrado.'},
@@ -2399,28 +2399,28 @@ function reelState(c,side){
   const me={...actor,role:infiltrator?'Infiltrado':'Agente',allies:infiltrator?['Maya','Léo']:[],
     info:c.phase==='reveal'||c.phase==='finished'?null:c.round===4?'Theo e Maya estão na mesma equipe.':'Compare o resultado dos disparos com o que aconteceu na votação anterior.',
     report:{title},
-    power:infiltrator?'':'Guarda-costas',
+    power:!infiltrator&&c.round===4?'Guarda-costas':'',
     powerText:'Escolha outra pessoa para proteger do disparo desta rodada.',
     canShoot:infiltrator,
     consent:null,ready:false,vote:'',
     coverClues:infiltrator?{truth:'Maya e Léo estão na mesma equipe.',lie:'Luna e Jade estão em equipes diferentes.'}:null,
-    inventory:c.id==='supply'&&infiltrator?[{id:'ammo-demo',name:'Bala extra',text:'Escolha um alvo diferente ou mantenha o mesmo. O disparo do item é separado.',self:false}]:
-       c.round===4&&!infiltrator&&c.id==='actions'?[{id:'vest-demo',name:'Colete',text:'Use em você ou em outra pessoa.',self:true}]:[],
+    inventory:c.id==='supply'&&infiltrator?[{id:'ammo-demo',name:'Bala extra',text:'Escolha um alvo diferente ou mantenha o mesmo. O disparo do item é separado.',self:false}]:[],
     inbox:c.id==='supply'&&infiltrator?['Suprimento recebido: Bala extra.']:[]};
   const count=players.filter(p=>p.alive).length;
-  const publicText=({actions:'Cada jogador escolhe em segredo.',shield:'Aguarde a cena terminar. A conversa abre logo depois.',talk:'O colete segurou o disparo. Ninguém saiu.',consent:'A maioria já encerrou a conversa.',vote:'A maioria abriu a votação secreta.',expel:'Davi saiu por votação. O cargo segue em sigilo.',supply:'Ações secretas da nova rodada.',double:'Aguarde a cena terminar. A conversa abre logo depois.',lastTalk:'Luna e Caio saíram. Não haverá votação de eliminação nesta rodada.',infilWin:'Terminou a conversa. Os infiltrados venceram.',agentWin:'Desfecho alternativo. A última votação decidiu o jogo.'})[c.id];
+  const publicText=({actions:'Cada jogador escolhe em segredo.',shield:'Aguarde a cena terminar. A conversa abre logo depois.',talk:'O grupo de ataque se dividiu. Ninguém saiu.',consent:'A maioria já encerrou a conversa.',vote:'A maioria abriu a votação secreta.',expel:'Davi saiu por votação. O cargo segue em sigilo.',supply:'Ações secretas da nova rodada.',double:'Aguarde a cena terminar. A conversa abre logo depois.',lastTalk:'Luna e Caio saíram. Não haverá votação de eliminação nesta rodada.',infilWin:'Terminou a conversa. Os infiltrados venceram.',agentWin:'Desfecho alternativo. A última votação decidiu o jogo.'})[c.id];
   return {tv,expected:9,code:'ENSAIO',profileRoom:false,round:c.round,phase:c.phase,players,me:tv?null:me,
     publicText,winner:c.id==='infilWin'?'Infiltrados':c.id==='agentWin'?'Agentes':'',
-    teamShots:!tv&&infiltrator&&c.phase==='actions'?[{id:'p1',name:'Theo',target:''},{id:'p4',name:'Maya',target:'Luna'},{id:'p7',name:'Léo',target:'Luna'}]:null,
+    teamShots:!tv&&infiltrator&&c.phase==='actions'?[{id:'p1',name:'Theo',target:''},{id:'p4',name:'Maya',target:'Luna'},{id:'p7',name:'Léo',target:c.id==='actions'?'Caio':'Luna'}]:null,
     counts:{actions:5,ready:3,need:Math.floor(count/2)+1,consents:2,eligible:count,votes:c.id==='vote'?8:0,ballotTotal:count}};
 }
 function runReel(c,side){
   document.body.classList.add('reel-child');signal.textContent='ENSAIO • FICTÍCIO';
   state=reelState(c,side);render(true);
   if(side==='tv'){
-    if(c.id==='shield'||c.id==='double'){
+    if(c.id==='shield')showTVEvent({id:c.id,kind:'stalemate',round:c.round,name:'Ninguém saiu',caption:'O grupo de ataque se dividiu. Nenhum disparo da equipe foi resolvido.'},true);
+    if(c.id==='double'){
       const hit=target=>({target,outcome:'hit',name:target,caption:target+' saiu. O papel segue em sigilo.'});
-      const scenes=c.id==='shield'?[{target:'Luna',outcome:'vest',name:'Luna',caption:'O colete segurou. Luna continua no jogo.'}]:[hit('Luna'),hit('Caio')];
+      const scenes=[hit('Luna'),hit('Caio')];
       showTVEvent({id:c.id,kind:'shot',round:c.round,scenes},true);
     }
     if(c.id==='infilWin')showTVEvent(tvVictory(state),true);
@@ -2587,7 +2587,7 @@ function render(force=false){
     const guide=(s.tvPowers||[]).map(p=>'<article class="tv-power"><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p></article>').join('');
     const watch=part('ANTES DE JOGAR','<h3>Direto na tela grande</h3><p>Veja a tela real de um jogador, em menos de um minuto.</p><div class="row">'+btn('Tutorial rápido','tutorial','')+btn('Ver cenas da TV','tutorial-shots')+'<a class="chip" href="?tutorial=partida" target="_blank" rel="noopener">Ver uma rodada inteira</a></div>');
     const replay=s.tvReveal||tvVictory(s)?part('ÚLTIMO RESULTADO','<div class="row">'+(s.tvReveal?btn('Rever animação','replay'):'')+(tvVictory(s)?btn('Rever vitória','replay-win'):'')+'</div>'):'';
-    root.innerHTML=(phase==='lobby'?tvLobby(s):publicBox)+'<div class="tv-layout"><div class="tv-public-panel">'+replay+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>A lista não revela quem recebeu cada poder.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>Quem recebeu cada item continua em segredo.</p><div class="tv-guide">'+items+'</div>')+'</div><div>'+watch+(phase==='lobby'?'':part('PARTICIPANTES',roster))+'</div></div>';
+    root.innerHTML=(phase==='lobby'?tvLobby(s):publicBox)+'<div class="tv-layout"><div class="tv-public-panel">'+replay+part('GUIA PÚBLICO','<h2>Poderes possíveis</h2><p>A lista não revela quem recebeu cada poder.</p><div class="tv-guide">'+guide+'</div>')+part('INVENTÁRIO','<h2>Itens possíveis</h2><p>Só há item na rodada seguinte a uma expulsão por voto. Quem recebeu fica em segredo.</p><div class="tv-guide">'+items+'</div>')+'</div><div>'+watch+(phase==='lobby'?'':part('PARTICIPANTES',roster))+'</div></div>';
     if(phase==='lobby')drawInviteQR(root.querySelector('#tv-invite-qr'),guestUrl(s.code,s.profileRoom).href);
   }
   else {
@@ -2771,7 +2771,7 @@ function runDemo(clip){
   closeReveal();
   const later=(ms,fn)=>demoTimers.push(setTimeout(fn,ms));
   const players=['Nina','Theo','Luna','Davi','Maya','Caio','Iris','Léo','Jade'].map((name,i)=>({name,id:'p'+i,alive:true}));
-  const me={...players[0],role:'Agente',allies:[],power:'Guarda-costas',powerText:'Escolha outra pessoa para proteger do disparo desta rodada.',inventory:[{id:'vest-demo',name:'Colete',text:'Você pode usar em si ou entregar para outra pessoa.',self:true}]};
+  const me={...players[0],role:'Agente',allies:[],power:'Guarda-costas',powerText:'Escolha outra pessoa para proteger do disparo desta rodada.',inventory:[]};
   const base={me,players,expected:9,code:'DEMO',round:4,counts:{ready:3,need:5,votes:6,ballotTotal:9,actions:3}};
   const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
   const paint=(phase,extra={})=>{state={...base,phase,...extra};render(true);};
@@ -2783,16 +2783,12 @@ function runDemo(clip){
   };
   const select=(id,val)=>{const el=document.querySelector(id);if(el)el.value=val;};
   if(clip==='role'){
-    paint('identity',{round:1,me:{...me,inventory:null}});scrollTo(0,0);
+    paint('identity',{round:1,me:{...me,power:'',powerText:'',inventory:[]}});scrollTo(0,0);
     later(600,()=>spot('.agent'));
   }else if(clip==='power'){
-    paint('actions');scrollTo(0,0);spot('#action');
+    paint('actions',{round:2});scrollTo(0,0);spot('#action');
     later(850,()=>select('#action-target','p1'));
     later(1950,()=>document.querySelector('#action')?.requestSubmit());
-    later(3050,()=>spot('.inventory-unit'));
-    later(4100,()=>select('#supply-target-0','p0'));
-    later(5200,()=>document.querySelector('#supply-0')?.requestSubmit());
-    later(5480,()=>spot('.inventory-unit'));
   }else if(clip==='notes'){
     const clue={title:'Vínculo'};
     paint('discussion',{round:2,me:{...me,info:'Theo e Luna não são da mesma equipe.',report:clue,inventory:null}});scrollTo(0,0);
@@ -2813,7 +2809,7 @@ function runDemo(clip){
     spot('.infil + .infil');
   }else if(clip==='shots'){
     paint('reveal',{me:null,tv:true});scrollTo(0,0);
-    showTVEvent({id:'demo-shots',round:4,kind:'shot',scenes:[
+    showTVEvent({id:'demo-shots',round:5,kind:'shot',scenes:[
       {target:'Luna',outcome:'vest',name:'Luna',caption:'O colete segurou o disparo. Luna continua no jogo.'},
       {target:'Luna',outcome:'guard_vest',name:'Luna',caption:'Um guarda-costas entrou na frente. Ninguém saiu.'},
       {target:'Luna',outcome:'hit',name:'Luna',caption:'Luna foi eliminada. Hora de conversar.'}
