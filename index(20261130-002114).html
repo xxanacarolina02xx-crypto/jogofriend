@@ -527,7 +527,7 @@ body.reel-child .tv-reveal .reveal-name{font-size:clamp(1.6rem,7.9vw,4.2rem)!imp
  .reel-view[data-side=tv] iframe{height:340px}
 }
 </style></head><body><div class="shell">
-<header><span class="header-edition"><span class="brand-seal" aria-hidden="true">Ø</span><span><span class="brand">ARQUIVO ZERO</span><small>JOGO DE DEDUÇÃO</small></span></span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header>
+<header><span class="header-edition"><span class="brand-seal" aria-hidden="true">Ø</span><span><span class="brand">ARQUIVO ZERO</span><small>JOGO DE DEDUÇÃO</small></span></span><small id="signal" class="status">CENTRAL DE INVESTIGAÇÃO</small></header><div id="az-abrir-tv-bar" hidden style="display:block;margin:12px 0 18px" class="card"><button type="button" id="az-abrir-tv" style="min-width:150px">Abrir TV</button> <small>Não ocupa vaga de jogador.</small></div><dialog id="az-abrir-tv-dialog" style="max-width:min(450px,90vw);border:1px solid #af9364;border-radius:16px;background:#1d3027;color:#fff;padding:22px"><form id="az-abrir-tv-form"><h2>Abrir TV</h2><p>Insira o código de acesso da TV. A próxima tela abre direto no QR dos jogadores.</p><label for="az-abrir-tv-code">Código da TV</label><input id="az-abrir-tv-code" style="width:100%;margin:8px 0" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" required><p id="az-abrir-tv-message" aria-live="polite"></p><div class="row"><button id="az-abrir-tv-submit" type="submit">Abrir TV</button><button id="az-abrir-tv-cancel" type="button" class="alt">Voltar</button></div></form></dialog>
 <div id="sense-controls" class="sense-control" hidden><small>Áudio das cenas na TV</small><button id="tv-sound" type="button" class="alt" aria-pressed="false">Ativar som</button><button id="haptics-control" type="button" class="alt" aria-pressed="false" hidden>Ativar vibração</button></div>
 <aside id="tv-stage" class="tv-stage" hidden><div class="tv-stage-top"><span>TRANSMISSÃO DA SALA</span><span class="tv-phase-code"></span></div><strong class="tv-stage-title"></strong><div class="tv-stage-line"></div><div class="tv-meter" role="progressbar" aria-valuemin="0" hidden><div class="tv-meter-summary" aria-hidden="true"><span></span><output></output></div><div class="tv-pips" aria-hidden="true"></div></div></aside><main id="app"></main><div class="notices"><p class="notice" id="notice" role="status"></p></div>
 <footer><small>CONFIDENCIAL • NÃO MOSTRE SEU DOSSIÊ</small></footer></div>
@@ -2865,4 +2865,32 @@ if(demoFrame){
   poll();setInterval(()=>{if(!document.hidden)poll()},1800);
   if(params.has('tutorial'))openTutorial(({abertura:'opening',disparos:'shots',expulsao:'expulsion',vitoria:'victory',cenas:'opening',celular:'phone'})[params.get('tutorial')]||'guide');
 }
+</script>
+<script>
+(()=>{
+const bar=document.getElementById('az-abrir-tv-bar'),modal=document.getElementById('az-abrir-tv-dialog'),field=document.getElementById('az-abrir-tv-code'),msg=document.getElementById('az-abrir-tv-message'),submit=document.getElementById('az-abrir-tv-submit');
+const params=new URLSearchParams(location.search);
+const packed='AYRZ0FKGWeta7NA54kqsxdIZQjF85o6O40hQqX0tu9ThiaziGModOxYE4mc/py9aUJTMIrvlvmbFoMx41i1rnXcdvopS/6skD3UuQu54vnLrRUpsRsc1SjLTbZcdxQQ3tkRgWyEqXEoyX5ORgWTl1R3XEthxqUq262BtWpC64utrdFaCPZj9lLOa9dMNDuDaqPb2WyQ3MvxwHWLuEf6WVEmgU869BrnnqUYN7Vp7zwsKRJLZ9sy1p2mceANG8PD48ekPRCf4sU07gRvqwnE=',until=1796836073514,keyName='az-tv-pareado-dez26';
+const gate=()=>{if(params.has('convite')||params.has('tutorial')||params.has('demo-frame')||Date.now()>until){bar.style.display='none';return false}bar.hidden=false;return true};
+const valid=url=>{const u=new URL(url);return u.origin==='https://arquivo-zero-ana.xxanacarolina02xx.chatgpt.site'&&u.pathname==='/'&&u.searchParams.get('perfis')==='1'&&new URLSearchParams(u.hash.slice(1)).has('tv')};
+async function open(value){
+ const clean=value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(clean.length!==12)throw Error('code');
+ const raw=Uint8Array.from(atob(packed),x=>x.charCodeAt(0));
+ const seed=await crypto.subtle.importKey('raw',new TextEncoder().encode(clean),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:raw.slice(0,16),iterations:650000,hash:'SHA-256'},seed,{name:'AES-GCM',length:256},false,['decrypt']);
+ const url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28)));
+ if(!valid(url))throw Error('ticket');return url;
+}
+if(!gate())return;
+document.getElementById('az-abrir-tv').addEventListener('click',()=>{
+ try{const stored=localStorage.getItem(keyName);if(stored&&valid(stored)){location.assign(stored);return}}catch{}
+ msg.textContent='';field.value='';modal.showModal();field.focus();
+});
+document.getElementById('az-abrir-tv-cancel').addEventListener('click',()=>modal.close());
+document.getElementById('az-abrir-tv-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(submit.disabled)return;submit.disabled=true;msg.textContent='Abrindo a TV…';
+ try{const url=await open(field.value);try{localStorage.setItem(keyName,url)}catch{}location.assign(url)}
+ catch{msg.textContent='Código incorreto. Confira e tente de novo.';field.focus()}finally{submit.disabled=false}
+});
+})();
 </script></body></html>
