@@ -2182,7 +2182,7 @@ async function refreshProfiles(){
 function profileEntry(){
   if(!profileBoard)return part('CONVITE COM PERFIS','<h2>Escolha seu perfil</h2><p>'+esc(profileIssue||'Buscando os perfis da sala…')+'</p>'+(profileIssue?btn('Tentar de novo','retry-profiles'):''));
   const owner=profileBoard.tvToken?profileBoard.profiles.find(q=>q.id===profileBoard.ownerSlot):null;
-  const target=profileBoard.profiles.find(q=>q.id===selectedSlot&&!q.reserved&&(!owner||q.id===owner.id));
+  const target=profileBoard.profiles.find(q=>q.id===selectedSlot&&(!q.reserved||q.id===owner?.id)&&(!owner||q.id===owner.id));
   const form=target?'<form class="profile-claim-form" id="claim"><h3>'+esc(target.name)+'</h3><label for="profile-pin">'+(target.occupied?'Seu PIN de dois dígitos':'Crie seu PIN de dois dígitos')+'</label><input id="profile-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="2" minlength="2" pattern="[0-9]{2}" required><input type="hidden" name="slot" value="'+esc(target.id)+'"><button>'+(owner?'Confirmar PIN':'Entrar como '+esc(target.name))+'</button></form>':'';
   if(owner){
     const tv=tvUrl(linkCode,true,profileBoard.tvToken).href, label='Entrar como '+esc(owner.name);
@@ -2192,7 +2192,7 @@ function profileEntry(){
     return part('ENTRADA DA ORGANIZAÇÃO','<h2>Como você quer entrar?</h2><div class="organizer-options">'+card+tvCard+'</div>'+form+'<h3>Elenco da partida</h3><p>Os convidados escolhem a própria figurinha pelo link deles ou pelo QR Code da TV.</p><div class="organizer-cast">'+others+'</div>','organizer-entry');
   }
   const list=profileBoard.profiles.map(q=>'<button type="button" class="profile-pick" data-op="choose-profile" data-slot="'+esc(q.id)+'" aria-pressed="'+(q.id===selectedSlot)+'" '+(q.reserved?'disabled':'')+'>'+profileFace(linkCode,q.id,q.portrait,q.name)+'<strong>'+esc(q.name)+'</strong><small>'+(q.reserved?'Organização':q.occupied?'Já entrou • voltar':'Escolher perfil')+'</small></button>').join('');
-  return part('CONVITE DOS JOGADORES','<h2>Escolha seu perfil</h2><p>Toque na sua figurinha e crie seu PIN de dois dígitos no primeiro acesso. Seu perfil fica vinculado a este navegador.</p><div class="profile-list">'+list+'</div>'+form+'<div class="row profile-refresh">'+btn('Atualizar perfis','retry-profiles')+'</div>','profile-entrance');
+  return part('CONVITE DOS JOGADORES','<h2>Escolha seu perfil</h2><p>Toque na sua figurinha e crie seu PIN de dois dígitos no primeiro acesso. Para voltar, escolha o mesmo perfil e informe seu PIN.</p><div class="profile-list">'+list+'</div>'+form+'<div class="row profile-refresh">'+btn('Atualizar perfis','retry-profiles')+'</div>','profile-entrance');
 }
 function sundayLink(code,organizer){
   const u=new URL(location.pathname,location.origin);
@@ -2704,7 +2704,7 @@ root.addEventListener('click',async e=>{
    return;
  }
  if(op==='choose-profile'){
-   if(profileBoard?.ownerSlot&&b.dataset.slot!==profileBoard.ownerSlot)return;
+   if(profileBoard?.tvToken&&profileBoard?.ownerSlot&&b.dataset.slot!==profileBoard.ownerSlot)return;
    if(savedOrganizerSession?.tvToken&&savedOrganizerSession.tvToken===profileBoard?.tvToken){
      sess=savedOrganizerSession;savedOrganizerSession=null;
      await poll();
